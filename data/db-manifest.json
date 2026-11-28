@@ -1,17 +1,17 @@
 {
-  "latestVersionCode": 4,
-  "latestVersionName": "v4",
-  "downloadUrl": "https://github.com/AhmedSaadi0/quran-words/releases/download/db-v4/quran_words.db.zip",
-  "compressedSize": 48674361,
-  "uncompressedSize": 227639296,
-  "sha256": "0866d7de5d0bd80a6b816a6d152ad6dc87dd02afcdb1d82bc22c4db296d0cacc",
-  "publishedAt": "2026-10-18T07:29:52Z",
-  "minAppVersionCode": 7,
+  "latestVersionCode": 5,
+  "latestVersionName": "v5",
+  "downloadUrl": "https://github.com/AhmedSaadi0/quran-words/releases/download/db-v5/quran_words.db.zip",
+  "compressedSize": 51292562,
+  "uncompressedSize": 230203392,
+  "sha256": "f99db8accc41475cfb30786fa44e3df553ddb3210588099215074fe1f6a32da5",
+  "publishedAt": "2026-10-2026-11-28T02:37:17Z:29:52Z",
+  "minAppVersionCode": 8,
   "releaseNotesAr": [
-"اضافة الملخص الذكي، الأصل الحسي، الفروق، التطور الدلالي، التشريح الصرفي، والشبكة القرآنية",
-"اصلاح كل الجذور التي تبدأ بهمزة",
-"اصلاح الكثير من الجذور المرتبطه بمعنى غير صحيح",
-"تحسين المعنى العام بشكل افضل"
+    "تطبيق المنهجية 3.0 بالاقتصار على 3 أقسام واضحة (المعنى الأصلي، التطور القرآني، والفروق الدقيقة) وإزالة التكرار",
+    "فصل المعنى اللغوي الأصيل قبل الإسلام عن المعاني القرآنية والشرعية المتأخرة",
+    "صياغة أوضح بلغة عربية معاصرة وسلسة مع شرح الألفاظ الغريبة وإلغاء التكلّف في شرح الجذور",
+    "معالجة أدق للجذور متعددة الأصول، وفصل الكلمات المعرَّبة، وتحسين تغطية الجذور الرباعية والمضعّفة"
   ],
-  "releasePageUrl": "https://github.com/AhmedSaadi0/quran-words/releases/tag/db-v4"
+  "releasePageUrl": "https://github.com/AhmedSaadi0/quran-words/releases/tag/db-v5"
 }
