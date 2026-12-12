@@ -10,22 +10,22 @@
 | --- | --- | --- |
 | Backend (Django + DRF, read-only) | [`backend/AGENT.md`](backend/AGENT.md) | active |
 | Frontend (Next.js 16) | [`frontend/AGENT.md`](frontend/AGENT.md) | active |
-| Root spelling + AI summaries | [`ROOT_CORRECTION_REPORT.md`](ROOT_CORRECTION_REPORT.md) | active |
+| Root spelling + AI summaries | [`docs/plans/done/ROOT_CORRECTION_REPORT.md`](docs/plans/done/ROOT_CORRECTION_REPORT.md) | active |
 
 **Source-of-truth documents:**
 
 | Document | Path | Role |
 | --- | --- | --- |
-| Project contract (frozen API) | [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md) | `§A4` — 15 endpoints, literal paths, never break |
-| Website plan (approved) | [`WEBSITE_PLAN.md`](WEBSITE_PLAN.md) | Architecture, DB, hosting decisions |
-| AI summary plan | [`ROOT_AI_SUMMARY_PLAN.md`](ROOT_AI_SUMMARY_PLAN.md) | `root_ai_summary` generation |
-| Root-correction report | [`ROOT_CORRECTION_REPORT.md`](ROOT_CORRECTION_REPORT.md) | إصلاح كتابة الجذور واللمّات + توليد الملخّصات |
+| Project contract (frozen API) | [`docs/plans/done/IMPLEMENTATION_PLAN.md`](docs/plans/done/IMPLEMENTATION_PLAN.md) | `§A4` — 15 endpoints, literal paths, never break |
+| Website plan (historical) | [`docs/WEBSITE_PLAN.md`](docs/WEBSITE_PLAN.md) | Architecture, DB, hosting decisions |
+| AI summary plan | [`docs/plans/done/ROOT_AI_SUMMARY_PLAN.md`](docs/plans/done/ROOT_AI_SUMMARY_PLAN.md) | `root_ai_summary` generation |
+| Root-correction report | [`docs/plans/done/ROOT_CORRECTION_REPORT.md`](docs/plans/done/ROOT_CORRECTION_REPORT.md) | إصلاح كتابة الجذور واللمّات + توليد الملخّصات |
 | Backend detail | [`backend/README.md`](backend/README.md) | 8 apps, serializers, examples |
 | Frontend detail | [`frontend/README.md`](frontend/README.md) | Setup, pages |
 | Query examples | [`examples/queries.sql`](examples/queries.sql), [`examples/masadir_queries.sql`](examples/masadir_queries.sql) | Ground-truth SQL |
-| Smoke baseline | `/tmp/opencode/baseline/` (generated) | `scripts/smoke_api.py` reference |
+| Smoke baseline | `/tmp/opencode/baseline/` (generated) | `backend/scripts/smoke_api.py` reference |
 
-> When docs conflict, `IMPLEMENTATION_PLAN.md` wins; when it is silent, this file and the subsystem AGENT.md are authoritative. When subsystem AGENT.md conflicts with this file, this file wins for universal rules (§18-20).
+> When docs conflict, `docs/plans/done/IMPLEMENTATION_PLAN.md` wins; when it is silent, this file and the subsystem AGENT.md are authoritative. When subsystem AGENT.md conflicts with this file, this file wins for universal rules (§18-20).
 
 ---
 
@@ -46,14 +46,16 @@
 ```
 quran-words/
 ├── AGENT.md                  # ← you are here (master: identity + universal rules)
-├── README.md                 # landing page (stats, quick start, troubleshooting)
-├── IMPLEMENTATION_PLAN.md    # frozen contract — API paths literal
-├── WEBSITE_PLAN.md           # approved architecture plan
-├── ROOT_AI_SUMMARY_PLAN.md   # AI summary generation plan
+├── README.md                 # landing page + documentation index
+├── docs/
+│   ├── plans/done/IMPLEMENTATION_PLAN.md   # frozen contract — API paths literal
+│   ├── plans/done/ROOT_AI_SUMMARY_PLAN.md  # AI summary generation plan
+│   ├── WEBSITE_PLAN.md                     # historical architecture plan
+│   └── ROOT_SUMMARY_METHODOLOGY_v3.0.md    # current root-summary methodology
 ├── data/
-│   ├── quran_words.db        # 114 MB SQLite (Git LFS) — THE database
-│   ├── arabic_roots.json     # 169 MB lexicon (LFS)
-│   ├── arabic_roots.parquet  # 83 MB (LFS)
+│   ├── quran_words.db        # ~207 MiB, from Releases (not in Git)
+│   ├── arabic_roots.json     # 162 MB lexicon (LFS)
+│   ├── arabic_roots.parquet  # 79 MB (LFS)
 │   └── quranic_corpus_morphology.json
 ├── backend/                  # Django + DRF service (read-only)
 │   ├── AGENT.md              # ← backend-specific rules
@@ -84,7 +86,7 @@ quran-words/
 2. Open the AGENT.md of the subsystem you will work on:
    - `backend/AGENT.md` for Django (~600 lines)
    - `frontend/AGENT.md` for Next.js (~450 lines)
-3. Consult `IMPLEMENTATION_PLAN.md` whenever an API or DB decision is in question — its `§A4` table is the frozen contract.
+3. Consult [`docs/plans/done/IMPLEMENTATION_PLAN.md`](docs/plans/done/IMPLEMENTATION_PLAN.md) whenever an API or DB decision is in question — its `§A4` table is the frozen contract.
 4. Consult `backend/README.md` for the 8-app responsibility map.
 
 **Cross-cutting decisions** (normalization parity, envelope shape, pagination, Git LFS, RTL, env single-source) are coordinated **at the root in this file**. Domain implementation details (a specific ViewSet, a specific component) are coordinated in the subsystem's own AGENT.md.
@@ -385,7 +387,7 @@ export function normalizeAr(s: string): string { /* identical */ }
 
 - All Quran tables are `managed = False` with explicit `db_table` (e.g., `roots`, `masadir`). **Never** set `managed = True`.
 - FKs across apps use string references: `FK("roots.Root")`, never direct imports that create circular dependencies.
-- DB file is `BASE_DIR.parent / "data" / "quran_words.db"` with `timeout: 20` and `CONN_MAX_AGE = 60` (`backend/config/settings.py:64-70`).
+- DB file is `BASE_DIR.parent / "data" / "quran_words.db"` with `timeout: 20` and `CONN_MAX_AGE = 60` (`backend/config/settings.py:65-71`).
 - New tables only via `scripts/*.py` with `CREATE TABLE IF NOT EXISTS` (like `root_glosses`, `root_ai_summary`). Zero Django migrations for Quran data.
 - Never write to `quran_words.db` from Django views — it is read-only in production (Docker `read-only` mount).
 
@@ -396,8 +398,8 @@ export function normalizeAr(s: string): string { /* identical */ }
 
 ### Git LFS Contract
 
-- `data/** filter=lfs` in `.gitattributes`. Never commit `*.db` / `*.parquet` without LFS.
-- After `git clone --depth 1`, run `git lfs pull` to fetch `quran_words.db` (114 MB).
+- `data/** filter=lfs` in `.gitattributes` لبقية ملفات البيانات الكبيرة، مع استثناءات نصية صغيرة (`data/review/`، `data/sources_json/README.md`، `data/maqayis_index.json`، `root_corrections.csv`، `roots_ranked.csv`). لا ترفع `*.db` إلى Git.
+- قاعدة البيانات `quran_words.db` تُنزّل من **Releases**؛ بعد `git clone --depth 1` شغّل `git lfs pull` لبقية ملفات `data/`.
 
 ### i18n & RTL Contract
 
@@ -412,8 +414,8 @@ export function normalizeAr(s: string): string { /* identical */ }
 
 ### API Contract Stability
 
-- `IMPLEMENTATION_PLAN.md` §A4 is the frozen contract: 15 endpoints with literal paths. Any breaking change requires:
-  1. Update `IMPLEMENTATION_PLAN.md` §A4 table,
+- [`docs/plans/done/IMPLEMENTATION_PLAN.md`](docs/plans/done/IMPLEMENTATION_PLAN.md) §A4 is the frozen contract: 15 endpoints with literal paths. Any breaking change requires:
+  1. Update `docs/plans/done/IMPLEMENTATION_PLAN.md` §A4 table,
   2. Run `backend/scripts/smoke_api.py --compare` against the baseline in `/tmp/opencode/baseline/`,
   3. Explicit user approval.
 - Gradual envelope migration (v1 `{count,results}` → v2 `{data,meta}`) is documented in `backend/AGENT.md` §5 — never break v1 without a deprecation window.

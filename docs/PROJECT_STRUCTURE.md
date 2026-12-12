@@ -28,9 +28,11 @@ quran-words/
 │   ├── quranic-corpus-morphology-0.4.txt
 │   ├── arabic_roots.json
 │   ├── arabic_roots.parquet
-│   ├── sources_json/          # المعاجم والكتب منظّمة JSON
-│   ├── roots/                 # أرشيف مصادر كل جذر
-│   └── review/                # سجل المراجعة البشرية
+│   ├── sources_json/          # README متتبع؛ ملفات JSON محلية
+│   ├── roots/                 # أرشيف محلي غير متتبع
+│   ├── review/                # سجل المراجعة البشرية (متتبع)
+│   ├── verify_all/            # تقارير التحقق المجمعة
+│   └── verify_roots/          # تقارير التحقق لكل جذر
 ├── backend/                   # Django + DRF
 │   ├── manage.py
 │   ├── requirements.txt
@@ -63,16 +65,20 @@ quran-words/
 ├── examples/                  # أمثلة SQL جاهزة
 ├── screenshots/               # لقطات تاريخية (غير مستخدمة في README)
 └── docs/                      # هذا التوثيق
+    ├── plans/                 # الخطط المنتهية
+    └── olds/                  # نسخ منهجية تاريخية
 ```
+
+> المتتبع من `data/` هو الملفات الأساسية و`data/review/` و`data/sources_json/README.md`. أما `data/roots/` و`data/sources_json/*.json` و`data/sources/` و`data/sources_raw/` فهي أرشيف عمل محلي غير متتبع في Git.
 
 ---
 
-## 🧩 الخلفية — تطبيقات Django
+## 🧩 الخلفية — مكوّنات Django
 
-| التطبيق | المسؤولية |
+| المكوّن | المسؤولية |
 |---------|-----------|
-| `config/` | الإعدادات، `urls.py`، إعدادات CORS وقاعدة البيانات |
-| `core/` | أدوات مشتركة: تطبيع العربية، إزالة التشكيل، أدوات الاستعلام |
+| `config/` | مشروع Django: الإعدادات، `urls.py`، CORS، وقاعدة البيانات |
+| `core/` | تطبيق مشترك: أدوات تطبيع العربية والتشكيل وأدوات الاستعلام |
 | `quran/` | السور (`surahs`) والآيات (`ayat`) |
 | `words/` | الكلمات (`words`)، مواضعها (`word_ayah`)، وتفاصيل الكلمة |
 | `morphology/` | التحليل الصرفي لكل موضع (`word_morphology`) |

@@ -11,8 +11,8 @@
 | المكوّن | الإصدار | ملاحظة |
 |---------|---------|--------|
 | **Git + Git LFS** | حديث | لسحب بقية ملفات `data/` الكبيرة؛ قاعدة البيانات من **Releases** |
-| **Python** | `>=3.11` (يفضّل `3.13` لـ `Django 6.1`) | للـ backend وسكربتات البناء |
-| **Node.js** | `>=20` | للـ frontend (Next 16 يتطلب 18.17+، يفضّل 20) |
+| **Python** | `>=3.12` (يفضّل `3.13`) | للـ backend وسكربتات البناء |
+| **Node.js** | `>=20.9` | للـ frontend (Next 16.3 يتطلب 20.9+) |
 | **npm / pnpm / yarn** | `npm >=10` | `npm install` هو الموصى به هنا |
 | **SQLite** | `>=3.35` | القاعدة جاهزة، لا تحتاج تثبيتًا إضافيًا |
 
@@ -80,7 +80,7 @@ conn.execute("SELECT masdar_plain FROM masadir WHERE root='رحم'").fetchall() 
 
 ## 🖥️ تشغيل الخلفية — Django + DRF
 
-الخلفية تقرأ `data/quran_words.db` مباشرة كـ `managed=False` (لا إعادة إنشاء) عبر `backend/config/settings.py:64`.
+الخلفية تقرأ `data/quran_words.db` مباشرة كـ `managed=False` (لا إعادة إنشاء) عبر `backend/config/settings.py:68`.
 
 ### 1) إنشاء البيئة الافتراضية
 
@@ -103,7 +103,7 @@ pip install -r backend/requirements.txt  # تثبيت المتطلبات
 python backend/manage.py migrate --run-syncdb  # تهيئة الجداول
 ```
 
-> `backend/config/settings.py:64` يشير إلى `BASE_DIR.parent / "data" / "quran_words.db"` مع `timeout: 20`.
+> `backend/config/settings.py:68` يشير إلى `BASE_DIR.parent / "data" / "quran_words.db"` مع `timeout: 20`.
 > `CORS_ALLOW_ALL_ORIGINS = True` و `ALLOWED_HOSTS = ["*"]` للتطوير (قيّده في الإنتاج).
 
 ### 4) تشغيل الخادم
@@ -142,7 +142,7 @@ backend/.venv/bin/python backend/scripts/smoke_api.py --base http://127.0.0.1:87
     --save /tmp/opencode/after --compare /tmp/opencode/baseline
 ```
 
-> **ملاحظة جانغو 6.1:** يتطلب `Python 3.13` في البيئة الحالية (`docs/plans/done/IMPLEMENTATION_PLAN.md`). إن كنت على `3.11/3.12` ثبّت `Django 5.x` أو حدّث بايثون.
+> **ملاحظة جانغو 6.1:** يتطلب `Python 3.12+`، ويفضّل `3.13` (`docs/plans/done/IMPLEMENTATION_PLAN.md`).
 
 ---
 

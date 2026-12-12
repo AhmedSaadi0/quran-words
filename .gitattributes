@@ -1,4 +1,12 @@
 data/*.db filter=lfs diff=lfs merge=lfs -text
 data/*.parquet filter=lfs diff=lfs merge=lfs -text
 data/** filter=lfs diff=lfs merge=lfs -text
+
+# ملفات صغيرة تبقى نصية عادية (لا LFS)
+data/**/*.md -filter -diff -merge
+data/review/** -filter -diff -merge
+data/maqayis_index.json -filter -diff -merge
+data/root_corrections.csv -filter -diff -merge
+data/roots_ranked.csv -filter -diff -merge
+
 data/db-manifest.json -filter -diff -merge

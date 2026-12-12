@@ -4,7 +4,7 @@
   <a href="https://github.com/AhmedSaadi0/quran-words"><img src="https://img.shields.io/github/repo-size/AhmedSaadi0/quran-words?label=%D8%AD%D8%AC%D9%85%20%D8%A7%D9%84%D9%83%D9%88%D8%AF&color=0e75b6" alt="repo size"></a>
   <a href="https://github.com/AhmedSaadi0/quran-words/releases"><img src="https://img.shields.io/badge/DB-v5-blue" alt="database"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="license"></a>
-  <a href="https://www.python.org"><img src="https://img.shields.io/badge/python-%3E%3D3.11-3776AB" alt="python"></a>
+  <a href="https://www.python.org"><img src="https://img.shields.io/badge/python-%3E%3D3.12-3776AB" alt="python"></a>
   <a href="https://nextjs.org"><img src="https://img.shields.io/badge/next.js-16-black" alt="nextjs"></a>
 </p>
 
@@ -36,7 +36,7 @@
 | 77,429 | موضع كلمة (مع التكرار) |
 | 21,295 | كلمة فريدة (بالتشكيل) |
 | 1,642 | جذر لغوي مدقق (QAC) |
-| 9,639 | مدخل معجمي للمعاني العربية |
+| 9,966 | مدخل معجمي للمعاني العربية |
 
 ---
 

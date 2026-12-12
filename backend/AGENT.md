@@ -1,6 +1,6 @@
 # AGENT.md — Quran Words Backend (Django + DRF, Read-Only)
 
-> **Subsystem:** Django 5/6 + Django REST Framework read-only API over the 114 MB SQLite Quran database.
+> **Subsystem:** Django 6.1 + Django REST Framework read-only API over the 207 MiB SQLite Quran database.
 >
 > **This file is the backend-specific guide.** It defines the Django architecture, the thin ViewSet pattern, the filtering/normalization contract, the frozen API envelope, and the gradual migration plan. The **universal** engineering principles (Clean Code §18, Function Design §19, Code Quality §20) live in the root [`AGENT.md`](../AGENT.md) and apply unchanged to every Python file.
 >
@@ -8,8 +8,8 @@
 
 | Document | Path |
 | --- | --- |
-| Frozen contract (15 endpoints) | [`../IMPLEMENTATION_PLAN.md`](../IMPLEMENTATION_PLAN.md) §A4 |
-| Architecture plan | [`../WEBSITE_PLAN.md`](../WEBSITE_PLAN.md) |
+| Frozen contract (15 endpoints) | [`../docs/plans/done/IMPLEMENTATION_PLAN.md`](../docs/plans/done/IMPLEMENTATION_PLAN.md) §A4 |
+| Architecture plan | [`../docs/WEBSITE_PLAN.md`](../docs/WEBSITE_PLAN.md) |
 | Operational detail | [`README.md`](README.md) |
 | Query ground truth | [`../examples/queries.sql`](../examples/queries.sql) |
 
@@ -80,7 +80,7 @@ The 8 apps in this project average **~1.6 models per app** — well within the g
 | `search` | — (no models, stateless views) | 0 |
 | `core` | — (no models, shared utils) | 0 |
 
-`roots` having 4 is an intentional, documented exception — `RootGloss` and `RootAiSummary` are `OneToOneField` extensions added safely via `CREATE TABLE IF NOT EXISTS` (see `ROOT_AI_SUMMARY_PLAN.md:89`), not a new domain.
+`roots` having 4 is an intentional, documented exception — `RootGloss` and `RootAiSummary` are `OneToOneField` extensions added safely via `CREATE TABLE IF NOT EXISTS` (see [`../docs/plans/done/ROOT_AI_SUMMARY_PLAN.md`](../docs/plans/done/ROOT_AI_SUMMARY_PLAN.md)), not a new domain.
 
 **Rule:** Prefer cohesion over rigid counting. If a new domain has >3 unrelated models, create a new app; if it is a 1:1 extension of an existing root entity, keep it in the same app.
 
@@ -174,7 +174,7 @@ INSTALLED_APPS = [
 ]
 ```
 
-No dotted sub-app paths, no `AppConfig.label` tricks — every app is top-level. The project name is `config` (not `quran` — renamed to avoid collision with the `quran` domain app, see `IMPLEMENTATION_PLAN.md:71`).
+No dotted sub-app paths, no `AppConfig.label` tricks — every app is top-level. The project name is `config` (not `quran` — renamed to avoid collision with the `quran` domain app, see `../docs/plans/done/IMPLEMENTATION_PLAN.md`).
 
 ---
 
@@ -199,7 +199,7 @@ class Root(models.Model):
 ### 3.2 Field conventions
 
 - **`db_table` is always explicit**, snake_case, matching the SQLite table name exactly (`roots`, `masadir`, `word_morphology`, `root_ai_summary`). Never rely on Django's default `app_model` naming.
-- **`managed = False` on every Quran table.** This is the most important line in every `Meta`. Forgetting it risks a migration that drops the 114 MB database.
+- **`managed = False` on every Quran table.** This is the most important line in every `Meta`. Forgetting it risks a migration that drops the 207 MiB database.
 - **FKs across apps use string references** to avoid circular imports:
   ```python
   root = models.ForeignKey("roots.Root", models.DO_NOTHING, db_column="root_id")
@@ -316,7 +316,7 @@ This backend replaces the heavy Manager pattern with **thin ViewSets + composabl
 
 This is the most important contract in the backend. **User decision: gradual migration** — v1 is frozen, v2 is the target.
 
-**v1 — Current (frozen, literal — `IMPLEMENTATION_PLAN.md` §A4):**
+**v1 — Current (frozen, literal — `../docs/plans/done/IMPLEMENTATION_PLAN.md` §A4):**
 
 Paginated list response (DRF default via `StandardPagination`):
 ```json
@@ -514,7 +514,7 @@ qs.prefetch_related(Prefetch("wordayah_set", queryset=WordAyah.objects.select_re
 | `GET /api/search/?q=&type=` | `search` | `unified_search` | `type=root\|masdar\|derivative\|word\|all` (default `all`) |
 | `GET /api/stats/` | `search` | `stats` | counts for hero cards |
 
-All paths are registered under `api/` via `config/urls.py:16`. Keep the frozen contract table in `IMPLEMENTATION_PLAN.md` §A4 in sync when you add a path — and get approval first.
+All paths are registered under `api/` via `config/urls.py:16`. Keep the frozen contract table in `../docs/plans/done/IMPLEMENTATION_PLAN.md` §A4 in sync when you add a path — and get approval first.
 
 ---
 
@@ -546,9 +546,9 @@ A task is **not** done if any of these fail.
 
 ## 9. Critical Constraints (Do Not Violate)
 
-1. **Never set `managed = True`** on any Quran table — it risks dropping the 114 MB database on `migrate`.
+1. **Never set `managed = True`** on any Quran table — it risks dropping the 207 MiB database on `migrate`.
 2. **Never write to `quran_words.db` from a view** — it is read-only in production (Docker `read-only` mount). Mutations only via offline `scripts/*.py`.
-3. **Never add a new endpoint without updating** `IMPLEMENTATION_PLAN.md` §A4 + `README.md` API table + `examples/*.sql` smoke coverage + getting approval.
+3. **Never add a new endpoint without updating** `../docs/plans/done/IMPLEMENTATION_PLAN.md` §A4 + `README.md` API table + `examples/*.sql` smoke coverage + getting approval.
 4. **Never break the v1 envelope** (`{count,results}`) without a version bump (`/api/v2/`) and a deprecation window. The `smoke_api.py` baseline is the gate.
 5. **Never diverge `normalize_ar`** between `backend/core/utils.py:14` and `frontend/src/lib/normalize.ts:15` — parity is a cross-cutting invariant (see `../AGENT.md`).
 6. **Never hand-roll filtering without `normalize_query`** — every Arabic `Q` filter must cover both `q` and `nq` (and `*_plain` where available).
@@ -592,6 +592,6 @@ curl http://127.0.0.1:8000/api/stats/ | jq
 3. Add `serializers.py` with explicit `fields`.
 4. Add `views.py` with `ReadOnlyModelViewSet` + `get_queryset` using `normalize_query` where needed.
 5. Register in `urls.py` and include in `config/urls.py:4`.
-6. Update `IMPLEMENTATION_PLAN.md` §A4 + `README.md` API table.
+6. Update `../docs/plans/done/IMPLEMENTATION_PLAN.md` §A4 + `README.md` API table.
 7. Run validation (§8) + `smoke_api.py --compare`.
 

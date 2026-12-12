@@ -4,9 +4,9 @@
 
 <https://github.com/AhmedSaadi0/quran-words/releases>
 
-نزّل `quran_words.db.zip` وفكّه إلى `data/quran_words.db`. يقرأها Django مباشرة كـ `managed=False` عبر `backend/config/settings.py:64`.
+نزّل `quran_words.db.zip` وفكّه إلى `data/quran_words.db`. يقرأها Django مباشرة كـ `managed=False` عبر `backend/config/settings.py:68`.
 
-> حجم النسخة الحالية (v5): 207 MB غير مضغوطة، نحو 51 MB في الإصدار.
+> النسخة المحلية الحالية: **207.26 MiB** (217,325,568 بايت). إصدار قاعدة البيانات v5 المنشور: **219.5 MiB** غير مضغوط و**48.9 MiB** مضغوط.
 
 ---
 
@@ -29,7 +29,16 @@
 | surah | INTEGER | رقم السورة |
 | ayah | INTEGER | رقم الآية |
 | text_uthmani | TEXT | النص بالرسم العثماني |
+| text_imlaei | TEXT | النص الإملائي |
+| text_uthmani_plain | TEXT | الرسم العثماني بدون تشكيل |
 | word_count | INTEGER | عدد الكلمات |
+| juz | INTEGER | الجزء (1-30) |
+| hizb | INTEGER | الحزب (1-60) |
+| rub_el_hizb | INTEGER | ربع الحزب (1-240) |
+| page_number | INTEGER | صفحة المصحف (1-604) |
+| manzil_number | INTEGER | المنزل (1-7) |
+| ruku_number | INTEGER | الركوع (1-558) |
+| sajdah_number | INTEGER | رقم السجدة إن وجدت |
 
 ### `words` - الكلمات الفريدة
 | العمود | النوع | الوصف |
@@ -39,6 +48,8 @@
 | text_clean | TEXT | بدون تشكيل |
 | translation | TEXT | الترجمة الإنجليزية |
 | transliteration | TEXT | الترقيم اللاتيني |
+| position_in_ayah | INTEGER | موقع الكلمة في الآية |
+| text_plain | TEXT | نص مبسط للبحث |
 
 ### `word_ayah` - تموضع الكلمات
 | العمود | النوع | الوصف |
@@ -54,6 +65,9 @@
 |--------|-------|-------|
 | id | INTEGER | معرف |
 | root | TEXT | الجذر عربي (مثل `كتب`) |
+| masadir_count | INTEGER | عدد المصادر المرتبطة |
+| derivatives_count | INTEGER | عدد المشتقات المرتبطة |
+| occurrences_count | INTEGER | عدد مواضع الجذر |
 
 ### `lemmas` - الأصول
 | العمود | النوع | الوصف |
@@ -65,20 +79,28 @@
 ### `word_morphology` - التحليل الصرفي لكل موضع
 | العمود | النوع | الوصف |
 |--------|-------|-------|
-| word_ayah_id | INTEGER | FK |
+| id | INTEGER | معرف |
+| word_ayah_id | INTEGER | FK -> word_ayah |
 | pos | TEXT | `N, V, ADJ, P, PN...` |
 | form | TEXT | الوزن `I-XV` |
-| aspect/mood/voice | TEXT | `PERF/IMPF`, `JUS/SUB`, `ACT/PASS` |
-| person/gender/number | TEXT | |
+| aspect | TEXT | `PERF/IMPF` |
+| mood | TEXT | `JUS/SUB` |
+| voice | TEXT | `ACT/PASS` |
+| person | TEXT | الشخص |
+| gender | TEXT | الجنس |
+| number | TEXT | العدد |
 | grammatical_case | TEXT | `NOM/ACC/GEN` |
 | state | TEXT | `DEF/INDEF` |
 | derivation | TEXT | `VN` (مصدر) / `PCPL` (اسم فاعل/مفعول) |
-| root_id / lemma_id | INTEGER | FK |
+| special | TEXT | سمات خاصة |
+| root_id | INTEGER | FK -> roots |
+| lemma_id | INTEGER | FK -> lemmas |
 | segments | TEXT | JSON للمقاطع |
 
 ### `root_meanings` - معاني الجذور الكلاسيكية
 | العمود | النوع | الوصف |
 |--------|-------|-------|
+| id | INTEGER | معرف |
 | root_id | INTEGER | FK |
 | definition | TEXT | المعنى |
 | book_name | TEXT | `لسان العرب، تاج العروس، المفردات...` (8 كتب) |
@@ -100,9 +122,9 @@
 | hissi | TEXT | المعنى الحسي |
 | tatawwur | TEXT | التطور القرآني |
 | furuq | TEXT | الفروق الدقيقة |
-| hissi_refs | JSON | مراجع المعنى الحسي |
-| tatawwur_refs | JSON | مراجع التطور |
-| furuq_refs | JSON | مراجع الفروق |
+| hissi_refs | TEXT (JSON) | مراجع المعنى الحسي |
+| tatawwur_refs | TEXT (JSON) | مراجع التطور |
+| furuq_refs | TEXT (JSON) | مراجع الفروق |
 | model | TEXT | النموذج المستخدم |
 | generated_at | TEXT | تاريخ التوليد |
 
@@ -126,6 +148,7 @@
 ### `derivatives` - المشتقات
 | العمود | النوع | الوصف |
 |--------|-------|-------|
+| id | INTEGER | معرف |
 | root_id | INTEGER | FK |
 | root | TEXT | الجذر |
 | pattern | TEXT | الوزن (`فاعل، مفعول، فعّال...`) |
@@ -144,7 +167,25 @@
 | word_ayah_id | INTEGER | FK -> word_ayah |
 | masdar_id | INTEGER | FK -> masadir |
 
+### `word_sources` - ربط الكلمة بالمصدر الرقمي
+| العمود | النوع | الوصف |
+|--------|-------|-------|
+| id | INTEGER | معرف |
+| word_id | INTEGER | FK -> words |
+| source_id | INTEGER | FK -> sources |
+
+### `ibn_ashur_tafsir` - التحرير والتنوير مهيكلًا بالآيات
+| العمود | النوع | الوصف |
+|--------|-------|-------|
+| surah | INTEGER | رقم السورة |
+| ayah | INTEGER | رقم الآية |
+| text | TEXT | نص التفسير |
+| chars | INTEGER | عدد الأحرف |
+| source | TEXT | معرّف المصدر (`tafsir_api:ar-tafseer-tahrir-al-tanwir`) |
+
 ### `sources` - المصادر الببليوغرافية الرقمية
+> الأعمدة: `id`، `name`، `description`، `url`.
+
 | id | name | url |
 |----|------|-----|
 | 1 | Quran.com API | api.quran.com |
@@ -154,6 +195,27 @@
 | 5 | Quran.com — ayat divisions | api.quran.com/api/v4/verses |
 
 > الجدول أعلاه يسجل **المصادر الرقمية**. أما الكتب التراثية وطبعاتها فموثقة في [`SOURCES_AND_LICENSES.md`](SOURCES_AND_LICENSES.md).
+
+### أعداد الصفوف الحالية
+
+| الجدول | العدد |
+|--------|------:|
+| `surahs` | 114 |
+| `ayat` | 6,236 |
+| `words` | 21,295 |
+| `word_ayah` | 77,429 |
+| `roots` | 1,642 |
+| `lemmas` | 4,832 |
+| `word_morphology` | 77,429 |
+| `root_meanings` | 9,966 |
+| `root_glosses` | 1,642 |
+| `root_ai_summary` | 1,642 |
+| `masadir` | 5,273 |
+| `derivatives` | 20,127 |
+| `word_masdar` | 66,436 |
+| `word_sources` | 42,590 |
+| `ibn_ashur_tafsir` | 6,236 |
+| `sources` | 5 |
 
 ---
 
