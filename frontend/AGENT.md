@@ -93,7 +93,7 @@ frontend/                               ← APP ROOT (relative paths in this fil
 │   │   ├── globals.css                 # Tailwind v4 entry + @theme tokens + CSS variables
 │   │   ├── page.tsx                    # Home: SearchBar + StatsCards + Root grid + Pagination (async server)
 │   │   ├── search/page.tsx             # Grouped search results (roots→masadir→words→ayat)
-│   │   ├── roots/[root]/page.tsx       # Root detail: meanings/masadir/derivatives/words tabs
+│   │   ├── roots/[root]/page.tsx       # Root detail: opens on تفصيل الملخص tab, then meanings/masadir/derivatives/words/ayat
 │   │   ├── words/[id]/page.tsx         # Word detail: morph table + occurrences + masadir grid
 │   │   ├── surahs/[id]/page.tsx        # Mushaf view: ayah-words with hover Popover
 │   │   ├── guide/morphology/           # Morphology glossary (lib/morphology.ts → 59 terms, SSG)
@@ -104,7 +104,8 @@ frontend/                               ← APP ROOT (relative paths in this fil
 │   ├── components/
 │   │   ├── site-header.tsx             # "use client" header with responsive SearchBar toggle
 │   │   ├── search-bar.tsx              # "use client" debounced (300ms) → router.push /search?q=
-│   │   ├── root-card.tsx               # Root grid card + gloss/ai_summary display
+│   │   ├── root-card.tsx               # Root grid card + gloss/ai_summary display (markdown-stripped preview)
+│   │   ├── ai-summary-card.tsx         # AI summary: RefsChips + AiMetaLine + 3 active sections (hissi→furuq)
 │   │   ├── pagination-controls.tsx     # Page nav driven by ?page=
 │   │   ├── ayah-view.tsx               # Mushaf ayah rendering + word hover Popover
 │   │   ├── masdar-list.tsx             # Masadir list with is_attested gold badge
@@ -115,6 +116,8 @@ frontend/                               ← APP ROOT (relative paths in this fil
 │       ├── api.ts                      # THE data layer — API_URL + Paginated<T> + api.* helpers
 │       ├── normalize.ts                # stripDiacritics + normalizeAr (mirror backend)
 │       ├── morphology.ts               # Single source for 59 morph terms (TERMS, getTerm, TABLE_FIELDS)
+│       ├── markdown.tsx                # Full Markdown renderer (react-markdown + remark-gfm) — server-side, no client JS
+│       ├── markdown-text.ts            # Pure text helpers (stripMarkdown, firstBulletText) — safe for client components
 │       └── utils.ts                    # cn() (clsx + tailwind-merge) only
 ├── messages/                           # (target bilingual) ar.json + en.json — see §5
 ├── public/                             # static assets
@@ -293,13 +296,15 @@ Paginated (list endpoints via `StandardPagination`):
 Detail / custom:
 ```json
 // GET /api/roots/19/ → single object directly
-{ "id": 19, "root": "رحم", "gloss_ar": "الرحمة...", "ai_summary_ar": "..." }
+// ai_summary: أقسام Markdown (hissi/tatawwur/furuq) + *_refs مصفوفات
+{ "id": 19, "root": "رحم", "gloss_ar": "الرحمة...", "ai_summary_ar": "...",
+  "ai_summary": { "hissi": "- **الأصل المادي العام:** ...", "tatawwur": "...", "furuq": "...", "hissi_refs": [], "tatawwur_refs": [], "furuq_refs": [], "model": "...", "generated_at": "..." } }
 
 // GET /api/search/?q=كتب → grouped
 { "query": "كتب", "normalized": "كتب", "roots": [...], "masadir": [...], "derivatives": [...], "words": [...], "ayat": [...] }
 
 // GET /api/words/1/detail/ → nested
-{ "word": {...}, "root": {"id":1,"root":"كتب"}, "occurrences": [...], "masadir": [...], "derivatives": [...], "meanings": [...] }
+{ "word": {...}, "root": {"id":1,"root":"كتب","ai_summary":{...}}, "occurrences": [...], "masadir": [...], "derivatives": [...], "meanings": [...] }
 ```
 
 Error (DRF default):

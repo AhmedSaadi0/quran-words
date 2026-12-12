@@ -44,7 +44,11 @@ class RootGloss(models.Model):
 
 
 class RootAiSummary(models.Model):
-    """الملخص المولد بالذكاء الاصطناعي للمعنى العام للجذر — يبنى بـ scripts/build_root_ai_summary.py"""
+    """الملخص المولد بالذكاء الاصطناعي وفق منهجية 3.0.
+
+    الأقسام النشطة الثلاثة (hissi/tatawwur/furuq) محتواها Markdown،
+    وحقول *_refs مصفوفات JSON مخزَّنة كنص (مثل: ["المقاييس", "التاج"]).
+    """
 
     root_id = models.OneToOneField(
         "roots.Root",
@@ -53,7 +57,12 @@ class RootAiSummary(models.Model):
         db_column="root_id",
         related_name="ai_summary",
     )
-    summary_ar = models.TextField(blank=True, null=True)
+    hissi = models.TextField(blank=True, null=True)
+    tatawwur = models.TextField(blank=True, null=True)
+    furuq = models.TextField(blank=True, null=True)
+    hissi_refs = models.TextField(blank=True, null=True)
+    tatawwur_refs = models.TextField(blank=True, null=True)
+    furuq_refs = models.TextField(blank=True, null=True)
     model = models.TextField(blank=True, null=True)
     generated_at = models.TextField(blank=True, null=True)
 

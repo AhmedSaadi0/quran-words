@@ -9,6 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { stripMarkdown } from "@/lib/markdown-text";
 import { formatAiDate } from "@/lib/utils";
 
 export function StatsCards({
@@ -57,7 +58,9 @@ export function RootCard({ root }: { root: RootItem }) {
           <CardTitle className="font-quran text-2xl">{root.root}</CardTitle>
           <p className="text-xs leading-relaxed line-clamp-2 min-h-[2.5rem]">
             {root.ai_summary_ar ? (
-              <span className="text-muted-foreground">{root.ai_summary_ar}</span>
+              <span className="text-muted-foreground">
+                {stripMarkdown(root.ai_summary_ar)}
+              </span>
             ) : (
               <span className="text-muted-foreground/60 italic">
                 الملخص الذكي لهذا الجذر قيد الإعداد

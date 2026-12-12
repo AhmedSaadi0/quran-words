@@ -9,8 +9,8 @@ import { MasdarList, DerivativeGrid, MeaningList } from "@/components/masdar-lis
 import { PaginationControls } from "@/components/pagination-controls";
 import { ReportIssueCard } from "@/components/report-issue-button";
 import { RootAyahList } from "@/components/root-ayah-list";
+import { AiMetaLine, AiSummaryDetail } from "@/components/ai-summary-card";
 import { api } from "@/lib/api";
-import { formatAiDate } from "@/lib/utils";
 
 interface RootPageProps {
   params: Promise<{ root: string }>;
@@ -33,10 +33,13 @@ export default async function RootPage({ params, searchParams }: RootPageProps) 
 
   // Resolve the root id by exact text match first
   const found = await api.roots({ q: rootText });
-  const match =
+  const hit =
     found.results.find((r: RootItem) => r.root === rootText) ?? found.results[0];
 
-  if (!match) notFound();
+  if (!hit) notFound();
+
+  // الجذر الواحد بالتفصيل — يحمل ai_summary الكامل (الأقسام الثلاثة + المراجع)
+  const match = await api.root(hit.id);
 
   const [meanings, masadir, derivatives, words, ayat] = await Promise.all([
     api.meanings({ root_id: match.id }),
@@ -55,35 +58,6 @@ export default async function RootPage({ params, searchParams }: RootPageProps) 
           <h1 className="font-quran text-5xl font-bold">{match.root}</h1>
           <Badge variant="secondary">جذر</Badge>
         </div>
-        <div className="rounded-xl border bg-accent/30 px-6 py-5 space-y-3">
-          <p className="text-xs font-medium tracking-wide text-muted-foreground">
-            الملخص الذكي للمعنى العام
-          </p>
-          {match.ai_summary_ar ? (
-            <>
-              <p className="font-quran text-2xl leading-9">{match.ai_summary_ar}</p>
-              <p className="text-[11px] text-muted-foreground/70 flex flex-wrap items-center gap-x-2 gap-y-1">
-                <span>مولّد بالذكاء الاصطناعي</span>
-                {match.ai_summary_model && (
-                  <>
-                    <span>·</span>
-                    <span>{match.ai_summary_model}</span>
-                  </>
-                )}
-                {formatAiDate(match.ai_summary_generated_at) && (
-                  <>
-                    <span>·</span>
-                    <span className="tabular-nums">{formatAiDate(match.ai_summary_generated_at)}</span>
-                  </>
-                )}
-              </p>
-            </>
-          ) : (
-            <p className="text-sm text-muted-foreground/70 italic leading-relaxed">
-              الملخص الذكي لهذا الجذر غير متوفر حالياً — قاعدة البيانات قيد التحديث وسيُضاف قريباً.
-            </p>
-          )}
-        </div>
         <ReportIssueCard rootText={rootText} rootId={match.id} />
         <p className="text-sm text-muted-foreground tabular-nums">
           {words.count.toLocaleString("ar-EG")} كلمة ·{" "}
@@ -93,8 +67,11 @@ export default async function RootPage({ params, searchParams }: RootPageProps) 
         </p>
       </header>
 
-      <Tabs dir="rtl" defaultValue={tabParam ?? "meanings"} className="gap-4">
+      <Tabs dir="rtl" defaultValue={tabParam ?? "summary"} className="gap-4">
         <TabsList dir="rtl" className="justify-start">
+          <TabsTrigger value="summary">
+            الأقسام الدلالية
+          </TabsTrigger>
           <TabsTrigger value="meanings">
             المعاني{" "}
             <span className="tabular-nums text-muted-foreground">
@@ -126,6 +103,27 @@ export default async function RootPage({ params, searchParams }: RootPageProps) 
             </span>
           </TabsTrigger>
         </TabsList>
+
+        <TabsContent value="summary" dir="rtl" className="text-right">
+          <div className="max-w-4xl mx-auto">
+            {match.ai_summary ? (
+              <>
+                <AiMetaLine
+                  model={match.ai_summary.model ?? match.ai_summary_model}
+                  generatedAt={
+                    match.ai_summary.generated_at ?? match.ai_summary_generated_at
+                  }
+                  className="mb-3"
+                />
+                <AiSummaryDetail summary={match.ai_summary} />
+              </>
+            ) : (
+              <p className="rounded-xl border bg-muted/30 px-6 py-5 text-sm text-muted-foreground/70 italic leading-relaxed">
+                الأقسام الدلالية لهذا الجذر غير متوفرة حالياً — قاعدة البيانات قيد التحديث وستُضاف قريباً.
+              </p>
+            )}
+          </div>
+        </TabsContent>
 
         <TabsContent value="meanings" dir="rtl" className="space-y-3 text-right">
           <MeaningList meanings={meanings.results} />

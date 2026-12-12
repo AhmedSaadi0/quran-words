@@ -12,7 +12,7 @@
 
 > الهدف: أن تكتب `SELECT` واحداً لتحصل على الكلمة + جذرها + مصدرها + كل مشتقاتها + معناها من لسان العرب.
 
-> 📦 **حجم المستودع:** الكود ~**4.6 MB** (حسب GitHub API `size: 4704 KB`) + البيانات عبر **Git LFS** ~**415 MB** ( `quran_words.db 114 MB` + `arabic_roots.json 169 MB` + `arabic_roots.parquet 83 MB` + `quranic_corpus_morphology.json 43 MB` + `quranic-corpus-morphology-0.4.txt 6.2 MB`). بعد `git clone --depth 1` ستحتاج `git lfs pull` لسحب ملفات `data/` كاملة. كامل المشروع على القرص بعد التثبيت ~**1.7 GB** (مع `.git/lfs` و `node_modules` و `.venv`).
+> 📦 **حجم المستودع:** الكود ~**4.6 MB** (حسب GitHub API `size: 4704 KB`) + بقية ملفات `data/` الكبيرة عبر **Git LFS**. قاعدة البيانات `quran_words.db` لم تعد داخل Git؛ نزّلها من [**Releases**](https://github.com/AhmedSaadi0/quran-words/releases) وضعها في `data/`. بعد `git clone --depth 1` شغّل `git lfs pull` لبقية ملفات `data/`. كامل المشروع على القرص بعد التثبيت ~**1.7 GB** (مع `.git/lfs` و `node_modules` و `.venv`).
 
 ---
 
@@ -20,6 +20,7 @@
 
 - [إحصائيات](#-إحصائيات)
 - [لقطات الشاشة](#-لقطات-الشاشة)
+- [منهجية الملخصات الجذرية](#-منهجية-الملخصات-الجذرية)
 - [ما الجديد؟](#-ما-الجديد-المرحلة-3)
 - [هيكل المشروع](#-هيكل-المشروع)
 - [المتطلبات](#️-المتطلبات)
@@ -67,6 +68,20 @@
 <p align="center">
   <img src="screenshots/2026-08-27-020257_hyprshot.png" alt="صفحة الجذر زور" width="100%" />
 </p>
+
+---
+
+## 📜 منهجية الملخصات الجذرية
+
+كل جذر من جذور القرآن (1642) له في `root_ai_summary` **ملخص من ثلاثة أقسام نشطة**: المعنى الحسي، التطور القرآني، والفروق الدقيقة. كل قسم مستخرج من مصادره الخاصة وموثق بقائمة مراجعه (`*_refs` بصيغة JSON). **المنهجية المستخدمة الآن هي الإصدار 3.0**، والملف المرجعي الكامل على GitHub: [`docs/ROOT_SUMMARY_METHODOLOGY_v3.0.md`](https://github.com/AhmedSaadi0/quran-words/blob/main/docs/ROOT_SUMMARY_METHODOLOGY_v3.0.md).
+
+```sql
+SELECT r.root, s.hissi, s.hissi_refs FROM roots r  -- المعنى الحسي ومراجعه
+JOIN root_ai_summary s ON s.root_id=r.id WHERE r.root='حبط';
+
+SELECT r.root, s.tatawwur, s.furuq FROM roots r  -- التطور والفروق
+JOIN root_ai_summary s ON s.root_id=r.id WHERE r.root='خبت';
+```
 
 ---
 
@@ -136,7 +151,7 @@ quran-words/
 
 | المكوّن | الإصدار | ملاحظة |
 |---------|---------|--------|
-| **Git + Git LFS** | حديث | لسحب `data/*.db` و `*.parquet` (114-169 MB لكل ملف) |
+| **Git + Git LFS** | حديث | لسحب بقية ملفات `data/` الكبيرة؛ قاعدة البيانات من **Releases** |
 | **Python** | `>=3.11` (يفضّل `3.13` لـ `Django 6.1`) | للـ backend و سكربتات البناء |
 | **Node.js** | `>=20` | للـ frontend (Next 16 يتطلب 18.17+، يفضّل 20) |
 | **npm / pnpm / yarn** | `npm >=10` | `npm install` هو الموصى به هنا |
@@ -154,24 +169,27 @@ quran-words/
 
 ## 📥 الاستنساخ السريع
 
-> **مهم:** استخدم `--depth 1` لتجنب تحميل كامل السجل (يوفّر ~800 MB من `.git` history). البيانات الكبيرة تُسحب عبر `Git LFS`.
+> **مهم:** استخدم `--depth 1` لتجنب تحميل كامل السجل (يوفّر ~800 MB من `.git` history). بقية ملفات `data/` الكبيرة تُسحب عبر `Git LFS`، أما قاعدة البيانات فتُنزّل من **Releases**.
 
 ```bash
 git clone --depth 1 https://github.com/AhmedSaadi0/quran-words.git  # استنساخ سريع
 cd quran-words  # دخول المشروع
 
-git lfs pull  # سحب البيانات
+git lfs pull  # سحب بقية ملفات data الكبيرة
+
+# نزّل quran_words.db.zip من صفحة Releases ثم:
+unzip quran_words.db.zip -d data/  # فك القاعدة داخل data/
 
 ls -lh data/quran_words.db  # تحقق DB
 ls -lh data/arabic_roots.json  # تحقق المعجم
 ```
 
-> **بدون Git LFS** سترى ملفات pointer صغيرة (134 byte). إن حدث ذلك شغّل `git lfs install && git lfs pull`.
+> **قاعدة البيانات:** صفحة الإصدارات: <https://github.com/AhmedSaadi0/quran-words/releases>. نزّل أحدث `quran_words.db.zip` وضعه في `data/`.
 
 > **لتحديث لاحقاً بعد --depth 1:**
 > ```bash
 > git pull --depth 1  # تحديث سريع
-> git lfs pull  # سحب البيانات
+> git lfs pull  # سحب بقية بيانات data
 > ```
 
 ---
@@ -352,7 +370,7 @@ npm run dev  # تشغيل مطور
 
 ## 🏗️ بناء القاعدة من الصفر (3 مراحل)
 
-> تخطَّ هذا القسم إن كنت تستخدم `data/quran_words.db` الجاهزة (114 MB). للبناء الكامل تحتاج ~**50 MB** إضافية لـ CAMeL + ~**250 MB** بيانات خام.
+> تخطَّ هذا القسم إن كنت تستخدم `data/quran_words.db` الجاهزة من **Releases**. للبناء الكامل تحتاج ~**50 MB** إضافية لـ CAMeL + ~**250 MB** بيانات خام.
 
 ```bash
 python --version  # فحص بايثون
@@ -374,7 +392,7 @@ python scripts/build_plain_columns.py  # أعمدة مبسطة
 
 > **ملاحظة الحجم:** `camel-tools` نفسها 0.12MB لكنها تتطلب `scikit-learn`/`camel-kenlm` (~12MB) + قاعدة `calima-msa-r13` (~40MB). `torch` (526MB) مطلوب فقط لنموذج `BERT` السياقي وغير لازم لهذا السكربت.
 
-> **Git LFS:** بعد البناء، الملفات الكبيرة (`*.db`, `*.parquet`) تُتعقّب عبر `data/** filter=lfs` في `.gitattributes`. لا تُحمّلها مباشرة في `git` بدون LFS.
+> **Git LFS:** بعد البناء، بقية ملفات `data/` الكبيرة تُتعقّب عبر `data/** filter=lfs` في `.gitattributes`. قاعدة البيانات `quran_words.db` تُرفع كـ asset في **Releases** ولا تُضاف إلى Git.
 
 ---
 
@@ -613,7 +631,7 @@ WHERE m.masdar_plain='رحمة' LIMIT 5;
 
 | المشكلة | الحل |
 |---------|------|
-| `data/quran_words.db` حجمه 134 byte | لم يُسحب LFS. شغّل `git lfs install && git lfs pull` |
+| `data/quran_words.db` غير موجود أو حجمه 134 byte | نزّل `quran_words.db.zip` من [Releases](https://github.com/AhmedSaadi0/quran-words/releases) وفكّه داخل `data/` |
 | `port 8000 already in use` | `lsof -i :8000` ثم `kill` أو غيّر المنفذ `runserver 0.0.0.0:8001` وحدّث `NEXT_PUBLIC_API_URL` |
 | `port 3000 already in use` | `lsof -i :3000` أو `npm run dev -- -p 3001` |
 | `ModuleNotFoundError: No module named 'rest_framework'` | تأكد من تفعيل `.venv` و `pip install -r backend/requirements.txt` داخلها |

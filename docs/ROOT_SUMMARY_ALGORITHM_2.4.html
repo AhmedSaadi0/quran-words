@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خوارزمية بناء ملخصات الجذور — الإصدار 2.4</title>
+<style>
+  :root{
+    --ink:#1d2a2a;
+    --muted:#5d6f6d;
+    --paper:#fbfaf6;
+    --card:#ffffff;
+    --line:#d9ded8;
+    --teal:#0f5c57;
+    --teal-2:#147a72;
+    --teal-3:#e3f1ee;
+    --gold:#a66b1f;
+    --gold-2:#f6ead7;
+    --rose:#9b3b4a;
+    --rose-2:#f8e6e9;
+    --violet:#5b4a86;
+    --violet-2:#ece8f7;
+    --green:#2f6b3d;
+    --green-2:#e5f0e7;
+    --shadow:0 12px 30px rgba(22,42,40,.08);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, #e8f3ef 0%, transparent 60%),
+      radial-gradient(900px 500px at 5% 0%, #f7efdf 0%, transparent 55%),
+      var(--paper);
+    color:var(--ink);
+    font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+    line-height:1.95;
+    font-size:18px;
+  }
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{width:min(1160px,92vw);margin-inline:auto}
+  header.hero{
+    position:relative;
+    overflow:hidden;
+    padding:72px 0 58px;
+    background:linear-gradient(135deg,#0b3f3b 0%,#0f5c57 55%,#147a72 100%);
+    color:#f6fbf9;
+    border-bottom:6px solid #d8b26a;
+  }
+  header.hero::before{
+    content:"";
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(30deg,rgba(255,255,255,.055) 12%,transparent 12.5%,transparent 87%,rgba(255,255,255,.055) 87.5%,rgba(255,255,255,.055)),
+      linear-gradient(150deg,rgba(255,255,255,.04) 12%,transparent 12.5%,transparent 87%,rgba(255,255,255,.04) 87.5%,rgba(255,255,255,.04));
+    background-size:64px 112px;
+    opacity:.7;
+    pointer-events:none;
+  }
+  .hero .wrap{position:relative;z-index:1}
+  .kicker{
+    display:inline-block;
+    font-size:.83rem;
+    letter-spacing:.06em;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.28);
+    padding:6px 14px;
+    border-radius:999px;
+    margin-bottom:20px;
+  }
+  h1{
+    font-size:clamp(2rem,4.4vw,3.4rem);
+    line-height:1.35;
+    margin:0 0 14px;
+    font-weight:800;
+    letter-spacing:-.01em;
+  }
+  .hero p{
+    max-width:860px;
+    margin:0;
+    color:#d9eeea;
+    font-size:clamp(1rem,1.6vw,1.18rem);
+  }
+  .hero-meta{
+    display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;
+  }
+  .chip{
+    background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.24);
+    padding:6px 13px;border-radius:999px;font-size:.86rem;color:#eef8f5;
+  }
+  nav.toc{
+    position:sticky;top:0;z-index:20;
+    background:rgba(251,250,246,.94);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.toc .wrap{
+    display:flex;gap:8px;overflow-x:auto;padding:10px 0;
+    scrollbar-width:thin;
+  }
+  nav.toc a{
+    white-space:nowrap;font-size:.86rem;color:#35514e;
+    padding:6px 12px;border-radius:999px;border:1px solid transparent;
+  }
+  nav.toc a:hover{background:var(--teal-3);border-color:#c8e2dc;text-decoration:none}
+  main{padding:54px 0 80px}
+  section{margin-bottom:64px;scroll-margin-top:70px}
+  .sec-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:22px}
+  .sec-num{
+    flex:0 0 auto;width:48px;height:48px;border-radius:14px;
+    display:grid;place-items:center;
+    background:var(--teal);color:#fff;font-weight:800;font-size:1.1rem;
+    box-shadow:0 6px 16px rgba(15,92,87,.22);
+  }
+  h2{font-size:clamp(1.35rem,2.6vw,1.9rem);margin:0;line-height:1.5}
+  .sec-head p{margin:4px 0 0;color:var(--muted);font-size:.97rem}
+  h3{font-size:1.18rem;margin:0 0 8px;color:#123f3b}
+  p{margin:0 0 14px}
+  .lead{font-size:1.06rem;color:#2b4441}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;box-shadow:var(--shadow);
+  }
+  .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  @media (max-width:900px){
+    .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  }
+  .tag{
+    display:inline-block;font-size:.75rem;padding:3px 10px;border-radius:999px;
+    background:var(--teal-3);color:var(--teal);border:1px solid #c8e2dc;
+    margin-bottom:10px;
+  }
+  .tag.gold{background:var(--gold-2);color:#7c4d10;border-color:#ead3ad}
+  .tag.rose{background:var(--rose-2);color:#7e2f3c;border-color:#ecc7ce}
+  .tag.violet{background:var(--violet-2);color:#4b3a75;border-color:#d5cdea}
+  .tag.green{background:var(--green-2);color:#24532f;border-color:#c4dcc9}
+  .muted{color:var(--muted)}
+  .small{font-size:.9rem}
+  .mono{
+    font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+    font-size:.86em;background:#f1f3ef;border:1px solid #e2e5de;
+    padding:1px 6px;border-radius:6px;direction:ltr;display:inline-block;
+    unicode-bidi:embed;
+  }
+  /* ===== Pipeline ===== */
+  .pipeline{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:0;
+    align-items:stretch;margin:8px 0 4px;
+  }
+  .pipe-step{
+    position:relative;background:#fff;border:1px solid var(--line);
+    border-radius:16px;padding:18px 14px 16px;margin:0 6px;
+    box-shadow:0 6px 16px rgba(22,42,40,.05);
+  }
+  .pipe-step .n{
+    display:grid;place-items:center;width:30px;height:30px;border-radius:50%;
+    background:var(--teal-3);color:var(--teal);font-weight:800;font-size:.86rem;
+    margin-bottom:8px;
+  }
+  .pipe-step b{display:block;font-size:.98rem;margin-bottom:4px}
+  .pipe-step span{display:block;color:var(--muted);font-size:.83rem;line-height:1.7}
+  .pipe-step::after{
+    content:"←";position:absolute;top:50%;left:-19px;transform:translateY(-50%);
+    color:#9bb7b2;font-size:1.25rem;
+  }
+  .pipe-step:last-child::after{display:none}
+  @media (max-width:950px){
+    .pipeline{grid-template-columns:1fr;gap:10px}
+    .pipe-step{margin:0}
+    .pipe-step::after{content:"↓";top:auto;bottom:-22px;left:50%;transform:translateX(-50%)}
+    .pipe-step:last-child::after{display:none}
+  }
+  /* ===== Flow generic ===== */
+  .flow{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .flow-row{display:flex;align-items:stretch;gap:12px}
+  .flow-row.center{justify-content:center}
+  .node{
+    flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:16px;box-shadow:0 5px 14px rgba(22,42,40,.05);
+  }
+  .node h4{margin:0 0 6px;font-size:1rem;color:#123f3b}
+  .node p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.75}
+  .node.src{border-top:4px solid var(--teal-2)}
+  .node.build{border-top:4px solid #c58a35}
+  .node.check{border-top:4px solid var(--rose)}
+  .node.human{border-top:4px solid var(--violet)}
+  .node.db{border-top:4px solid var(--green)}
+  .arrow-down{
+    text-align:center;color:#8aa8a3;font-size:1.35rem;line-height:1;
+    padding:6px 0;
+  }
+  .arrow-inline{color:#8aa8a3;font-size:1.25rem;align-self:center}
+  /* ===== Decision tree ===== */
+  .tree{display:flex;flex-direction:column;gap:0}
+  .tree-q{
+    background:linear-gradient(135deg,#0f5c57,#147a72);color:#fff;
+    border-radius:16px;padding:18px 20px;text-align:center;font-weight:700;
+  }
+  .tree-q small{display:block;font-weight:400;color:#cfe9e3;font-size:.82rem;margin-top:4px}
+  .tree-split{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+  .tree-branch{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;
+    position:relative;
+  }
+  .tree-branch::before{
+    content:"";position:absolute;top:-16px;left:50%;width:2px;height:16px;background:#b9d3ce;
+  }
+  .tree-branch b{display:block;margin-bottom:6px;color:#123f3b}
+  .tree-branch p{font-size:.86rem;color:var(--muted);margin:0 0 8px}
+  .mini-formula{
+    background:#f6f7f2;border:1px dashed #cfd8cc;border-radius:10px;
+    padding:9px 11px;font-size:.82rem;color:#40514e;line-height:1.8;
+  }
+  @media (max-width:900px){.tree-split{grid-template-columns:1fr}}
+  /* ===== Section cards ===== */
+  .section-card{
+    background:#fff;border:1px solid var(--line);border-radius:18px;
+    padding:22px;box-shadow:var(--shadow);height:100%;
+  }
+  .section-card .head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .section-card .icon{
+    width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+    background:var(--teal-3);color:var(--teal);font-weight:800;font-size:.95rem;
+    flex:0 0 auto;
+  }
+  .section-card h3{margin:0;font-size:1.12rem}
+  .section-card .role{color:var(--muted);font-size:.8rem;margin-top:1px}
+  .section-card ul{margin:10px 0 0;padding-inline-start:20px}
+  .section-card li{margin-bottom:6px;font-size:.9rem;color:#334a47}
+  .section-card .sources{
+    margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);
+    font-size:.8rem;color:var(--muted);
+  }
+  .section-card .sources b{color:#2c4b47}
+  /* ===== Summary 4 ===== */
+  .four{display:flex;flex-direction:column;gap:0}
+  .four-step{
+    display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:start;
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;
+    box-shadow:0 5px 14px rgba(22,42,40,.05);
+  }
+  .four-step .big{
+    width:54px;height:54px;border-radius:14px;display:grid;place-items:center;
+    font-weight:800;font-size:1.15rem;background:var(--gold-2);color:#7c4d10;
+    border:1px solid #ead3ad;
+  }
+  .four-step h4{margin:0 0 4px;font-size:1.02rem}
+  .four-step p{margin:0;color:var(--muted);font-size:.9rem}
+  .four-step .src{display:inline-block;margin-top:6px;font-size:.78rem;color:var(--teal)}
+  .four .arrow-down{padding:3px 0}
+  /* ===== Gate ===== */
+  .funnel{
+    display:grid;grid-template-columns:1.05fr 1.35fr 1fr;gap:16px;align-items:start;
+  }
+  .funnel-col h4{margin:0 0 10px;font-size:.98rem}
+  .gate-list{display:flex;flex-direction:column;gap:8px}
+  .gate-item{
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:10px 12px;font-size:.84rem;
+  }
+  .gate-item b{color:#65303a}
+  .verdict{
+    border-radius:16px;padding:18px;text-align:center;font-weight:700;
+  }
+  .verdict.fail{background:var(--rose-2);border:1px solid #e8c2c9;color:#7e2f3c}
+  .verdict.pass{background:var(--green-2);border:1px solid #c4dcc9;color:#24532f}
+  .verdict small{display:block;font-weight:400;font-size:.8rem;margin-top:6px;line-height:1.7}
+  @media (max-width:950px){.funnel{grid-template-columns:1fr}}
+  /* ===== Table ===== */
+  .table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+  table{width:100%;border-collapse:collapse;min-width:720px}
+  th,td{padding:13px 14px;text-align:right;vertical-align:top;border-bottom:1px solid #edf0ea}
+  th{background:#f3f6f1;color:#24433f;font-size:.86rem}
+  td{font-size:.88rem;color:#334a47}
+  tr:last-child td{border-bottom:none}
+  td b{color:#173f3b}
+  /* ===== Callouts ===== */
+  .callout{
+    display:grid;grid-template-columns:44px 1fr;gap:14px;
+    border-radius:16px;padding:18px;border:1px solid;
+  }
+  .callout .mark{font-size:1.35rem;line-height:1;text-align:center}
+  .callout h4{margin:0 0 4px;font-size:1rem}
+  .callout p{margin:0;font-size:.9rem}
+  .callout.warn{background:#fdf6e8;border-color:#ecd8b4;color:#684817}
+  .callout.info{background:#eaf5f2;border-color:#c6e1db;color:#1c4d47}
+  .callout.danger{background:#fbecef;border-color:#ecc7ce;color:#6f2935}
+  .callout.neutral{background:#f4f2fb;border-color:#dad4ef;color:#44386b}
+  /* ===== Example ===== */
+  .example{
+    background:linear-gradient(180deg,#fff 0%,#fcfbf6 100%);
+    border:1px solid #e5dcc8;border-radius:18px;padding:24px;
+  }
+  .example-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .example-head .root{
+    font-size:1.6rem;font-weight:800;color:var(--teal);
+    background:#e9f3f0;border:1px solid #cfe4df;border-radius:14px;padding:2px 18px;
+  }
+  .example blockquote{
+    margin:12px 0;padding:14px 18px;border-inline-start:4px solid #d8b26a;
+    background:#fffdf7;border-radius:0 12px 12px 0;color:#3c4d4a;font-size:.92rem;
+  }
+  .example .removed{
+    background:#fbecef;border:1px solid #ecc7ce;border-radius:12px;padding:12px 14px;
+    color:#6f2935;font-size:.88rem;
+  }
+  /* ===== Status ===== */
+  .status-flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+  .status{
+    flex:1 1 170px;background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:14px;text-align:center;position:relative;
+  }
+  .status b{display:block;font-size:.92rem;margin-bottom:4px}
+  .status span{display:block;font-size:.78rem;color:var(--muted)}
+  .status.active{border:2px solid var(--violet);background:var(--violet-2)}
+  .status.done{border:2px solid var(--green);background:var(--green-2)}
+  .status-arrow{align-self:center;color:#8aa8a3;font-size:1.3rem}
+  /* ===== Misc ===== */
+  .divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:30px 0}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+  .kpi b{display:block;font-size:1.35rem;color:var(--teal);line-height:1.4}
+  .kpi span{display:block;font-size:.78rem;color:var(--muted);margin-top:2px}
+  @media (max-width:800px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  footer{
+    border-top:1px solid var(--line);padding:28px 0 46px;color:var(--muted);
+    font-size:.84rem;background:#f6f5ef;
+  }
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  @media print{
+    nav.toc{display:none}
+    header.hero{padding:34px 0;background:#0f5c57 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{font-size:12pt;background:#fff}
+    section{page-break-inside:avoid;margin-bottom:34px}
+    .card,.section-card,.table-wrap,.example{box-shadow:none}
+    a{color:inherit;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">منهجية 2.4 · دليل بصري تنفيذي</div>
+    <h1>كيف تُبنى ملخصات الجذور؟</h1>
+    <p>
+      شرحٌ مبسّط لخط الإنتاج الذي يحوّل أرشيف الجذر المعجمي إلى ستة نصوص مترابطة:
+      الحسي، التطور، التشريح، الشبكة، الفروق، والجامع — ثم يمرّرها على بوابة قبول صارمة
+      ومراجعة إسناد بشرية قبل أي كتابة في القاعدة.
+    </p>
+    <div class="hero-meta">
+      <span class="chip">بلا كود وبلا مقتطفات برمجية</span>
+      <span class="chip">مخططات انسيابية</span>
+      <span class="chip">قابل للطباعة</span>
+      <span class="chip">النسخة 2.4</span>
+      <span class="chip">تحديث القاعدة 7.1 — 2026-11-12</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="فهرس الصفحة">
+  <div class="wrap">
+    <a href="#idea">الفكرة</a>
+    <a href="#pipeline">خط الإنتاج</a>
+    <a href="#origin">تحديد الأصل</a>
+    <a href="#sections">الأقسام الستة</a>
+    <a href="#summary">الجامع الرباعي</a>
+    <a href="#gate">البوابة</a>
+    <a href="#human">المراجعة البشرية</a>
+    <a href="#example">مثال أرض</a>
+    <a href="#rules">ما لا نفعله</a>
+    <a href="#sources">خريطة المصادر</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ================= 1 ================= -->
+<section id="idea">
+  <div class="sec-head">
+    <div class="sec-num">1</div>
+    <div>
+      <h2>الفكرة في سطر واحد</h2>
+      <p>ليست الخوارزمية «توليدًا حرًّا» من ذاكرة النموذج، بل <b>تركيبٌ مقيّد بالأرشيف</b>: كل دعوى في النص يجب أن يكون لها أثرٌ يمكن تتبعه في مادة الجذر.</p>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <span class="tag">المدخلات</span>
+      <h3>أربعة مصادر لا تُخالَف</h3>
+      <ul>
+        <li><b>أرشيف الجذر:</b> المقاييس، المحكم، الصحاح، اللسان، التاج، كتاب العين، أساس البلاغة، المفردات، الفروق، النزهة، البصائر، عمدة الحفاظ، ابن عاشور، مدونة ليدز.</li>
+        <li><b>صف الجذر في القاعدة:</b> النص الحالي، المراجع، عدد المواضع، الصيغ، السور.</li>
+        <li><b>منهجية 2.4:</b> قواعد الصياغة والبنية والفحص.</li>
+        <li><b>قائمة الدفعة:</b> ترتيب الجذور وحالة كل جذر: جاهز، إصلاح موجّه، إعادة كتابة، أو إعادة بناء.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag green">المخرجات</span>
+      <h3>بطاقة جذر واحدة</h3>
+      <ul>
+        <li><b>ستة نصوص:</b> الحسي، التطور، التشريح، الشبكة، الفروق، الجامع.</li>
+        <li><b>ستة حقول مراجع:</b> تُستخرج آليًّا من الأقواس داخل النصوص.</li>
+        <li><b>حالة مراجعة:</b> تبقى «بانتظار توقيع بشري» حتى يقرأ المدقق كل دعوى مقابل مصدرها.</li>
+        <li><b>سجل تغيير:</b> ماذا تغيّر، ولماذا، وما حالة البوابة قبل وبعد.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="kpis">
+    <div class="kpi"><b>1,642</b><span>جذرًا في القاعدة</span></div>
+    <div class="kpi"><b>147</b><span>جذرًا في الموجة الأولى</span></div>
+    <div class="kpi"><b>6</b><span>أقسام لكل بطاقة</span></div>
+    <div class="kpi"><b>4</b><span>فقرات في الجامع</span></div>
+  </div>
+
+  <div class="callout info" style="margin-top:18px">
+    <div class="mark">◉</div>
+    <div>
+      <h4>القاعدة الذهبية</h4>
+      <p>إذا لم يكن في الأرشيف نصٌّ يسند الدعوى، فلا تُكتب الدعوى. لا نملأ الفراغ بالحدس، ولا نستبدل الصمت بعبارات نفي مثل «لم يرد في كذا».</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2 ================= -->
+<section id="pipeline">
+  <div class="sec-head">
+    <div class="sec-num">2</div>
+    <div>
+      <h2>خط الإنتاج الكامل</h2>
+      <p>عشر محطات، من تدقيق الحالة إلى توثيق الدفعة. كل محطة لها مخرج واضح، ولا تنتقل إلى التالية إلا بعد استيفاء شرطها.</p>
+    </div>
+  </div>
+
+  <div class="pipeline">
+    <div class="pipe-step"><div class="n">1</div><b>تدقيق وتصنيف</b><span>فحص آلي لكل جذر: جاهز / إصلاح موجّه / إعادة كتابة / إعادة بناء.</span></div>
+    <div class="pipe-step"><div class="n">2</div><b>اختيار الدفعة</b><span>الموجة ثم الدفعة من قائمة معلنة، لا اختيار عشوائي.</span></div>
+    <div class="pipe-step"><div class="n">3</div><b>تفريغ الأرشيف</b><span>جمع كل مواد الجذر في ملف قراءة واحد: المقاييس أولًا، ثم المعاجم والفروق والوجوه.</span></div>
+    <div class="pipe-step"><div class="n">4</div><b>تحديد الأصل</b><span>كم أصلًا؟ ما نمط كل أصل؟ ما قيده الحسي؟ ما أقرب مرادف يُحترز منه؟</span></div>
+    <div class="pipe-step"><div class="n">5</div><b>صياغة الأقسام</b><span>لكل قسم مصادره وشكله وممنوعاته؛ لا يُكتب قسم بمصادر قسم آخر.</span></div>
+  </div>
+
+  <div class="arrow-down">↓</div>
+
+  <div class="pipeline">
+    <div class="pipe-step"><div class="n">6</div><b>استخراج المراجع</b><span>كل قوس مصدر يُطابق مادة موجودة في الأرشيف؛ والحقول تُعاد من النص.</span></div>
+    <div class="pipe-step"><div class="n">7</div><b>بوابة صارمة</b><span>فحص بنيوي ودلالي ولغوي؛ أي راية توقف التطبيق.</span></div>
+    <div class="pipe-step"><div class="n">8</div><b>مراجعة إسناد</b><span>يدويًا: كل جملة تُقابل بنصها في الأرشيف. البوابة الخضراء لا تعني صحة الدعوى.</span></div>
+    <div class="pipe-step"><div class="n">9</div><b>نسخة احتياطية</b><span>قبل الكتابة: نسخة من القاعدة + بصمة تحقق + فحص سلامة.</span></div>
+    <div class="pipe-step"><div class="n">10</div><b>تطبيق وتوثيق</b><span>كتابة معاملة واحدة، ثم فحص بعدي، ثم تحديث سجل التغيير والخطة.</span></div>
+  </div>
+
+  <div class="callout warn" style="margin-top:22px">
+    <div class="mark">!</div>
+    <div>
+      <h4>الترتيب ليس شكلًا</h4>
+      <p>لا يُسمح بتخطي محطة المراجعة اليدوية لأن البوابة «خضراء». البوابة تتحقق من <b>وجود المصدر</b> ومن <b>شروط الصياغة</b>، لكنها لا تقرأ المعنى ولا تحكم إن كانت الجملة فعلًا مطابقة لما قاله المعجم.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3 ================= -->
+<section id="origin">
+  <div class="sec-head">
+    <div class="sec-num">3</div>
+    <div>
+      <h2>من الأرشيف إلى الأصل: شجرة القرار</h2>
+      <p>أول سؤال يُطرح على كل جذر: هل نصَّت المعاجم — وعلى رأسها المقاييس — على أصل واحد، أم على أصول متباينة، أم على كلمات غير منقاسة لا يجمعها أصل؟</p>
+    </div>
+  </div>
+
+  <div class="tree">
+    <div class="tree-q">
+      ماذا يقول «المقاييس» صراحةً عن الجذر؟
+      <small>النص الصريح مقدَّم على أي استنتاج لاحق. وإن غاب الجذر من المقاييس ننتقل إلى المعاجم الأخرى.</small>
+    </div>
+    <div class="tree-split">
+      <div class="tree-branch">
+        <span class="tag">الحالة الأولى</span>
+        <b>أصل واحد</b>
+        <p>يُحدَّد نمطه من الأنماط السبعة، ثم يُصاغ سطر أول واحد يجمع: النمط + المدرَك الحقيقي (حسي أو وضعي/علاقي/حدّي) + الآلية أو القيد + الاحتراز + الضابط، بعد استكمال بطاقة التأصيل (7.1).</p>
+        <div class="mini-formula">مثال: أصل حركي واحد ← «الانتقال من موضع إلى موضع» ← قيد الاستعمال ← «بخلاف مجرد…» ← «والضابط المأثور…».</div>
+      </div>
+      <div class="tree-branch">
+        <span class="tag gold">الحالة الثانية</span>
+        <b>أصول متباينة</b>
+        <p>لا تُدمج ولا تُختزل. يُفتتح السطر بعبارة <b>الأصل المادي العام (عدد أصول متباينة)</b>، ثم يُرقَّم كل أصل، ولكل أصل <b>بخلاف</b> مستقل وقيد استعمالي خاص.</p>
+        <div class="mini-formula">الأول: …؛ بخلاف مجرد … الثاني: …؛ بخلاف مجرد … الثالث: …؛ بخلاف مجرد … ثم الضابط الجامع.</div>
+      </div>
+      <div class="tree-branch">
+        <span class="tag rose">الحالة الثالثة</span>
+        <b>كلمات غير منقاسة</b>
+        <p>إذا وصف المصدر الجذر بأنه «كلمات غير منقاسة لا يشبه بعضها بعضًا»، فلا يُفتعل أصل جامع. يُنصّ على تعدد الكلمات واختلافها، ويُبنى السطر على نفي الأصل الواحد لا على اختراعه.</p>
+        <div class="mini-formula">لا أصل واحد يجمعها ← تُذكر الكلمات كما هي ← الاحتراز من «الأصل الواحد» ← الضابط المأثور في المصدر.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>الأنماط السبعة التي يبدأ بها السطر الأول</h3>
+  <div class="grid-3" style="margin-top:14px">
+    <div class="card"><span class="tag">1</span><h3>مشهد حرفي مركّب</h3><p class="small muted">مثل صهر الذهب في البوتقة. يُذكر المشهد وآليته المادية.</p></div>
+    <div class="card"><span class="tag">2</span><h3>حركة ووضع عام</h3><p class="small muted">ذهاب، قيام، مدّ، نزول. يُكتفى بالمتجه الحركي دون افتعال أدوات.</p></div>
+    <div class="card"><span class="tag">3</span><h3>هيئة وشكل وتركيب</h3><p class="small muted">عوج الخشب، نتوء الحدبة، صلابة الحجر. تُعرَّف بالصورة العينية.</p></div>
+    <div class="card"><span class="tag">4</span><h3>صوت ومحاكاة طبيعية</h3><p class="small muted">صوت الحلي الخفي، صلصلة الفخار. يُعرَّف بالحدث الصوتي ومصدره.</p></div>
+    <div class="card"><span class="tag">5</span><h3>نسبة مكانية ووضعية وحدّية</h3><p class="small muted">فصل حقيقي، دنوّ مسافة، وضع الشيء في غير موضعه، تجاوز الحدّ. تُعرَّف بالنسبة أو الحدّ لا بمشهد جسماني متفرع.</p></div>
+    <div class="card"><span class="tag gold">6</span><h3>متعدد الأصول</h3><p class="small muted">أصلان أو ثلاثة متباينة. يُنص على العدد ويُرقَّم كل أصل.</p></div>
+    <div class="card" style="grid-column:span 1"><span class="tag green">7</span><h3>أصل عيني قائم</h3><p class="small muted">أسماء أعيان قديمة لا يُعرف لها حدث مادي أسبق: أرض، ماء. يُنص على أنها قائمة بذاتها.</p></div>
+    <div class="card" style="grid-column:span 2;background:#f6fbf9">
+      <h3>لماذا هذا التصنيف مهم؟</h3>
+      <p class="small">
+        لأنه يمنع خطأين متقابلين: <b>التكلف</b> باختراع مشهد حركي وهمي لجذر اسمي، و<b>الإسقاط</b> بتعريف الأصل بنتيجته العرفية أو التعبدية اللاحقة.
+        فالأنماط ليست زينة نظرية، بل هي التي تحدد ما يُكتب في السطر الأول وما يُحذف.
+      </p>
+      <p class="small" style="margin-top:8px">
+        <b>تحديث 2026-11-12:</b> القاعدة 7.1 تمنع تصدير الفرع الحسي إذا كان الأصل وضعياً أو علاقياً أو حدّياً، وتوجب ذكر تعدد الأصول وأصل المدار، وأن يكون الضابط تعميماً للأصل لا تصحيحاً له.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4 ================= -->
+<section id="sections">
+  <div class="sec-head">
+    <div class="sec-num">4</div>
+    <div>
+      <h2>تشريح الأقسام الستة</h2>
+      <p>كل قسم له وظيفة مختلفة، ومصادر مختلفة، وممنوعات مختلفة. الخلط بينها هو أكثر ما يُفسد البطاقة.</p>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="section-card">
+      <div class="head"><div class="icon">ح</div><div><h3>المعنى الحسي</h3><div class="role">الأصل الجامع قبل البعثة (لا خصوص المشهد الحسي)</div></div></div>
+      <ul>
+        <li>يُقرأ نص المقاييس أولًا لتحديد عدد الأصول وصياغتها الحرفية.</li>
+        <li>يُصاغ السطر الأول: النمط + المدرَك الحقيقي (حسي أو وضعي) + الآلية/القيد + <b>بخلاف مجرد…</b> + <b>الضابط المأثور…</b> + المصدر.</li>
+        <li>تُستكمل قبل الكتابة <b>بطاقة التأصيل</b> (7.1): مدخل المقاييس، الأصول، أصل المدار، الفروع الحسية، الشاهد، الاحتراز، الضابط.</li>
+        <li>تُضاف الفروع فقط إذا وجدت مادة في الأرشيف: التشريح، الحيوان، الأدوات، الأماكن، الشاهد البيئي.</li>
+        <li>الشاهد القديم لا يُفبرك: يُنقل بنصه من الأرشيف، وإن غاب يُحذف بصمت.</li>
+        <li>ممنوع: أي استشهاد قرآني، أي مصطلح شرعي لاحق، أي استعارة، أي حشو نفي.</li>
+      </ul>
+      <div class="sources"><b>المصادر:</b> المقاييس، المحكم، الصحاح، اللسان، التاج، كتاب العين، أساس البلاغة، معجم لين.</div>
+    </div>
+
+    <div class="section-card">
+      <div class="head"><div class="icon">ت</div><div><h3>التطور القرآني</h3><div class="role">من الحس إلى العرف ثم التنزيل</div></div></div>
+      <ul>
+        <li>يُستخرج من المفردات مسار الانتقال: الاستعارة العرفية الأولى، ثم التجريد العقدي، ثم الاتساع الرسالي.</li>
+        <li>تُقرأ آيات الجذر في التحرير والتنوير، وتُذكر النكت البلاغية الموثقة فقط.</li>
+        <li>يُكتب نثرًا متصلًا، لا قوائم نقطية.</li>
+        <li>كل إحالة إلى ابن عاشور يجب أن تحمل مرساة سورة وآية صريحة.</li>
+        <li>ممنوع: سرد القصص الإسرائيلية، أو تحويل القسم إلى خطبة وعظية.</li>
+      </ul>
+      <div class="sources"><b>المصادر:</b> المفردات، التحرير والتنوير (سورة: آية).</div>
+    </div>
+
+    <div class="section-card">
+      <div class="head"><div class="icon">ص</div><div><h3>التشريح الصرفي</h3><div class="role">البنية والوزن والاشتقاق</div></div></div>
+      <ul>
+        <li>تُجمع الأفعال وأبوابها والمزيد والمصادر والمشتقات من عمدة الحفاظ والبصائر والمحكم وليدز.</li>
+        <li>تُصحَّح أخطاء الجداول الآلية: المرة ليست هيئة، والمصدر ليس جمع تكسير، والصفة ليست مصدرًا.</li>
+        <li>يُعرض في محاور: المجرد والمزيد، المصادر، المشتقات القرآنية، أحكام البنية الصوتية.</li>
+        <li>ممنوع: الروايات التاريخية، وعبارات النفي العفوية.</li>
+      </ul>
+      <div class="sources"><b>المصادر:</b> عمدة الحفاظ، البصائر، المحكم، مدونة ليدز.</div>
+    </div>
+
+    <div class="section-card">
+      <div class="head"><div class="icon">ش</div><div><h3>الشبكة القرآنية</h3><div class="role">الخريطة الإحصائية والوجوه</div></div></div>
+      <ul>
+        <li>يُعتمد <b>عدد مواضع الجذر في القاعدة</b>، لا طول قائمة ليدز ولا مجموع الصيغ.</li>
+        <li>تُذكر الصيغ الأكثر دورانًا والسور الأكثر استقبالًا للجذر.</li>
+        <li>تُنتقى 4–8 آيات حاكمة (أو كل الآيات إن كانت 1–3)، ويُتحقق أن الجذر وارد فيها فعلًا.</li>
+        <li>تُضاف الوجوه الدلالية من النزهة والدامغاني عند وجودها.</li>
+      </ul>
+      <div class="sources"><b>المصادر:</b> قاعدة الصرف، النزهة، الدامغاني، مدونة ليدز.</div>
+    </div>
+
+    <div class="section-card">
+      <div class="head"><div class="icon">ف</div><div><h3>الفروق الدقيقة</h3><div class="role">التمييز عن النظائر</div></div></div>
+      <ul>
+        <li>لا تُكتب كتلة فرق إلا إذا كان لها <b>مدخل حقيقي</b> في الفروق أو المفردات أو كتب المتشابه.</li>
+        <li>كل كتلة: المائز الدلالي، الثمرة البيانية، ثم مثال إن وُجد دليل.</li>
+        <li>المثال القرآني أولًا، ولا يُخترع مثال من خارج المصادر.</li>
+        <li>إذا لم توجد مادة فروق مستقلة: تُكتب الجملة القياسية فقط إذا ثبت البحث السلبي؛ وإلا يُترك القسم بلا دعوى.</li>
+      </ul>
+      <div class="sources"><b>المصادر:</b> الفروق اللغوية، المفردات، كتب المتشابه النظمي.</div>
+    </div>
+
+    <div class="section-card">
+      <div class="head"><div class="icon">ج</div><div><h3>الملخص الجامع</h3><div class="role">تركيب رباعي</div></div></div>
+      <ul>
+        <li>أربع فقرات فقط، يفصل بينها سطر فارغ، بلا قوائم ولا عناوين داخلية.</li>
+        <li>الفقرة الأولى تبدأ بالأصل الفارق نفسه، وتستوعب كل المعاني المعجمية دون إسقاط.</li>
+        <li>الثانية: التطور القرآني. الثالثة: الفروق الموجزة. الرابعة: الإحصاء والمواضع الكبرى.</li>
+        <li>ممنوع: نسخ عبارات القوالب، أو تحويل الجامع إلى تكرار حرفي للأقسام.</li>
+      </ul>
+      <div class="sources"><b>المصادر:</b> حصيلة الأقسام الخمسة، مع إعادة صياغة مكثفة لا نسخًا.</div>
+    </div>
+  </div>
+
+  <div class="callout danger" style="margin-top:20px">
+    <div class="mark">×</div>
+    <div>
+      <h4>خطأ شائع: نقل نص قسم إلى قسم آخر</h4>
+      <p>لا يجوز أن يدخل الاستشهاد القرآني في الحسي، ولا أن تتحول الفروق إلى سرد تاريخي، ولا أن يصبح التشريح شرحًا دلاليًّا. كل قسم محكوم بمصادره ووظيفته.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5 ================= -->
+<section id="summary">
+  <div class="sec-head">
+    <div class="sec-num">5</div>
+    <div>
+      <h2>الجامع الرباعي: أربع فقرات بترتيب ثابت</h2>
+      <p>هذا هو القسم الوحيد الذي يُقاس بعدد الفقرات، لا بعدد النقاط. الترتيب نفسه جزء من المعنى.</p>
+    </div>
+  </div>
+
+  <div class="four">
+    <div class="four-step">
+      <div class="big">1</div>
+      <div>
+        <h4>الاستيعاب المعجمي الكامل</h4>
+        <p>يبدأ بالأصل الفارق نفسه — بنفس آلية الحسي وقيده — ثم يستوعب المعاني الحسية والمادية والتشريحية والحيوانية والجغرافية بصياغة مكثفة. لا يُسقط فرعًا لأنه «قليل»، ولا يحشو تكرارًا.</p>
+        <span class="src">المرجع: المقاييس + المعاجم الخمسة + المفردات عند الحاجة.</span>
+      </div>
+    </div>
+    <div class="arrow-down">↓</div>
+    <div class="four-step">
+      <div class="big">2</div>
+      <div>
+        <h4>التطور القرآني</h4>
+        <p>كيف ارتقى اللفظ من الحس إلى العرف، ثم إلى التجريد العقدي، ثم إلى الاتساع التشريعي والبلاغي. تُذكر الآيات المركزية والنكت الموثقة، لا كل ما قيل في التفسير.</p>
+        <span class="src">المرجع: المفردات + التحرير والتنوير.</span>
+      </div>
+    </div>
+    <div class="arrow-down">↓</div>
+    <div class="four-step">
+      <div class="big">3</div>
+      <div>
+        <h4>الفروق الموجزة</h4>
+        <p>أقرب نظير أو نظيرين، مع المائز الجوهري والثمرة البيانية. تُختار الفروق التي لها مادة حقيقية، لا كل فروق الدنيا.</p>
+        <span class="src">المرجع: الفروق + المفردات + النزهة عند الحاجة.</span>
+      </div>
+    </div>
+    <div class="arrow-down">↓</div>
+    <div class="four-step">
+      <div class="big">4</div>
+      <div>
+        <h4>الإحصاء والمواضع الكبرى</h4>
+        <p>العدد الإجمالي، أبرز الصيغ والسور، ثم 2–4 شواهد حاكمة. العدد من القاعدة، والشواهد من الآيات التي تحتوي الجذر فعلًا.</p>
+        <span class="src">المرجع: قاعدة الصرف + مدونة ليدز + آيات القرآن.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout info" style="margin-top:20px">
+    <div class="mark">۴</div>
+    <div>
+      <h4>اختبار سريع للجامع</h4>
+      <p>اقسم النص على سطر فارغ: يجب أن يعطيك أربع فقرات غير فارغة. إن أعطاك ثلاثًا أو خمسًا، أو كان فيه عنوان نقطي، فهو مرفوض قبل أن يُقرأ معناه.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6 ================= -->
+<section id="gate">
+  <div class="sec-head">
+    <div class="sec-num">6</div>
+    <div>
+      <h2>البوابة الصارمة: ما الذي تُسقطه؟</h2>
+      <p>البوابة ليست مدققًا لغويًّا شاملًا، بل <b>مصفاة شروط قابلة للقياس</b>. وظيفتها منع الأخطاء المتكررة قبل أن تصل إلى القاعدة.</p>
+    </div>
+  </div>
+
+  <div class="funnel">
+    <div class="funnel-col">
+      <h4>المكوّنات</h4>
+      <div class="gate-list">
+        <div class="gate-item"><b>النص المرشّح</b><br>ستة نصوص + ستة حقول مراجع، في ذاكرة مؤقتة.</div>
+        <div class="gate-item"><b>أرشيف الجذر</b><br>يُقرأ من القرص عند الفحص، لا من النص نفسه.</div>
+        <div class="gate-item"><b>سياق القرآن</b><br>أسماء السور وأرقام الآيات، والتحقق أن الجذر وارد في الآية.</div>
+      </div>
+    </div>
+
+    <div class="funnel-col">
+      <h4>عائلات الفحص</h4>
+      <div class="gate-list">
+        <div class="gate-item"><b>البنية:</b> الحقول الستة موجودة، غير فارغة، وضمن حدود الطول.</div>
+        <div class="gate-item"><b>الفارق:</b> السطر الأول أطول من 80 حرفًا، فيه «بخلاف»، وفيه «الضابط المأثور» أو «كل ما»، وفيه مؤشر سببي وعلامة نمط.</div>
+        <div class="gate-item"><b>القوالب:</b> حظر «كلمة تدل على» وكل عبارات القالب البرمجي في جميع الأقسام.</div>
+        <div class="gate-item"><b>المراجع:</b> تطابق ثنائي الاتجاه بين الأقواس والحقول، ووجود كل مصدر في الأرشيف.</div>
+        <div class="gate-item"><b>القرآن:</b> لا أرقام مجردة، ولا سورة خاطئة، ولا آية لا تحتوي الجذر، ولا ابن عاشور بلا مرساة.</div>
+        <div class="gate-item"><b>الحسي:</b> خالٍ من الاستشهاد القرآني ومن المصطلحات الشرعية.</div>
+        <div class="gate-item"><b>الصرف:</b> لا خلط بين المرة والهيئة، ولا وصف المصدر بجمع التكسير.</div>
+        <div class="gate-item"><b>الأرشيف:</b> موجود وغير فارغ، والجملة القياسية لا تُقبل إلا بدليل غياب.</div>
+        <div class="gate-item"><b>الجامع:</b> أربع فقرات بالضبط.</div>
+        <div class="gate-item"><b>الفروق:</b> لا «الفرق بين…» بلا مدخل حقيقي في مدونة الفروق.</div>
+      </div>
+    </div>
+
+    <div class="funnel-col">
+      <h4>النتيجة</h4>
+      <div class="verdict fail">
+        راية واحدة = توقف
+        <small>يُحفظ المرشّح في ملف فشل، ولا تُكتب القاعدة. تُعاد الصياغة من موضع الخلل، لا تُجمَّل الراية.</small>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="verdict pass">
+        صفر رايات = مرشّح
+        <small>ليس إذنًا نهائيًّا: المرشّح ينتقل إلى مراجعة الإسناد البشرية. البوابة أثبتت الشكل، لا الحقيقة.</small>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="verdict" style="background:var(--violet-2);border:1px solid #d5cdea;color:#4b3a75">
+        مراجعة بشرية
+        <small>كل دعوى تُقابل بنصها. إن اختلفت الجملة عن المصدر، يُعاد التحرير ولو كانت البوابة خضراء.</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>الفحص</th><th>ما الذي يمنعه؟</th><th>مثال على الرفض</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>قالب «كلمة تدل على»</b></td><td>نسخ عبارة المقاييس حرفيًّا دون تكييفها في سطر الأصل.</td><td>سطر أول يبدأ بـ«كلمة تدل على…».</td></tr>
+        <tr><td><b>عبارات القالب</b></td><td>حشو آلي متكرر في أي قسم أو في الجامع.</td><td>«وقوعه العيني في موضعه المشاهد» داخل الجامع.</td></tr>
+        <tr><td><b>الفارق الجذري والتأصيل</b></td><td>سطر أول قصير، أو بلا احتراز، أو بلا ضابط، أو بلا نمط، أو مصدَّر بفرع حسّي بينما الأصل وضعي/علاقي/حدّي، أو تعدد أصول غير مذكور.</td><td>«الأصل المادي العام: أصل واحد» فقط، أو «ماء الوادي» أصلاً لـ«ظلم».</td></tr>
+        <tr><td><b>تكافؤ المراجع</b></td><td>مرجع في النص بلا حقل، أو حقل بلا مرجع، أو مرجع غير موجود في الأرشيف.</td><td>[الفرق] بينما الأرشيف لا يحوي مادة فروق.</td></tr>
+        <tr><td><b>الاستشهاد القرآني</b></td><td>أرقام مجردة، أو سورة غير صحيحة، أو آية لا تحتوي الجذر.</td><td>[2:22] بدل [البقرة: 22].</td></tr>
+        <tr><td><b>الحسي</b></td><td>إدخال آية أو مصطلح شرعي لاحق في قسم ما قبل البعثة.</td><td>ذكر «الصلاة» أو «الكفر» في الحسي.</td></tr>
+        <tr><td><b>الجامع</b></td><td>فقرات ناقصة أو زائدة.</td><td>جامع من فقرة واحدة أو فقرتين.</td></tr>
+        <tr><td><b>الفروق</b></td><td>اختراع عنوان فرق لا أصل له في المدونة.</td><td>«الفرق بين الأرض والتراب» بلا مدخل.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= 7 ================= -->
+<section id="human">
+  <div class="sec-head">
+    <div class="sec-num">7</div>
+    <div>
+      <h2>المراجعة البشرية: أين تنتهي الآلة ويبدأ الحكم؟</h2>
+      <p>هذه ليست خطوة شكلية. هي الفارق بين «نص يمرّ البوابة» و«نص يُعتمد».</p>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <span class="tag violet">قائمة المدقق</span>
+      <h3>ستة أسئلة لكل جملة</h3>
+      <ol style="padding-inline-start:22px;margin:10px 0 0">
+        <li>أين نصّ المصدر الذي تسنده هذه الجملة؟</li>
+        <li>هل الجملة مطابقة للنص، أم أنها توسّع أو تختصر اختصارًا مخلًّا؟</li>
+        <li>هل الرقم من عدد المواضع المعتمد، أم من طول قائمة أو مجموع صيغ؟</li>
+        <li>هل الجذر متعدد الأصول؟ هل ذُكر كل أصل؟ هل دُمج أصلان؟</li>
+        <li>هل الشاهد القرآني فعلًا يحتوي الجذر؟</li>
+        <li>هل الفرق المذكور له مدخل حقيقي، أم أنه استنتاج من الذاكرة؟</li>
+      </ol>
+    </div>
+    <div class="card">
+      <span class="tag rose">إشارات خطر</span>
+      <h3>متى نعيد التحرير؟</h3>
+      <ul>
+        <li>جملة جميلة بلا مصدر محدد.</li>
+        <li>تعميم لم يقله المعجم: «كل…» أو «لا يقال…» بلا نص.</li>
+        <li>خلط بين أصلين في سطر واحد.</li>
+        <li>مرجع موجود في الأرشيف لكن النص لا يقول ما نُسب إليه.</li>
+        <li>عدد إحصائي يخالف حقل المواضع المعتمد.</li>
+        <li>فرق لغوي مأخوذ من الذاكرة لا من مدخل.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>حالة الجذر: لا ترقية جماعية</h3>
+  <div class="status-flow" style="margin-top:14px">
+    <div class="status"><b>مسودة</b><span>نص أولي غير مفحوص</span></div>
+    <div class="status-arrow">←</div>
+    <div class="status"><b>مرشّح</b><span>نجح في البوابة الآلية</span></div>
+    <div class="status-arrow">←</div>
+    <div class="status active"><b>بانتظار توقيع بشري</b><span>الحالة الحالية للدفعات المنجزة</span></div>
+    <div class="status-arrow">←</div>
+    <div class="status done"><b>معتمد 2.4</b><span>بعد قراءة بشرية كاملة</span></div>
+  </div>
+
+  <div class="callout neutral" style="margin-top:18px">
+    <div class="mark">✍</div>
+    <div>
+      <h4>اسم النموذج وحالة الاعتماد</h4>
+      <p>النصوص الحالية تحمل اسم <span class="mono">DS-4.1F/M-V2.4-beta</span> وتبقى بحالة <b>pending-human-signoff</b>. هذا يعني: بُنيت وفق 2.4، لكنها لم تُرقَّ بعد إلى الاعتماد البشري النهائي. لا تُرقّى دفعة كاملة إلى 2.4 بمجرد نجاح البوابة.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8 ================= -->
+<section id="example">
+  <div class="sec-head">
+    <div class="sec-num">8</div>
+    <div>
+      <h2>مثال تطبيقي: جذر «أرض»</h2>
+      <p>كيف تترجم قواعد الخوارزمية إلى قرارات ملموسة على جذر واحد؟</p>
+    </div>
+  </div>
+
+  <div class="example">
+    <div class="example-head">
+      <div class="root">أرض</div>
+      <div>
+        <b>ثلاثة أصول متباينة</b>
+        <div class="small muted">نص المقاييس: «الهمزة والراء والضاد ثلاثة أصول…»</div>
+      </div>
+    </div>
+
+    <p><b>الخطوة 1 — قراءة الأصل:</b> نص المقاييس صريح في ثلاثة أصول: الأصل الأول: كل شيء يسفل ويقابل السماء؛ والثاني: الزُّكمة؛ والثالث: الرِّعدة. لا يجوز دمجها في أصل واحد.</p>
+
+    <p><b>الخطوة 2 — صياغة السطر الأول:</b> يُفتتح بعدد الأصول، ثم يُرقَّم كل أصل، ولكل أصل احترازه المستقل:</p>
+    <blockquote>
+      <span class="small muted">نموذج توضيحي للتركيب، لا نصًّا نهائيًّا:</span><br>
+      الأصل المادي العام (ثلاثة أصول متباينة): الأول الجرم السافل المقابل للسماء…؛ بخلاف مجرد الجهة العامة. الثاني الزُّكمة…؛ بخلاف مجرد المرض العام. الثالث الرِّعدة…؛ بخلاف مجرد الحركة. والضابط المأثور في المقاييس: …
+    </blockquote>
+
+    <p><b>الخطوة 3 — فحص الفروق:</b> الأرشيف يحوي مادة للمفردات، لكنه لا يحوي مادة مستقلة للفرق بين الأرض والدار، ولا بين الأرض والتراب. لذلك:</p>
+    <div class="removed">
+      يُحذف فارق «الأرض والدار» وفارق «الأرض والتراب» لأنهما بلا سند في الأرشيف، ويُقصر قسم الفروق على «الأرض والسماء» الذي له مادة فعلية.
+    </div>
+
+    <p style="margin-top:14px"><b>الخطوة 4 — الجامع:</b> الفقرة الأولى تبدأ بالأصل نفسه وتستوعب فروعه المعجمية، والثانية تنتقل إلى إحياء الأرض بالمطر وتليين القلوب، والثالثة تثبت الفرق مع السماء فقط، والرابعة تذكر العدد 461 موضعًا وأبرز السور والشواهد.</p>
+
+    <p><b>الدرس:</b> الخوارزمية لا تملأ الفراغ. وجود مرجع عام في الأرشيف لا يعني أن كل فرع منه مسند؛ ولا بد من مادة خاصة بالفرع الذي تُكتب فيه الدعوى.</p>
+  </div>
+</section>
+
+<!-- ================= 9 ================= -->
+<section id="rules">
+  <div class="sec-head">
+    <div class="sec-num">9</div>
+    <div>
+      <h2>ما لا تفعله الخوارزمية</h2>
+      <p>حدودٌ صريحة تحمي النص من التضخم والاختلاق، وتجعل المراجعة ممكنة.</p>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card"><span class="tag rose">ممنوع</span><h3>التوليد من الذاكرة</h3><p class="small muted">لا تُكتب دعوى معجمية لم ترد في الأرشيف. النموذج يركّب ويصوغ، لكنه لا يخترع مادة.</p></div>
+    <div class="card"><span class="tag rose">ممنوع</span><h3>تعريف الأصل بنتيجته</h3><p class="small muted">لا يُقال إن أصل الجذر «التعبد» أو «الإيمان» أو «الأخلاق»؛ هذه نتائج لاحقة، لا أصول مادية.</p></div>
+    <div class="card"><span class="tag rose">ممنوع</span><h3>دمج الأصول المتباينة</h3><p class="small muted">إذا نصّت المعاجم على أصلين أو ثلاثة، فلا تُجمع قسرًا في أصل واحد.</p></div>
+    <div class="card"><span class="tag rose">ممنوع</span><h3>الاستشهاد القرآني في الحسي</h3><p class="small muted">الحسي يصف عالم ما قبل البعثة. موضع الآيات هو التطور والشبكة والجامع.</p></div>
+    <div class="card"><span class="tag rose">ممنوع</span><h3>المراجع غير الموجودة</h3><p class="small muted">لا يُذكر مصدر لمجرد أنه «ينبغي» أن يقول ذلك. كل قوس يُطابق مادة فعلية.</p></div>
+    <div class="card"><span class="tag rose">ممنوع</span><h3>حشو النفي</h3><p class="small muted">لا «لم يرد في…» ولا «لا يوجد في…»؛ الصمت عن الغائب هو القاعدة.</p></div>
+    <div class="card"><span class="tag rose">ممنوع</span><h3>الاعتماد على طول القوائم</h3><p class="small muted">عدد المواضع من حقل الجذر المعتمد، لا من طول قائمة ليدز ولا من مجموع الصيغ.</p></div>
+    <div class="card"><span class="tag rose">ممنوع</span><h3>الترقية الجماعية</h3><p class="small muted">لا يتحول جذر إلى «معتمد 2.4» بمجرد نجاح الفحص الآلي. التوقيع البشري شرط.</p></div>
+    <div class="card"><span class="tag rose">ممنوع</span><h3>تجميل الفشل</h3><p class="small muted">عند ظهور راية، تُصلح الدعوى لا تُحذف الراية. إعادة الصياغة من موضع الخلل.</p></div>
+  </div>
+</section>
+
+<!-- ================= 10 ================= -->
+<section id="sources">
+  <div class="sec-head">
+    <div class="sec-num">10</div>
+    <div>
+      <h2>خريطة المصادر: من أين يُؤخذ كل قسم؟</h2>
+      <p>الالتزام بالمصدر المخصص لكل قسم يمنع التداخل ويجعل التتبع ممكنًا.</p>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>القسم</th><th>المصدر الأساسي</th><th>ما الذي يُؤخذ منه؟</th><th>ما الذي لا يُؤخذ؟</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>الحسي</b></td><td>المقاييس + المعاجم الخمسة + العين + الأساس + لين</td><td>عدد الأصول، نص الأصل، الفروع المادية، الشواهد القديمة، أسماء الأماكن والأعضاء والحيوان.</td><td>الآيات، المصطلحات الشرعية، الاستعارات، نتائج التطور.</td></tr>
+        <tr><td><b>التطور</b></td><td>المفردات + التحرير والتنوير</td><td>الانتقال العرفي، التجريد العقدي، الاتساع القرآني، النكت البلاغية الموثقة.</td><td>السرد القصصي، الآراء الكلامية، الحشو الوعظي.</td></tr>
+        <tr><td><b>التشريح</b></td><td>عمدة الحفاظ + البصائر + المحكم + ليدز</td><td>الأفعال والأبواب والمزيد والمصادر والمشتقات والأوزان وأحكام البنية.</td><td>التاريخ، التفسير الدلالي، الثناء على الجذر.</td></tr>
+        <tr><td><b>الشبكة</b></td><td>قاعدة الصرف + النزهة + الدامغاني + ليدز</td><td>العدد، الصيغ، السور، الشواهد، الوجوه الدلالية.</td><td>أرقام مجردة، شواهد لا تحتوي الجذر، إحصاء من طول القوائم.</td></tr>
+        <tr><td><b>الفروق</b></td><td>الفروق اللغوية + المفردات + المتشابه</td><td>المائز، الثمرة البيانية، المثال الموثق.</td><td>فروق من الذاكرة، أمثلة مخترعة، عناوين بلا مدخل.</td></tr>
+        <tr><td><b>الجامع</b></td><td>حصيلة الأقسام الخمسة</td><td>الأصل، التطور، الفروق، الإحصاء، بصياغة مكثفة.</td><td>النسخ الحرفي، التكرار، القوائم، القوالب.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout info" style="margin-top:20px">
+    <div class="mark">⌘</div>
+    <div>
+      <h4>ملاحظة عن الأرشيف</h4>
+      <p>الأرشيف هو مجموعة المواد المخزنة لكل جذر: نصوص المعاجم، الفروق، الوجوه، تفسير ابن عاشور، وإحصاءات ليدز. وليس كل جذر يحوي كل المصادر. الخوارزمية تتعامل مع الموجود، وتصمت عن الغائب، ولا تفترض وجود مادة لمجرد أن الجذر «مشهور».</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 11 ================= -->
+<section id="closing">
+  <div class="sec-head">
+    <div class="sec-num">11</div>
+    <div>
+      <h2>الخلاصة في ست جمل</h2>
+      <p>إن نسيت التفاصيل، فهذه هي البوصلة.</p>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card" style="background:#f6fbf9">
+      <ol style="padding-inline-start:22px;margin:0;line-height:2.1">
+        <li>الأرشيف هو المرجع، لا ذاكرة النموذج.</li>
+        <li>حدّد الأصل أولًا: واحد، أم أصول متباينة، أم كلمات غير منقاسة.</li>
+        <li>لكل قسم مصادره وشكله وممنوعاته.</li>
+        <li>الجامع أربع فقرات بالترتيب: معجم، تطور، فروق، إحصاء.</li>
+        <li>البوابة تفحص الشكل والوجود، والمدقق البشري يفحص المطابقة.</li>
+        <li>لا اعتماد نهائي بلا توقيع بشري، ولا ترقية جماعية.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <span class="tag green">علامة الجودة</span>
+      <h3>بطاقة جيدة = دعاوى قليلة مبرهنة</h3>
+      <p class="small">
+        ليست البطاقة الجيدة هي الأطول، ولا الأجمل لغةً، بل التي يمكنك أن تضع إصبعك على كل جملة فيها وتقول:
+        «هذه من المقاييس»، «هذه من المفردات»، «هذه من ابن عاشور»، «هذه من الفروق»، «هذا العدد من القاعدة».
+        وما لا تجد له مصدرًا، يُحذف.
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>دليل بصري لخوارزمية بناء ملخصات الجذور — الإصدار 2.4</div>
+    <div>بلا كود · مخططات HTML/CSS · قابل للطباعة</div>
+  </div>
+</footer>
+
+</body>
+</html>

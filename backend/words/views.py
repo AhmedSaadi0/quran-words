@@ -153,22 +153,23 @@ def word_detail(request, pk):
             RootMeaning.objects.filter(root_id=root_id)[:5], many=True
         ).data
 
+    root_payload = None
+    if root_id:
+        from roots.serializers import ai_summary_payload, ai_summary_preview
+
+        root_payload = {
+            "id": root_id,
+            "root": root_text,
+            "ai_summary_ar": ai_summary_preview(ai_summary),
+            "ai_summary_model": ai_summary.model if ai_summary else None,
+            "ai_summary_generated_at": ai_summary.generated_at if ai_summary else None,
+            "ai_summary": ai_summary_payload(ai_summary),
+        }
+
     return Response(
         {
             "word": word_data,
-            "root": (
-                {
-                    "id": root_id,
-                    "root": root_text,
-                    "ai_summary_ar": ai_summary.summary_ar if ai_summary else None,
-                    "ai_summary_model": ai_summary.model if ai_summary else None,
-                    "ai_summary_generated_at": ai_summary.generated_at
-                    if ai_summary
-                    else None,
-                }
-                if root_id
-                else None
-            ),
+            "root": root_payload,
             "occurrences": occ_data,
             "occurrences_count": occurrences.count(),
             "masadir": masadir,
