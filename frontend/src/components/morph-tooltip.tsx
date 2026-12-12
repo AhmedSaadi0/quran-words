@@ -5,6 +5,7 @@ import Link from "next/link";
 
 import type { AyahWordEntry, Morphology } from "@/lib/api";
 import { TABLE_FIELDS, type FieldKey } from "@/lib/morphology";
+import { firstBulletText } from "@/lib/markdown-text";
 import { Badge } from "@/components/ui/badge";
 import {
   Popover,
@@ -30,6 +31,11 @@ function parseSegments(raw: string | null): Segment[] {
 
 function MorphDetails({ morph }: { morph: Morphology }) {
   const segments = useMemo(() => parseSegments(morph.segments), [morph.segments]);
+  // المعنى الحسي (أول قسم من الملخص الذكي) — نعرض عنصره الأول فقط ("الأصل المادي العام")
+  const hissiText = useMemo(
+    () => firstBulletText(morph.root_ai_hissi),
+    [morph.root_ai_hissi],
+  );
 
   const record = morph as unknown as Record<string, unknown>;
   const rows: [string, FieldKey, string][] = [];
@@ -58,13 +64,13 @@ function MorphDetails({ morph }: { morph: Morphology }) {
         )}
       </div>
 
-      {morph.root_ai_summary ? (
-        <p className="rounded-md bg-accent/40 px-2 py-1.5 font-quran text-base leading-relaxed">
-          {morph.root_ai_summary}
+      {hissiText ? (
+        <p className="rounded-md bg-accent/40 px-2 py-1.5 font-quran text-base leading-relaxed line-clamp-6">
+          {hissiText}
         </p>
       ) : morph.root_text ? (
         <p className="text-xs text-muted-foreground/60 italic px-2 py-1 text-center">
-          الملخص الذكي غير متوفر
+          المعنى الحسي غير متوفر
         </p>
       ) : null}
 

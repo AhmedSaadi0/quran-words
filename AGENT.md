@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | Backend (Django + DRF, read-only) | [`backend/AGENT.md`](backend/AGENT.md) | active |
 | Frontend (Next.js 16) | [`frontend/AGENT.md`](frontend/AGENT.md) | active |
+| Root spelling + AI summaries | [`ROOT_CORRECTION_REPORT.md`](ROOT_CORRECTION_REPORT.md) | active |
 
 **Source-of-truth documents:**
 
@@ -18,6 +19,7 @@
 | Project contract (frozen API) | [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md) | `§A4` — 15 endpoints, literal paths, never break |
 | Website plan (approved) | [`WEBSITE_PLAN.md`](WEBSITE_PLAN.md) | Architecture, DB, hosting decisions |
 | AI summary plan | [`ROOT_AI_SUMMARY_PLAN.md`](ROOT_AI_SUMMARY_PLAN.md) | `root_ai_summary` generation |
+| Root-correction report | [`ROOT_CORRECTION_REPORT.md`](ROOT_CORRECTION_REPORT.md) | إصلاح كتابة الجذور واللمّات + توليد الملخّصات |
 | Backend detail | [`backend/README.md`](backend/README.md) | 8 apps, serializers, examples |
 | Frontend detail | [`frontend/README.md`](frontend/README.md) | Setup, pages |
 | Query examples | [`examples/queries.sql`](examples/queries.sql), [`examples/masadir_queries.sql`](examples/masadir_queries.sql) | Ground-truth SQL |

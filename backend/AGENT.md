@@ -331,13 +331,15 @@ Paginated list response (DRF default via `StandardPagination`):
 Detail / custom responses:
 ```json
 // GET /api/roots/19/ — single object directly (no wrapper)
-{ "id": 19, "root": "رحم", "gloss_ar": "...", "ai_summary_ar": "..." }
+// ai_summary: أقسام Markdown (hissi/tatawwur/furuq) + *_refs مصفوفات
+{ "id": 19, "root": "رحم", "gloss_ar": "...", "ai_summary_ar": "...",
+  "ai_summary": { "hissi": "...", "tatawwur": "...", "furuq": "...", "hissi_refs": [], "tatawwur_refs": [], "furuq_refs": [], "model": "...", "generated_at": "..." } }
 
 // GET /api/search/?q=كتب — custom grouped shape (search/views.py:35-42)
 { "query": "كتب", "normalized": "كتب", "roots": [...], "masadir": [...], "derivatives": [...], "words": [...], "ayat": [...] }
 
 // GET /api/words/1/detail/ — custom detail (words/views.py:156-178)
-{ "word": {...}, "root": {"id":1,"root":"كتب","ai_summary_ar":...}, "occurrences": [...], "masadir": [...], "derivatives": [...], "meanings": [...] }
+{ "word": {...}, "root": {"id":1,"root":"كتب","ai_summary_ar":...,"ai_summary":{...}}, "occurrences": [...], "masadir": [...], "derivatives": [...], "meanings": [...] }
 
 // GET /api/stats/ — flat object
 { "surahs": 114, "ayat": 6236, "words": 21295, "roots": 1642, "masadir": 5273, "derivatives": 16245, "word_occurrences": 77429 }

@@ -15,7 +15,7 @@ class WordMorphologySerializer(serializers.ModelSerializer):
         source="lemma.lemma_ar", read_only=True, default=None
     )
     root_gloss = serializers.SerializerMethodField()
-    root_ai_summary = serializers.SerializerMethodField()
+    root_ai_hissi = serializers.SerializerMethodField()
 
     class Meta:
         model = WordMorphology
@@ -36,7 +36,7 @@ class WordMorphologySerializer(serializers.ModelSerializer):
             "root",
             "root_text",
             "root_gloss",
-            "root_ai_summary",
+            "root_ai_hissi",
             "lemma",
             "lemma_text",
             "segments",
@@ -48,8 +48,8 @@ class WordMorphologySerializer(serializers.ModelSerializer):
         g = gloss_map.get(obj.root_id)
         return g.gloss_ar if g else None
 
-    def get_root_ai_summary(self, obj):
-        """الملخص الذكي للجذر — يُمرر عبر context من AyahWordsViewSet."""
+    def get_root_ai_hissi(self, obj):
+        """المعنى الحسي للجذر (أول قسم من الملخص الذكي) — يُمرر عبر context من AyahWordsViewSet."""
         ai_map = self.context.get("root_ai_summaries") or {}
         a = ai_map.get(obj.root_id)
-        return a.summary_ar if a else None
+        return a.hissi if a else None
