@@ -1,6 +1,6 @@
 # خريطة توزع البيانات (مرجع شامل)
 
-> يوثّق هذا الملف أرشيف العمل المحلي. معظم مجلدات `data/sources*` غير متتبعة في Git؛ الببليوغرافيا المعتمدة في [`SOURCES_AND_LICENSES.md`](SOURCES_AND_LICENSES.md).
+> الأرشيف الأساسي (`data/sources/`، `data/sources_json/`، `data/roots/`) متتبع عبر **Git LFS**. أما `data/sources_raw/` فأرشيف محلي، و`data/sources.db` يُوزّع من **Releases**. الببليوغرافيا المعتمدة في [`SOURCES_AND_LICENSES.md`](SOURCES_AND_LICENSES.md).
 
 ## 1. `data/sources/` — النصوص التراثية الخام (7 ملفات `.txt`)
 

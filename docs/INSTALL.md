@@ -34,7 +34,7 @@
 git clone --depth 1 https://github.com/AhmedSaadi0/quran-words.git  # استنساخ سريع
 cd quran-words  # دخول المشروع
 
-git lfs pull  # سحب بقية ملفات data الكبيرة
+git lfs pull  # سحب ~185 MB من بيانات الأدلة (roots/sources)
 
 # نزّل quran_words.db.zip من صفحة Releases ثم:
 unzip quran_words.db.zip -d data/  # فك القاعدة داخل data/
@@ -42,6 +42,8 @@ unzip quran_words.db.zip -d data/  # فك القاعدة داخل data/
 ls -lh data/quran_words.db  # تحقق DB
 ls -lh data/arabic_roots.json  # تحقق المعجم
 ```
+
+> **بيانات الأدلة:** `git lfs pull` يجلب `data/roots/` و`data/sources/` و`data/sources_json/*.json` و`data/umda_index.json` (~185 MB). أما `data/sources.db` فيُوزّع منفصلًا من **Releases**، وهو مطلوب فقط لإعادة بناء أرشيف الجذور.
 
 > **قاعدة البيانات:** صفحة الإصدارات: <https://github.com/AhmedSaadi0/quran-words/releases>. نزّل أحدث `quran_words.db.zip` وضعه في `data/`.
 
