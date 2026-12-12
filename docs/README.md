@@ -11,7 +11,7 @@
 | [التثبيت والتشغيل](INSTALL.md) | المتطلبات، تنزيل قاعدة البيانات، Django، Next.js، التشغيل المتكامل، استكشاف الأخطاء |
 | [هيكل المشروع](PROJECT_STRUCTURE.md) | شجرة المجلدات، تطبيقات Django، مسارات Next.js، السكربتات |
 | [قاعدة البيانات](DATABASE.md) | المخطط، بناء القاعدة من الصفر، أمثلة SQL، قرار CAMeL |
-| [API](../backend/README.md) | 15 نقطة نهاية وأمثلة curl |
+| [API](../backend/README.md) | نقاط النهاية الأساسية وأمثلة curl |
 | [أمثلة الاستعلامات](../examples/queries.sql) | استعلامات SQL جاهزة (`masadir_queries.sql` أيضًا) |
 
 ---
@@ -34,8 +34,8 @@
 
 | الصفحة | المحتوى |
 |--------|---------|
-| [خطة الموقع](WEBSITE_PLAN.md) | تصور الموقع، الصفحات، والاستضافة |
-| [دليل الصرف](../frontend/src/app/guide) | رموز التحليل الصرفي في الواجهة |
+| [خطة الموقع (تاريخية)](WEBSITE_PLAN.md) | تصور ما قبل التنفيذ؛ للبنية الحالية انظر هيكل المشروع |
+| [دليل الصرف](../frontend/src/app/guide/morphology/page.tsx) | رموز التحليل الصرفي في الواجهة |
 
 ---
 
@@ -43,7 +43,7 @@
 
 | الصفحة | الحالة |
 |--------|--------|
-| [خطة تدقيق وإصلاح الملخصات](plans/current/ROOT_SUMMARY_AUDIT_AND_REPAIR_PLAN.md) | جارية |
+| [خطة تدقيق وإصلاح الملخصات 2.4](plans/done/ROOT_SUMMARY_AUDIT_AND_REPAIR_PLAN_2.4.md) | تاريخية (2.4) |
 | [عقد API وخطة التنفيذ](plans/done/IMPLEMENTATION_PLAN.md) | منتهية |
 | [خطة بناء الملخصات الذكية](plans/done/ROOT_AI_SUMMARY_PLAN.md) | منتهية |
 | [تقرير تصحيح الجذور](plans/done/ROOT_CORRECTION_REPORT.md) | منتهية |
@@ -65,6 +65,7 @@
 | [ترتيب الجذور](roots_order.md) | ترتيب الجذور المعتمد |
 | [ترتيب DSF 4.1](DSF4.1_roots_order.md) | ترتيب بديل |
 | [ترتيب MIMO 2.6](MIMO2.6_roots_order.md) | ترتيب بديل |
+| [ملاحظات gpt6](gpt6-luna_from_200_to_300_root.md) | ملاحظات على نطاق 200–300 جذر |
 | [منهجية 2.4 (HTML)](ROOT_SUMMARY_ALGORITHM_2.4.html) | نسخة تاريخية |
 
 ---

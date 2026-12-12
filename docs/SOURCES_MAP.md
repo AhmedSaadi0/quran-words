@@ -1,5 +1,7 @@
 # خريطة توزع البيانات (مرجع شامل)
 
+> يوثّق هذا الملف أرشيف العمل المحلي. معظم مجلدات `data/sources*` غير متتبعة في Git؛ الببليوغرافيا المعتمدة في [`SOURCES_AND_LICENSES.md`](SOURCES_AND_LICENSES.md).
+
 ## 1. `data/sources/` — النصوص التراثية الخام (7 ملفات `.txt`)
 
 | الملف | الكتاب |
@@ -31,7 +33,7 @@
 
 كل صفحة: `[PAGE-ID x PRINT y]` + فقرات. الجالب: `scripts/fetch_shamela.py`.
 
-## 3. `data/sources_json/` — النسخ المستقرة (`{id,title,text}` + تفاصيلها في `README.md`)
+## 3. `data/sources_json/` — النسخ المستقرة (`{id,title,text}` + تفاصيلها في [`README.md`](../data/sources_json/README.md))
 
 * `*_JK006960 / *_JK008008 / *_JK007134 / *_Sham19Y0017829 / *_0009856 / *_0001417 / *_0034085`: تنظيف ملفات (1) — احتياطي.
 * `furuq_salim_10414 / nuzha_6334`: عناوين/أبواب من مسحوبات (2).

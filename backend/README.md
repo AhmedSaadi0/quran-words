@@ -1,6 +1,6 @@
 # Quran Words — Backend (Django + DRF)
 
-واجهة برمجية لتصفح 77,429 موضع كلمة مع جذورها (1,642) ومصادرها (5,273) ومشتقاتها (16,245) — مبنية على `data/quran_words.db`.
+واجهة برمجية لتصفح 77,429 موضع كلمة مع جذورها (1,642) ومصادرها (5,273) ومشتقاتها (20,127) — مبنية على `data/quran_words.db`.
 
 ## التشغيل السريع
 
@@ -17,7 +17,7 @@ backend/.venv/bin/python backend/manage.py runserver 0.0.0.0:8000 --noreload
 
 ## المتطلبات
 
-* Python >=3.11
+* Python >=3.12
 * `pip install Django==6.1 djangorestframework==3.18.0 django-filter==26.1 django-cors-headers==4.9.0`
 * لا يحتاج `torch` — البحث يعمل بـ `SQLite` فقط.
 
@@ -49,6 +49,7 @@ CORS_ALLOW_ALL_ORIGINS = True  # قيّده في الإنتاج
 | `GET /api/ayat/?surah=1` | آيات سورة |
 | `GET /api/ayah-words/?surah=1` | آيات مع كلماتها وتحليلها (للصفحة المصحفية) |
 | `GET /api/morphology/` | تحليلات صرفية خام (فلترة بـ `pos` و `root`) |
+| `GET /api/lemmas/` | الأصول اللغوية (lemmas) |
 | `GET /api/sources/` | مصادر البيانات والتراخيص |
 
 > **المعنى السريع:** كل استجابات الجذور (قائمة/تفصيل/بحث) وكائن `root` في تفاصيل الكلمة
@@ -73,7 +74,7 @@ pip install gunicorn
 gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3 --timeout 60
 ```
 
-`docker-compose` مقترح في `WEBSITE_PLAN.md:6`.
+`docker-compose` مقترح في [`docs/WEBSITE_PLAN.md`](../docs/WEBSITE_PLAN.md).
 
 ## الاختبار
 

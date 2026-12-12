@@ -1,0 +1,7599 @@
+{
+ "index": {
+  "سمو": {
+   "entry": "سمو",
+   "len": 1061,
+   "method": "exact"
+  },
+  "أله": {
+   "entry": "أله",
+   "len": 409,
+   "method": "exact"
+  },
+  "رحم": {
+   "entry": "رحم",
+   "len": 686,
+   "method": "exact"
+  },
+  "حمد": {
+   "entry": "حمد",
+   "len": 885,
+   "method": "exact"
+  },
+  "ربب": {
+   "entry": "رب",
+   "len": 734,
+   "method": "doubled"
+  },
+  "علم": {
+   "entry": "علم",
+   "len": 2358,
+   "method": "exact"
+  },
+  "ملك": {
+   "entry": "ملك",
+   "len": 702,
+   "method": "exact"
+  },
+  "دين": {
+   "entry": "دين",
+   "len": 2337,
+   "method": "exact"
+  },
+  "عبد": {
+   "entry": "عبد",
+   "len": 2369,
+   "method": "exact"
+  },
+  "هدى": {
+   "entry": "هدى",
+   "len": 1828,
+   "method": "exact"
+  },
+  "صرط": {
+   "entry": "صرط",
+   "len": 143,
+   "method": "exact"
+  },
+  "قوم": {
+   "entry": "قوم",
+   "len": 1222,
+   "method": "exact"
+  },
+  "نعم": {
+   "entry": "نعم",
+   "len": 2044,
+   "method": "exact"
+  },
+  "غير": {
+   "entry": "غير",
+   "len": 1588,
+   "method": "exact"
+  },
+  "غضب": {
+   "entry": "غضب",
+   "len": 335,
+   "method": "exact"
+  },
+  "ضلل": {
+   "entry": "ضل",
+   "len": 768,
+   "method": "doubled"
+  },
+  "كتب": {
+   "entry": "كتب",
+   "len": 1452,
+   "method": "exact"
+  },
+  "ريب": {
+   "entry": "ريب",
+   "len": 923,
+   "method": "exact"
+  },
+  "وقى": {
+   "entry": "وقى",
+   "len": 327,
+   "method": "exact"
+  },
+  "أمن": {
+   "entry": "أمن",
+   "len": 2086,
+   "method": "exact"
+  },
+  "غيب": {
+   "entry": "غيب",
+   "len": 524,
+   "method": "exact"
+  },
+  "رزق": {
+   "entry": "رزق",
+   "len": 628,
+   "method": "exact"
+  },
+  "نفق": {
+   "entry": "نفق",
+   "len": 1193,
+   "method": "exact"
+  },
+  "نزل": {
+   "entry": "نزل",
+   "len": 799,
+   "method": "exact"
+  },
+  "قبل": {
+   "entry": "قبل",
+   "len": 3623,
+   "method": "exact"
+  },
+  "أخر": {
+   "entry": "أخر",
+   "len": 718,
+   "method": "exact"
+  },
+  "يقن": {
+   "entry": "يقن",
+   "len": 97,
+   "method": "exact"
+  },
+  "فلح": {
+   "entry": "فلح",
+   "len": 762,
+   "method": "exact"
+  },
+  "كفر": {
+   "entry": "كفر",
+   "len": 2086,
+   "method": "exact"
+  },
+  "سوى": {
+   "entry": "سوى",
+   "len": 1464,
+   "method": "exact"
+  },
+  "نذر": {
+   "entry": "نذر",
+   "len": 364,
+   "method": "exact"
+  },
+  "ختم": {
+   "entry": "ختم",
+   "len": 736,
+   "method": "exact"
+  },
+  "قلب": {
+   "entry": "قلب",
+   "len": 1624,
+   "method": "exact"
+  },
+  "سمع": {
+   "entry": "سمع",
+   "len": 502,
+   "method": "exact"
+  },
+  "بصر": {
+   "entry": "بصر",
+   "len": 736,
+   "method": "exact"
+  },
+  "عذب": {
+   "entry": "عذب",
+   "len": 2216,
+   "method": "exact"
+  },
+  "عظم": {
+   "entry": "عظم",
+   "len": 632,
+   "method": "exact"
+  },
+  "نوس": {
+   "entry": "نوس",
+   "len": 168,
+   "method": "exact"
+  },
+  "قول": {
+   "entry": "قول",
+   "len": 372,
+   "method": "exact"
+  },
+  "خدع": {
+   "entry": "خدع",
+   "len": 1447,
+   "method": "exact"
+  },
+  "نفس": {
+   "entry": "نفس",
+   "len": 1680,
+   "method": "exact"
+  },
+  "شعر": {
+   "entry": "شعر",
+   "len": 2348,
+   "method": "exact"
+  },
+  "مرض": {
+   "entry": "مرض",
+   "len": 806,
+   "method": "exact"
+  },
+  "زيد": {
+   "entry": "زيد",
+   "len": 454,
+   "method": "exact"
+  },
+  "ألم": {
+   "entry": "ألم",
+   "len": 456,
+   "method": "exact"
+  },
+  "كذب": {
+   "entry": "كذب",
+   "len": 1298,
+   "method": "exact"
+  },
+  "فسد": {
+   "entry": "فسد",
+   "len": 128,
+   "method": "exact"
+  },
+  "أرض": {
+   "entry": "أرض",
+   "len": 1261,
+   "method": "exact"
+  },
+  "صلح": {
+   "entry": "صلح",
+   "len": 278,
+   "method": "exact"
+  },
+  "سفه": {
+   "entry": "سفه",
+   "len": 1274,
+   "method": "exact"
+  },
+  "لقى": {
+   "entry": "لقي",
+   "len": 1495,
+   "method": "normalized"
+  },
+  "خلو": {
+   "entry": "خلو",
+   "len": 1135,
+   "method": "exact"
+  },
+  "شطن": {
+   "entry": "شطن",
+   "len": 1994,
+   "method": "exact"
+  },
+  "هزأ": {
+   "entry": "هزأ",
+   "len": 68,
+   "method": "exact"
+  },
+  "مدد": {
+   "entry": "مد",
+   "len": 916,
+   "method": "doubled"
+  },
+  "طغى": {
+   "entry": "طغى",
+   "len": 638,
+   "method": "exact"
+  },
+  "عمه": {
+   "entry": "عمه",
+   "len": 2221,
+   "method": "exact"
+  },
+  "شرى": {
+   "entry": "شرى",
+   "len": 379,
+   "method": "exact"
+  },
+  "ربح": {
+   "entry": "ربح",
+   "len": 1056,
+   "method": "exact"
+  },
+  "تجر": {
+   "entry": "تجر",
+   "len": 114,
+   "method": "exact"
+  },
+  "مثل": {
+   "entry": "مثل",
+   "len": 1486,
+   "method": "exact"
+  },
+  "وقد": {
+   "entry": "وقد",
+   "len": 234,
+   "method": "exact"
+  },
+  "نور": {
+   "entry": "نور",
+   "len": 1115,
+   "method": "exact"
+  },
+  "ضوأ": {
+   "entry": "ضوأ",
+   "len": 285,
+   "method": "exact"
+  },
+  "حول": {
+   "entry": "حول",
+   "len": 913,
+   "method": "exact"
+  },
+  "ذهب": {
+   "entry": "ذهب",
+   "len": 697,
+   "method": "exact"
+  },
+  "ترك": {
+   "entry": "ترك",
+   "len": 663,
+   "method": "exact"
+  },
+  "ظلم": {
+   "entry": "ظلم",
+   "len": 2048,
+   "method": "exact"
+  },
+  "صمم": {
+   "entry": "صم",
+   "len": 1642,
+   "method": "doubled"
+  },
+  "بكم": {
+   "entry": "بكم",
+   "len": 1367,
+   "method": "exact"
+  },
+  "رجع": {
+   "entry": "رجع",
+   "len": 1647,
+   "method": "exact"
+  },
+  "صوب": {
+   "entry": "صوب",
+   "len": 1020,
+   "method": "exact"
+  },
+  "رعد": {
+   "entry": "رعد",
+   "len": 1204,
+   "method": "exact"
+  },
+  "برق": {
+   "entry": "برق",
+   "len": 6417,
+   "method": "exact"
+  },
+  "جعل": {
+   "entry": "جعل",
+   "len": 556,
+   "method": "exact"
+  },
+  "صبع": {
+   "entry": "صبع",
+   "len": 829,
+   "method": "exact"
+  },
+  "أذن": {
+   "entry": "أذن",
+   "len": 2112,
+   "method": "exact"
+  },
+  "صعق": {
+   "entry": "صعق",
+   "len": 588,
+   "method": "exact"
+  },
+  "حذر": {
+   "entry": "حذر",
+   "len": 401,
+   "method": "exact"
+  },
+  "موت": {
+   "entry": "موت",
+   "len": 1006,
+   "method": "exact"
+  },
+  "حوط": {
+   "entry": "حوط",
+   "len": 442,
+   "method": "exact"
+  },
+  "كود": {
+   "entry": "كود",
+   "len": 414,
+   "method": "exact"
+  },
+  "خطف": {
+   "entry": "خطف",
+   "len": 1357,
+   "method": "exact"
+  },
+  "كلل": {
+   "entry": "كل",
+   "len": 1745,
+   "method": "doubled"
+  },
+  "مشى": {
+   "entry": "مشي",
+   "len": 443,
+   "method": "normalized"
+  },
+  "شيأ": {
+   "entry": "شيأ",
+   "len": 317,
+   "method": "exact"
+  },
+  "قدر": {
+   "entry": "قدر",
+   "len": 1750,
+   "method": "exact"
+  },
+  "خلق": {
+   "entry": "خلق",
+   "len": 1593,
+   "method": "exact"
+  },
+  "فرش": {
+   "entry": "فرش",
+   "len": 509,
+   "method": "exact"
+  },
+  "بنى": {
+   "entry": "بنى",
+   "len": 405,
+   "method": "exact"
+  },
+  "موه": {
+   "entry": "موه",
+   "len": 1094,
+   "method": "exact"
+  },
+  "خرج": {
+   "entry": "خرج",
+   "len": 1394,
+   "method": "exact"
+  },
+  "ثمر": {
+   "entry": "ثمر",
+   "len": 545,
+   "method": "exact"
+  },
+  "ندد": {
+   "entry": "ند",
+   "len": 362,
+   "method": "doubled"
+  },
+  "أتى": {
+   "entry": "أتى",
+   "len": 1958,
+   "method": "exact"
+  },
+  "سور": {
+   "entry": "سور",
+   "len": 527,
+   "method": "exact"
+  },
+  "دعو": {
+   "entry": "دعو",
+   "len": 2051,
+   "method": "exact"
+  },
+  "شهد": {
+   "entry": "شهد",
+   "len": 1501,
+   "method": "exact"
+  },
+  "دون": {
+   "entry": "دون",
+   "len": 475,
+   "method": "exact"
+  },
+  "صدق": {
+   "entry": "صدق",
+   "len": 1694,
+   "method": "exact"
+  },
+  "فعل": {
+   "entry": "فعل",
+   "len": 282,
+   "method": "exact"
+  },
+  "حجر": {
+   "entry": "حجر",
+   "len": 1639,
+   "method": "exact"
+  },
+  "عدد": {
+   "entry": "عد",
+   "len": 4171,
+   "method": "doubled"
+  },
+  "بشر": {
+   "entry": "بشر",
+   "len": 1030,
+   "method": "exact"
+  },
+  "عمل": {
+   "entry": "عمل",
+   "len": 1199,
+   "method": "exact"
+  },
+  "جنن": {
+   "entry": "جنن",
+   "len": 1286,
+   "method": "exact"
+  },
+  "جرى": {
+   "entry": "جرى",
+   "len": 826,
+   "method": "exact"
+  },
+  "تحت": {
+   "entry": "تحت",
+   "len": 160,
+   "method": "exact"
+  },
+  "نهر": {
+   "entry": "نهر",
+   "len": 929,
+   "method": "exact"
+  },
+  "شبه": {
+   "entry": "شبه",
+   "len": 254,
+   "method": "exact"
+  },
+  "زوج": {
+   "entry": "زوج",
+   "len": 576,
+   "method": "exact"
+  },
+  "طهر": {
+   "entry": "طهر",
+   "len": 444,
+   "method": "exact"
+  },
+  "خلد": {
+   "entry": "خلد",
+   "len": 1110,
+   "method": "exact"
+  },
+  "حيى": {
+   "entry": "حي",
+   "len": 553,
+   "method": "doubled"
+  },
+  "ضرب": {
+   "entry": "ضرب",
+   "len": 2290,
+   "method": "exact"
+  },
+  "بعض": {
+   "entry": "بعض",
+   "len": 982,
+   "method": "exact"
+  },
+  "فوق": {
+   "entry": "فوق",
+   "len": 448,
+   "method": "exact"
+  },
+  "حقق": {
+   "entry": "حق",
+   "len": 603,
+   "method": "doubled"
+  },
+  "رود": {
+   "entry": "رود",
+   "len": 1470,
+   "method": "exact"
+  },
+  "كثر": {
+   "entry": "كثر",
+   "len": 746,
+   "method": "exact"
+  },
+  "فسق": {
+   "entry": "فسق",
+   "len": 476,
+   "method": "exact"
+  },
+  "نقض": {
+   "entry": "نقض",
+   "len": 852,
+   "method": "exact"
+  },
+  "عهد": {
+   "entry": "عهد",
+   "len": 4150,
+   "method": "exact"
+  },
+  "بعد": {
+   "entry": "بعد",
+   "len": 452,
+   "method": "exact"
+  },
+  "وثق": {
+   "entry": "وثق",
+   "len": 160,
+   "method": "exact"
+  },
+  "قطع": {
+   "entry": "قطع",
+   "len": 2717,
+   "method": "exact"
+  },
+  "أمر": {
+   "entry": "أمر",
+   "len": 2361,
+   "method": "exact"
+  },
+  "وصل": {
+   "entry": "وصل",
+   "len": 625,
+   "method": "exact"
+  },
+  "خسر": {
+   "entry": "خسر",
+   "len": 184,
+   "method": "exact"
+  },
+  "كيف": {
+   "entry": "كيف",
+   "len": 146,
+   "method": "exact"
+  },
+  "جمع": {
+   "entry": "جمع",
+   "len": 1065,
+   "method": "exact"
+  },
+  "سبع": {
+   "entry": "سبع",
+   "len": 1168,
+   "method": "exact"
+  },
+  "خلف": {
+   "entry": "خلف",
+   "len": 3868,
+   "method": "exact"
+  },
+  "سفك": {
+   "entry": "سفك",
+   "len": 87,
+   "method": "exact"
+  },
+  "سبح": {
+   "entry": "سبح",
+   "len": 1116,
+   "method": "exact"
+  },
+  "قدس": {
+   "entry": "قدس",
+   "len": 677,
+   "method": "exact"
+  },
+  "عرض": {
+   "entry": "عرض",
+   "len": 4615,
+   "method": "exact"
+  },
+  "نبأ": {
+   "entry": "نبأ",
+   "len": 898,
+   "method": "exact"
+  },
+  "حكم": {
+   "entry": "حكم",
+   "len": 1122,
+   "method": "exact"
+  },
+  "بدو": {
+   "entry": "بدو",
+   "len": 364,
+   "method": "exact"
+  },
+  "كتم": {
+   "entry": "كتم",
+   "len": 549,
+   "method": "exact"
+  },
+  "سجد": {
+   "entry": "سجد",
+   "len": 1033,
+   "method": "exact"
+  },
+  "أبى": {
+   "entry": "أبى",
+   "len": 1158,
+   "method": "exact"
+  },
+  "كبر": {
+   "entry": "كبر",
+   "len": 712,
+   "method": "exact"
+  },
+  "سكن": {
+   "entry": "سكن",
+   "len": 662,
+   "method": "exact"
+  },
+  "أكل": {
+   "entry": "أكل",
+   "len": 2352,
+   "method": "exact"
+  },
+  "رغد": {
+   "entry": "رغد",
+   "len": 369,
+   "method": "exact"
+  },
+  "حيث": {
+   "entry": "حيث",
+   "len": 164,
+   "method": "exact"
+  },
+  "قرب": {
+   "entry": "قرب",
+   "len": 2382,
+   "method": "exact"
+  },
+  "شجر": {
+   "entry": "شجر",
+   "len": 1506,
+   "method": "exact"
+  },
+  "زلل": {
+   "entry": "زل",
+   "len": 833,
+   "method": "doubled"
+  },
+  "هبط": {
+   "entry": "هبط",
+   "len": 168,
+   "method": "exact"
+  },
+  "عدو": {
+   "entry": "عدو",
+   "len": 4861,
+   "method": "exact"
+  },
+  "قرر": {
+   "entry": "قر",
+   "len": 1874,
+   "method": "doubled"
+  },
+  "متع": {
+   "entry": "متع",
+   "len": 1485,
+   "method": "exact"
+  },
+  "حين": {
+   "entry": "حين",
+   "len": 938,
+   "method": "exact"
+  },
+  "كلم": {
+   "entry": "كلم",
+   "len": 526,
+   "method": "exact"
+  },
+  "توب": {
+   "entry": "توب",
+   "len": 193,
+   "method": "exact"
+  },
+  "تبع": {
+   "entry": "تبع",
+   "len": 1022,
+   "method": "exact"
+  },
+  "خوف": {
+   "entry": "خوف",
+   "len": 314,
+   "method": "exact"
+  },
+  "حزن": {
+   "entry": "حزن",
+   "len": 196,
+   "method": "exact"
+  },
+  "أيي": {
+   "entry": "أيى",
+   "len": 1380,
+   "method": "normalized"
+  },
+  "صحب": {
+   "entry": "صحب",
+   "len": 354,
+   "method": "exact"
+  },
+  "ذكر": {
+   "entry": "ذكر",
+   "len": 1221,
+   "method": "exact"
+  },
+  "وفى": {
+   "entry": "وفى",
+   "len": 307,
+   "method": "exact"
+  },
+  "رهب": {
+   "entry": "رهب",
+   "len": 445,
+   "method": "exact"
+  },
+  "أول": {
+   "entry": "أول",
+   "len": 3705,
+   "method": "exact"
+  },
+  "ثمن": {
+   "entry": "ثمن",
+   "len": 703,
+   "method": "exact"
+  },
+  "قلل": {
+   "entry": "قل",
+   "len": 1018,
+   "method": "doubled"
+  },
+  "لبس": {
+   "entry": "لبس",
+   "len": 769,
+   "method": "exact"
+  },
+  "بطل": {
+   "entry": "بطل",
+   "len": 1188,
+   "method": "exact"
+  },
+  "ركع": {
+   "entry": "ركع",
+   "len": 681,
+   "method": "exact"
+  },
+  "برر": {
+   "entry": "برّ",
+   "len": 3009,
+   "method": "doubled"
+  },
+  "نسى": {
+   "entry": "نسي",
+   "len": 2551,
+   "method": "normalized"
+  },
+  "تلو": {
+   "entry": "تلو",
+   "len": 743,
+   "method": "exact"
+  },
+  "عقل": {
+   "entry": "عقل",
+   "len": 2450,
+   "method": "exact"
+  },
+  "صبر": {
+   "entry": "صبر",
+   "len": 1478,
+   "method": "exact"
+  },
+  "خشع": {
+   "entry": "خشع",
+   "len": 792,
+   "method": "exact"
+  },
+  "ظنن": {
+   "entry": "ظن",
+   "len": 1624,
+   "method": "doubled"
+  },
+  "فضل": {
+   "entry": "فضل",
+   "len": 560,
+   "method": "exact"
+  },
+  "جزى": {
+   "entry": "جزى",
+   "len": 467,
+   "method": "exact"
+  },
+  "شفع": {
+   "entry": "شفع",
+   "len": 842,
+   "method": "exact"
+  },
+  "أخذ": {
+   "entry": "أخذ",
+   "len": 703,
+   "method": "exact"
+  },
+  "عدل": {
+   "entry": "عدل",
+   "len": 1928,
+   "method": "exact"
+  },
+  "نصر": {
+   "entry": "نصر",
+   "len": 551,
+   "method": "exact"
+  },
+  "نجو": {
+   "entry": "نجو",
+   "len": 2477,
+   "method": "exact"
+  },
+  "سوم": {
+   "entry": "سوم",
+   "len": 694,
+   "method": "exact"
+  },
+  "ذبح": {
+   "entry": "ذبح",
+   "len": 303,
+   "method": "exact"
+  },
+  "فرق": {
+   "entry": "فرق",
+   "len": 2433,
+   "method": "exact"
+  },
+  "بحر": {
+   "entry": "بحر",
+   "len": 2535,
+   "method": "exact"
+  },
+  "غرق": {
+   "entry": "غرق",
+   "len": 597,
+   "method": "exact"
+  },
+  "نظر": {
+   "entry": "نظر",
+   "len": 709,
+   "method": "exact"
+  },
+  "وعد": {
+   "entry": "وعد",
+   "len": 504,
+   "method": "exact"
+  },
+  "ربع": {
+   "entry": "ربع",
+   "len": 403,
+   "method": "exact"
+  },
+  "ليل": {
+   "entry": "ليل",
+   "len": 96,
+   "method": "exact"
+  },
+  "عجل": {
+   "entry": "عجل",
+   "len": 2734,
+   "method": "exact"
+  },
+  "عفو": {
+   "entry": "عفو",
+   "len": 6260,
+   "method": "exact"
+  },
+  "شكر": {
+   "entry": "شكر",
+   "len": 986,
+   "method": "exact"
+  },
+  "برأ": {
+   "entry": "برأ",
+   "len": 1616,
+   "method": "exact"
+  },
+  "قتل": {
+   "entry": "قتل",
+   "len": 2077,
+   "method": "exact"
+  },
+  "خير": {
+   "entry": "خير",
+   "len": 1049,
+   "method": "exact"
+  },
+  "عند": {
+   "entry": "عند",
+   "len": 1754,
+   "method": "exact"
+  },
+  "رأى": {
+   "entry": "رأى",
+   "len": 895,
+   "method": "exact"
+  },
+  "جهر": {
+   "entry": "جهر",
+   "len": 870,
+   "method": "exact"
+  },
+  "بعث": {
+   "entry": "بعث",
+   "len": 183,
+   "method": "exact"
+  },
+  "ظلل": {
+   "entry": "ظل",
+   "len": 1387,
+   "method": "doubled"
+  },
+  "غمم": {
+   "entry": "غم",
+   "len": 1168,
+   "method": "doubled"
+  },
+  "منن": {
+   "entry": "من",
+   "len": 552,
+   "method": "doubled"
+  },
+  "طيب": {
+   "entry": "طيب",
+   "len": 487,
+   "method": "exact"
+  },
+  "دخل": {
+   "entry": "دخل",
+   "len": 1151,
+   "method": "exact"
+  },
+  "قرى": {
+   "entry": "قري",
+   "len": 2631,
+   "method": "normalized"
+  },
+  "بوب": {
+   "entry": "بوب",
+   "len": 292,
+   "method": "exact"
+  },
+  "حطط": {
+   "entry": "حط",
+   "len": 849,
+   "method": "doubled"
+  },
+  "غفر": {
+   "entry": "غفر",
+   "len": 1097,
+   "method": "exact"
+  },
+  "حسن": {
+   "entry": "حسن",
+   "len": 813,
+   "method": "exact"
+  },
+  "بدل": {
+   "entry": "بدل",
+   "len": 330,
+   "method": "exact"
+  },
+  "رجز": {
+   "entry": "رجز",
+   "len": 722,
+   "method": "exact"
+  },
+  "سقى": {
+   "entry": "سقى",
+   "len": 886,
+   "method": "exact"
+  },
+  "فجر": {
+   "entry": "فجر",
+   "len": 817,
+   "method": "exact"
+  },
+  "ثنى": {
+   "entry": "ثنى",
+   "len": 1411,
+   "method": "exact"
+  },
+  "عشر": {
+   "entry": "عشر",
+   "len": 3842,
+   "method": "exact"
+  },
+  "عين": {
+   "entry": "عين",
+   "len": 7397,
+   "method": "exact"
+  },
+  "إنس": {
+   "entry": "أنس",
+   "len": 530,
+   "method": "normalized"
+  },
+  "شرب": {
+   "entry": "شرب",
+   "len": 1712,
+   "method": "exact"
+  },
+  "طعم": {
+   "entry": "طعم",
+   "len": 1989,
+   "method": "exact"
+  },
+  "وحد": {
+   "entry": "وحد",
+   "len": 1036,
+   "method": "exact"
+  },
+  "نبت": {
+   "entry": "نبت",
+   "len": 607,
+   "method": "exact"
+  },
+  "بقل": {
+   "entry": "بقل",
+   "len": 1377,
+   "method": "exact"
+  },
+  "قثأ": {
+   "entry": "قثا",
+   "len": 339,
+   "method": "normalized"
+  },
+  "فوم": {
+   "entry": "فوم",
+   "len": 145,
+   "method": "exact"
+  },
+  "عدس": {
+   "entry": "عدس",
+   "len": 269,
+   "method": "exact"
+  },
+  "بصل": {
+   "entry": "بصل",
+   "len": 153,
+   "method": "exact"
+  },
+  "مصر": {
+   "entry": "مصر",
+   "len": 875,
+   "method": "exact"
+  },
+  "سأل": {
+   "entry": "سأل",
+   "len": 101,
+   "method": "exact"
+  },
+  "ذلل": {
+   "entry": "ذل",
+   "len": 766,
+   "method": "doubled"
+  },
+  "بوأ": {
+   "entry": "بوأ",
+   "len": 2239,
+   "method": "exact"
+  },
+  "هود": {
+   "entry": "هود",
+   "len": 690,
+   "method": "exact"
+  },
+  "أجر": {
+   "entry": "أجر",
+   "len": 1175,
+   "method": "exact"
+  },
+  "رفع": {
+   "entry": "رفع",
+   "len": 1030,
+   "method": "exact"
+  },
+  "طور": {
+   "entry": "طور",
+   "len": 736,
+   "method": "exact"
+  },
+  "قوى": {
+   "entry": "قوى",
+   "len": 1019,
+   "method": "exact"
+  },
+  "ولى": {
+   "entry": "ولى",
+   "len": 1382,
+   "method": "exact"
+  },
+  "سبت": {
+   "entry": "سبت",
+   "len": 978,
+   "method": "exact"
+  },
+  "قرد": {
+   "entry": "قرد",
+   "len": 705,
+   "method": "exact"
+  },
+  "خسأ": {
+   "entry": "خسأ",
+   "len": 133,
+   "method": "exact"
+  },
+  "نكل": {
+   "entry": "نكل",
+   "len": 950,
+   "method": "exact"
+  },
+  "بين": {
+   "entry": "بين",
+   "len": 414,
+   "method": "exact"
+  },
+  "وعظ": {
+   "entry": "وعظ",
+   "len": 129,
+   "method": "exact"
+  },
+  "بقر": {
+   "entry": "بقر",
+   "len": 2297,
+   "method": "exact"
+  },
+  "عوذ": {
+   "entry": "عوذ",
+   "len": 832,
+   "method": "exact"
+  },
+  "جهل": {
+   "entry": "جهل",
+   "len": 463,
+   "method": "exact"
+  },
+  "فرض": {
+   "entry": "فرض",
+   "len": 1304,
+   "method": "exact"
+  },
+  "بكر": {
+   "entry": "بكر",
+   "len": 3089,
+   "method": "exact"
+  },
+  "لون": {
+   "entry": "لون",
+   "len": 283,
+   "method": "exact"
+  },
+  "صفر": {
+   "entry": "صفر",
+   "len": 1794,
+   "method": "exact"
+  },
+  "فقع": {
+   "entry": "فقع",
+   "len": 528,
+   "method": "exact"
+  },
+  "سرر": {
+   "entry": "سر",
+   "len": 3900,
+   "method": "doubled"
+  },
+  "ثور": {
+   "entry": "ثور",
+   "len": 999,
+   "method": "exact"
+  },
+  "حرث": {
+   "entry": "حرث",
+   "len": 752,
+   "method": "exact"
+  },
+  "سلم": {
+   "entry": "سلم",
+   "len": 1473,
+   "method": "exact"
+  },
+  "وشى": {
+   "entry": "وشى",
+   "len": 415,
+   "method": "exact"
+  },
+  "شدد": {
+   "entry": "شد",
+   "len": 857,
+   "method": "doubled"
+  },
+  "شقق": {
+   "entry": "شق",
+   "len": 839,
+   "method": "doubled"
+  },
+  "خشى": {
+   "entry": "خشى",
+   "len": 622,
+   "method": "exact"
+  },
+  "غفل": {
+   "entry": "غفل",
+   "len": 345,
+   "method": "exact"
+  },
+  "طمع": {
+   "entry": "طمع",
+   "len": 238,
+   "method": "exact"
+  },
+  "حرف": {
+   "entry": "حرف",
+   "len": 1717,
+   "method": "exact"
+  },
+  "حدث": {
+   "entry": "حدث",
+   "len": 315,
+   "method": "exact"
+  },
+  "فتح": {
+   "entry": "فتح",
+   "len": 619,
+   "method": "exact"
+  },
+  "حجج": {
+   "entry": "حج",
+   "len": 2855,
+   "method": "doubled"
+  },
+  "علن": {
+   "entry": "علن",
+   "len": 144,
+   "method": "exact"
+  },
+  "أمم": {
+   "entry": "أم",
+   "len": 7015,
+   "method": "doubled"
+  },
+  "منى": {
+   "entry": "مني",
+   "len": 2272,
+   "method": "normalized"
+  },
+  "كسب": {
+   "entry": "كسب",
+   "len": 196,
+   "method": "exact"
+  },
+  "مسس": {
+   "entry": "مس",
+   "len": 251,
+   "method": "doubled"
+  },
+  "ولد": {
+   "entry": "ولد",
+   "len": 268,
+   "method": "exact"
+  },
+  "يتم": {
+   "entry": "يتم",
+   "len": 665,
+   "method": "exact"
+  },
+  "دور": {
+   "entry": "دور",
+   "len": 3752,
+   "method": "exact"
+  },
+  "ظهر": {
+   "entry": "ظهر",
+   "len": 2629,
+   "method": "exact"
+  },
+  "إثم": {
+   "entry": "أثم",
+   "len": 692,
+   "method": "normalized"
+  },
+  "أسر": {
+   "entry": "أسر",
+   "len": 553,
+   "method": "exact"
+  },
+  "فدى": {
+   "entry": "فدى",
+   "len": 1558,
+   "method": "exact"
+  },
+  "حرم": {
+   "entry": "حرم",
+   "len": 2621,
+   "method": "exact"
+  },
+  "ردد": {
+   "entry": "رد",
+   "len": 1542,
+   "method": "doubled"
+  },
+  "خفف": {
+   "entry": "خف",
+   "len": 671,
+   "method": "doubled"
+  },
+  "رسل": {
+   "entry": "رسل",
+   "len": 1432,
+   "method": "exact"
+  },
+  "أيد": {
+   "entry": "أيد",
+   "len": 302,
+   "method": "exact"
+  },
+  "روح": {
+   "entry": "روح",
+   "len": 4118,
+   "method": "exact"
+  },
+  "هوى": {
+   "entry": "هوى",
+   "len": 1998,
+   "method": "exact"
+  },
+  "غلف": {
+   "entry": "غلف",
+   "len": 370,
+   "method": "exact"
+  },
+  "لعن": {
+   "entry": "لعن",
+   "len": 511,
+   "method": "exact"
+  },
+  "عرف": {
+   "entry": "عرف",
+   "len": 1164,
+   "method": "exact"
+  },
+  "بأس": {
+   "entry": "بأس",
+   "len": 331,
+   "method": "exact"
+  },
+  "بغى": {
+   "entry": "بغى",
+   "len": 723,
+   "method": "exact"
+  },
+  "هون": {
+   "entry": "هون",
+   "len": 272,
+   "method": "exact"
+  },
+  "ورى": {
+   "entry": "ورى",
+   "len": 742,
+   "method": "exact"
+  },
+  "خلص": {
+   "entry": "خلص",
+   "len": 168,
+   "method": "exact"
+  },
+  "أبد": {
+   "entry": "أبد",
+   "len": 205,
+   "method": "exact"
+  },
+  "قدم": {
+   "entry": "قدم",
+   "len": 1632,
+   "method": "exact"
+  },
+  "وجد": {
+   "entry": "وجد",
+   "len": 351,
+   "method": "exact"
+  },
+  "حرص": {
+   "entry": "حرص",
+   "len": 967,
+   "method": "exact"
+  },
+  "شرك": {
+   "entry": "شرك",
+   "len": 577,
+   "method": "exact"
+  },
+  "ودد": {
+   "entry": "ود",
+   "len": 685,
+   "method": "doubled"
+  },
+  "أحد": {
+   "entry": "أحد",
+   "len": 120,
+   "method": "exact"
+  },
+  "عمر": {
+   "entry": "عمر",
+   "len": 2255,
+   "method": "exact"
+  },
+  "ألف": {
+   "entry": "ألف",
+   "len": 1072,
+   "method": "exact"
+  },
+  "زحزح": {
+   "entry": "زح",
+   "len": 121,
+   "method": "quad"
+  },
+  "نبذ": {
+   "entry": "نبذ",
+   "len": 372,
+   "method": "exact"
+  },
+  "سحر": {
+   "entry": "سحر",
+   "len": 760,
+   "method": "exact"
+  },
+  "فتن": {
+   "entry": "فتن",
+   "len": 1134,
+   "method": "exact"
+  },
+  "مرأ": {
+   "entry": "مرأ",
+   "len": 340,
+   "method": "exact"
+  },
+  "ضرر": {
+   "entry": "ضر",
+   "len": 1431,
+   "method": "doubled"
+  },
+  "نفع": {
+   "entry": "نفع",
+   "len": 125,
+   "method": "exact"
+  },
+  "ثوب": {
+   "entry": "ثوب",
+   "len": 1447,
+   "method": "exact"
+  },
+  "رعى": {
+   "entry": "رعى",
+   "len": 1418,
+   "method": "exact"
+  },
+  "أهل": {
+   "entry": "أهل",
+   "len": 834,
+   "method": "exact"
+  },
+  "خصص": {
+   "entry": "خص",
+   "len": 782,
+   "method": "doubled"
+  },
+  "نسخ": {
+   "entry": "نسخ",
+   "len": 742,
+   "method": "exact"
+  },
+  "سبل": {
+   "entry": "سبل",
+   "len": 779,
+   "method": "exact"
+  },
+  "حسد": {
+   "entry": "حسد",
+   "len": 43,
+   "method": "exact"
+  },
+  "صفح": {
+   "entry": "صفح",
+   "len": 856,
+   "method": "exact"
+  },
+  "وجه": {
+   "entry": "وجه",
+   "len": 873,
+   "method": "exact"
+  },
+  "منع": {
+   "entry": "منع",
+   "len": 486,
+   "method": "exact"
+  },
+  "خرب": {
+   "entry": "خرب",
+   "len": 538,
+   "method": "exact"
+  },
+  "شرق": {
+   "entry": "شرق",
+   "len": 963,
+   "method": "exact"
+  },
+  "غرب": {
+   "entry": "غرب",
+   "len": 2534,
+   "method": "exact"
+  },
+  "وسع": {
+   "entry": "وسع",
+   "len": 324,
+   "method": "exact"
+  },
+  "قنت": {
+   "entry": "قنت",
+   "len": 324,
+   "method": "exact"
+  },
+  "بدع": {
+   "entry": "بدع",
+   "len": 640,
+   "method": "exact"
+  },
+  "قضى": {
+   "entry": "قضي",
+   "len": 867,
+   "method": "normalized"
+  },
+  "جحم": {
+   "entry": "جحم",
+   "len": 801,
+   "method": "exact"
+  },
+  "ملل": {
+   "entry": "مل",
+   "len": 1139,
+   "method": "doubled"
+  },
+  "تمم": {
+   "entry": "تمم",
+   "len": 172,
+   "method": "exact"
+  },
+  "ذرر": {
+   "entry": "ذر",
+   "len": 1038,
+   "method": "doubled"
+  },
+  "بيت": {
+   "entry": "بيت",
+   "len": 1027,
+   "method": "exact"
+  },
+  "طوف": {
+   "entry": "طوف",
+   "len": 1584,
+   "method": "exact"
+  },
+  "عكف": {
+   "entry": "عكف",
+   "len": 796,
+   "method": "exact"
+  },
+  "بلد": {
+   "entry": "بلد",
+   "len": 1134,
+   "method": "exact"
+  },
+  "صير": {
+   "entry": "صير",
+   "len": 940,
+   "method": "exact"
+  },
+  "قعد": {
+   "entry": "قعد",
+   "len": 1876,
+   "method": "exact"
+  },
+  "نسك": {
+   "entry": "نسك",
+   "len": 260,
+   "method": "exact"
+  },
+  "عزز": {
+   "entry": "عز",
+   "len": 4470,
+   "method": "doubled"
+  },
+  "رغب": {
+   "entry": "رغب",
+   "len": 774,
+   "method": "exact"
+  },
+  "صفو": {
+   "entry": "صفو",
+   "len": 1369,
+   "method": "exact"
+  },
+  "وصى": {
+   "entry": "وصى",
+   "len": 605,
+   "method": "exact"
+  },
+  "حضر": {
+   "entry": "حضر",
+   "len": 3233,
+   "method": "exact"
+  },
+  "أبو": {
+   "entry": "أبو",
+   "len": 805,
+   "method": "exact"
+  },
+  "حنف": {
+   "entry": "حنف",
+   "len": 549,
+   "method": "exact"
+  },
+  "سبط": {
+   "entry": "سبط",
+   "len": 403,
+   "method": "exact"
+  },
+  "صبغ": {
+   "entry": "صبغ",
+   "len": 328,
+   "method": "exact"
+  },
+  "وسط": {
+   "entry": "وسط",
+   "len": 473,
+   "method": "exact"
+  },
+  "عقب": {
+   "entry": "عقب",
+   "len": 9741,
+   "method": "exact"
+  },
+  "ضيع": {
+   "entry": "ضيع",
+   "len": 528,
+   "method": "exact"
+  },
+  "رأف": {
+   "entry": "رأف",
+   "len": 646,
+   "method": "exact"
+  },
+  "شطر": {
+   "entry": "شطر",
+   "len": 1996,
+   "method": "exact"
+  },
+  "مرى": {
+   "entry": "مري",
+   "len": 1177,
+   "method": "normalized"
+  },
+  "سبق": {
+   "entry": "سبق",
+   "len": 126,
+   "method": "exact"
+  },
+  "جوع": {
+   "entry": "جوع",
+   "len": 86,
+   "method": "exact"
+  },
+  "نقص": {
+   "entry": "نقص",
+   "len": 191,
+   "method": "exact"
+  },
+  "مول": {
+   "entry": "مول",
+   "len": 252,
+   "method": "exact"
+  },
+  "جنح": {
+   "entry": "جنح",
+   "len": 487,
+   "method": "exact"
+  },
+  "طوع": {
+   "entry": "طوع",
+   "len": 859,
+   "method": "exact"
+  },
+  "فلك": {
+   "entry": "فلك",
+   "len": 746,
+   "method": "exact"
+  },
+  "بثث": {
+   "entry": "بثّ",
+   "len": 996,
+   "method": "doubled"
+  },
+  "دبب": {
+   "entry": "دب",
+   "len": 126,
+   "method": "doubled"
+  },
+  "صرف": {
+   "entry": "صرف",
+   "len": 2196,
+   "method": "exact"
+  },
+  "سحب": {
+   "entry": "سحب",
+   "len": 610,
+   "method": "exact"
+  },
+  "سخر": {
+   "entry": "سخر",
+   "len": 578,
+   "method": "exact"
+  },
+  "حبب": {
+   "entry": "حب",
+   "len": 3207,
+   "method": "doubled"
+  },
+  "سبب": {
+   "entry": "سب",
+   "len": 569,
+   "method": "doubled"
+  },
+  "كرر": {
+   "entry": "كر",
+   "len": 1281,
+   "method": "doubled"
+  },
+  "حسر": {
+   "entry": "حسر",
+   "len": 846,
+   "method": "exact"
+  },
+  "حلل": {
+   "entry": "حل",
+   "len": 3894,
+   "method": "doubled"
+  },
+  "فحش": {
+   "entry": "فحش",
+   "len": 375,
+   "method": "exact"
+  },
+  "نعق": {
+   "entry": "نعق",
+   "len": 107,
+   "method": "exact"
+  },
+  "لحم": {
+   "entry": "لحم",
+   "len": 1044,
+   "method": "exact"
+  },
+  "هلل": {
+   "entry": "هل",
+   "len": 2391,
+   "method": "doubled"
+  },
+  "بطن": {
+   "entry": "بطن",
+   "len": 896,
+   "method": "exact"
+  },
+  "رقب": {
+   "entry": "رقب",
+   "len": 1011,
+   "method": "exact"
+  },
+  "قصص": {
+   "entry": "قص",
+   "len": 1355,
+   "method": "doubled"
+  },
+  "حرر": {
+   "entry": "حر",
+   "len": 2695,
+   "method": "doubled"
+  },
+  "أنث": {
+   "entry": "أنث",
+   "len": 296,
+   "method": "exact"
+  },
+  "أخو": {
+   "entry": "أخو",
+   "len": 111,
+   "method": "exact"
+  },
+  "أدى": {
+   "entry": "أدى",
+   "len": 356,
+   "method": "exact"
+  },
+  "لبب": {
+   "entry": "لب",
+   "len": 1602,
+   "method": "doubled"
+  },
+  "جنف": {
+   "entry": "جنف",
+   "len": 354,
+   "method": "exact"
+  },
+  "صوم": {
+   "entry": "صوم",
+   "len": 1006,
+   "method": "exact"
+  },
+  "سفر": {
+   "entry": "سفر",
+   "len": 1366,
+   "method": "exact"
+  },
+  "طوق": {
+   "entry": "طوق",
+   "len": 493,
+   "method": "exact"
+  },
+  "شهر": {
+   "entry": "شهر",
+   "len": 519,
+   "method": "exact"
+  },
+  "يسر": {
+   "entry": "يسر",
+   "len": 1121,
+   "method": "exact"
+  },
+  "عسر": {
+   "entry": "عسر",
+   "len": 1849,
+   "method": "exact"
+  },
+  "كمل": {
+   "entry": "كمل",
+   "len": 170,
+   "method": "exact"
+  },
+  "جوب": {
+   "entry": "جوب",
+   "len": 853,
+   "method": "exact"
+  },
+  "رشد": {
+   "entry": "رشد",
+   "len": 194,
+   "method": "exact"
+  },
+  "رفث": {
+   "entry": "رفث",
+   "len": 239,
+   "method": "exact"
+  },
+  "خون": {
+   "entry": "خون",
+   "len": 1220,
+   "method": "exact"
+  },
+  "خيط": {
+   "entry": "خيط",
+   "len": 1128,
+   "method": "exact"
+  },
+  "بيض": {
+   "entry": "بيض",
+   "len": 643,
+   "method": "exact"
+  },
+  "سود": {
+   "entry": "سود",
+   "len": 1120,
+   "method": "exact"
+  },
+  "حدد": {
+   "entry": "حد",
+   "len": 2056,
+   "method": "doubled"
+  },
+  "وقت": {
+   "entry": "وقت",
+   "len": 293,
+   "method": "exact"
+  },
+  "ثقف": {
+   "entry": "ثقف",
+   "len": 540,
+   "method": "exact"
+  },
+  "نهى": {
+   "entry": "نهي",
+   "len": 1044,
+   "method": "normalized"
+  },
+  "هلك": {
+   "entry": "هلك",
+   "len": 1150,
+   "method": "exact"
+  },
+  "حصر": {
+   "entry": "حصر",
+   "len": 1752,
+   "method": "exact"
+  },
+  "حلق": {
+   "entry": "حلق",
+   "len": 1865,
+   "method": "exact"
+  },
+  "رأس": {
+   "entry": "رأس",
+   "len": 464,
+   "method": "exact"
+  },
+  "بلغ": {
+   "entry": "بلغ",
+   "len": 686,
+   "method": "exact"
+  },
+  "أذى": {
+   "entry": "أذى",
+   "len": 190,
+   "method": "exact"
+  },
+  "ثلث": {
+   "entry": "ثلث",
+   "len": 504,
+   "method": "exact"
+  },
+  "جدل": {
+   "entry": "جدل",
+   "len": 1186,
+   "method": "exact"
+  },
+  "زود": {
+   "entry": "زود",
+   "len": 278,
+   "method": "exact"
+  },
+  "فيض": {
+   "entry": "فيض",
+   "len": 1314,
+   "method": "exact"
+  },
+  "نصب": {
+   "entry": "نصب",
+   "len": 976,
+   "method": "exact"
+  },
+  "سرع": {
+   "entry": "سرع",
+   "len": 571,
+   "method": "exact"
+  },
+  "حسب": {
+   "entry": "حسب",
+   "len": 2403,
+   "method": "exact"
+  },
+  "حشر": {
+   "entry": "حشر",
+   "len": 728,
+   "method": "exact"
+  },
+  "عجب": {
+   "entry": "عجب",
+   "len": 1643,
+   "method": "exact"
+  },
+  "لدد": {
+   "entry": "لد",
+   "len": 1355,
+   "method": "doubled"
+  },
+  "خصم": {
+   "entry": "خصم",
+   "len": 508,
+   "method": "exact"
+  },
+  "نسل": {
+   "entry": "نسل",
+   "len": 898,
+   "method": "exact"
+  },
+  "مهد": {
+   "entry": "مهد",
+   "len": 610,
+   "method": "exact"
+  },
+  "كفف": {
+   "entry": "كف",
+   "len": 1656,
+   "method": "doubled"
+  },
+  "زين": {
+   "entry": "زين",
+   "len": 462,
+   "method": "exact"
+  },
+  "زلزل": {
+   "entry": "زل",
+   "len": 833,
+   "method": "quad"
+  },
+  "كره": {
+   "entry": "كره",
+   "len": 557,
+   "method": "exact"
+  },
+  "شرر": {
+   "entry": "شر",
+   "len": 2120,
+   "method": "doubled"
+  },
+  "صدد": {
+   "entry": "صد",
+   "len": 742,
+   "method": "doubled"
+  },
+  "زيل": {
+   "entry": "زيل",
+   "len": 348,
+   "method": "exact"
+  },
+  "حبط": {
+   "entry": "حبط",
+   "len": 630,
+   "method": "exact"
+  },
+  "هجر": {
+   "entry": "هجر",
+   "len": 1889,
+   "method": "exact"
+  },
+  "جهد": {
+   "entry": "جهد",
+   "len": 553,
+   "method": "exact"
+  },
+  "خمر": {
+   "entry": "خمر",
+   "len": 2502,
+   "method": "exact"
+  },
+  "فكر": {
+   "entry": "فكر",
+   "len": 114,
+   "method": "exact"
+  },
+  "خلط": {
+   "entry": "خلط",
+   "len": 595,
+   "method": "exact"
+  },
+  "عنت": {
+   "entry": "عنت",
+   "len": 988,
+   "method": "exact"
+  },
+  "نكح": {
+   "entry": "نكح",
+   "len": 187,
+   "method": "exact"
+  },
+  "حيض": {
+   "entry": "حيض",
+   "len": 467,
+   "method": "exact"
+  },
+  "عزل": {
+   "entry": "عزل",
+   "len": 1285,
+   "method": "exact"
+  },
+  "أنى": {
+   "entry": "أنى",
+   "len": 301,
+   "method": "exact"
+  },
+  "يمن": {
+   "entry": "يمن",
+   "len": 847,
+   "method": "exact"
+  },
+  "لغو": {
+   "entry": "لغو",
+   "len": 1023,
+   "method": "exact"
+  },
+  "حلم": {
+   "entry": "حلم",
+   "len": 1050,
+   "method": "exact"
+  },
+  "ربص": {
+   "entry": "ربص",
+   "len": 161,
+   "method": "exact"
+  },
+  "عزم": {
+   "entry": "عزم",
+   "len": 1399,
+   "method": "exact"
+  },
+  "طلق": {
+   "entry": "طلق",
+   "len": 1958,
+   "method": "exact"
+  },
+  "بعل": {
+   "entry": "بعل",
+   "len": 966,
+   "method": "exact"
+  },
+  "رجل": {
+   "entry": "رجل",
+   "len": 1992,
+   "method": "exact"
+  },
+  "درج": {
+   "entry": "درج",
+   "len": 753,
+   "method": "exact"
+  },
+  "مرر": {
+   "entry": "مر",
+   "len": 1177,
+   "method": "doubled"
+  },
+  "مسك": {
+   "entry": "مسك",
+   "len": 902,
+   "method": "exact"
+  },
+  "سرح": {
+   "entry": "سرح",
+   "len": 742,
+   "method": "exact"
+  },
+  "أجل": {
+   "entry": "أجل",
+   "len": 1429,
+   "method": "exact"
+  },
+  "عضل": {
+   "entry": "عضل",
+   "len": 1622,
+   "method": "exact"
+  },
+  "رضع": {
+   "entry": "رضع",
+   "len": 806,
+   "method": "exact"
+  },
+  "كلف": {
+   "entry": "كلف",
+   "len": 413,
+   "method": "exact"
+  },
+  "ورث": {
+   "entry": "ورث",
+   "len": 192,
+   "method": "exact"
+  },
+  "فصل": {
+   "entry": "فصل",
+   "len": 774,
+   "method": "exact"
+  },
+  "شور": {
+   "entry": "شور",
+   "len": 1364,
+   "method": "exact"
+  },
+  "وذر": {
+   "entry": "وذر",
+   "len": 466,
+   "method": "exact"
+  },
+  "خبر": {
+   "entry": "خبر",
+   "len": 1533,
+   "method": "exact"
+  },
+  "خطب": {
+   "entry": "خطب",
+   "len": 793,
+   "method": "exact"
+  },
+  "كنن": {
+   "entry": "كن",
+   "len": 513,
+   "method": "doubled"
+  },
+  "عقد": {
+   "entry": "عقد",
+   "len": 4976,
+   "method": "exact"
+  },
+  "قتر": {
+   "entry": "قتر",
+   "len": 1545,
+   "method": "exact"
+  },
+  "نصف": {
+   "entry": "نصف",
+   "len": 799,
+   "method": "exact"
+  },
+  "حفظ": {
+   "entry": "حفظ",
+   "len": 248,
+   "method": "exact"
+  },
+  "ركب": {
+   "entry": "ركب",
+   "len": 1370,
+   "method": "exact"
+  },
+  "قرض": {
+   "entry": "قرض",
+   "len": 925,
+   "method": "exact"
+  },
+  "ضعف": {
+   "entry": "ضعف",
+   "len": 518,
+   "method": "exact"
+  },
+  "قبض": {
+   "entry": "قبض",
+   "len": 819,
+   "method": "exact"
+  },
+  "بسط": {
+   "entry": "بسط",
+   "len": 493,
+   "method": "exact"
+  },
+  "جسم": {
+   "entry": "جسم",
+   "len": 148,
+   "method": "exact"
+  },
+  "بقى": {
+   "entry": "بقى",
+   "len": 1218,
+   "method": "exact"
+  },
+  "حمل": {
+   "entry": "حمل",
+   "len": 2445,
+   "method": "exact"
+  },
+  "جند": {
+   "entry": "جند",
+   "len": 335,
+   "method": "exact"
+  },
+  "غرف": {
+   "entry": "غرف",
+   "len": 304,
+   "method": "exact"
+  },
+  "جوز": {
+   "entry": "جوز",
+   "len": 804,
+   "method": "exact"
+  },
+  "غلب": {
+   "entry": "غلب",
+   "len": 699,
+   "method": "exact"
+  },
+  "برز": {
+   "entry": "برز",
+   "len": 811,
+   "method": "exact"
+  },
+  "فرغ": {
+   "entry": "فرغ",
+   "len": 785,
+   "method": "exact"
+  },
+  "ثبت": {
+   "entry": "ثبت",
+   "len": 174,
+   "method": "exact"
+  },
+  "هزم": {
+   "entry": "هزم",
+   "len": 721,
+   "method": "exact"
+  },
+  "دفع": {
+   "entry": "دفع",
+   "len": 759,
+   "method": "exact"
+  },
+  "بيع": {
+   "entry": "بيع",
+   "len": 351,
+   "method": "exact"
+  },
+  "خلل": {
+   "entry": "خل",
+   "len": 1485,
+   "method": "doubled"
+  },
+  "وسن": {
+   "entry": "وسن",
+   "len": 226,
+   "method": "exact"
+  },
+  "نوم": {
+   "entry": "نوم",
+   "len": 523,
+   "method": "exact"
+  },
+  "كرس": {
+   "entry": "كرس",
+   "len": 959,
+   "method": "exact"
+  },
+  "أود": {
+   "entry": "أود",
+   "len": 411,
+   "method": "exact"
+  },
+  "علو": {
+   "entry": "علو",
+   "len": 9992,
+   "method": "exact"
+  },
+  "غوى": {
+   "entry": "غوى",
+   "len": 1415,
+   "method": "exact"
+  },
+  "فصم": {
+   "entry": "فصم",
+   "len": 247,
+   "method": "exact"
+  },
+  "شمس": {
+   "entry": "شمس",
+   "len": 1251,
+   "method": "exact"
+  },
+  "بهت": {
+   "entry": "بهت",
+   "len": 176,
+   "method": "exact"
+  },
+  "خوى": {
+   "entry": "خوى",
+   "len": 678,
+   "method": "exact"
+  },
+  "عرش": {
+   "entry": "عرش",
+   "len": 3332,
+   "method": "exact"
+  },
+  "مأى": {
+   "entry": "مأي",
+   "len": 185,
+   "method": "normalized"
+  },
+  "لبث": {
+   "entry": "لبث",
+   "len": 131,
+   "method": "exact"
+  },
+  "سنه": {
+   "entry": "سنه",
+   "len": 309,
+   "method": "exact"
+  },
+  "حمر": {
+   "entry": "حمر",
+   "len": 2901,
+   "method": "exact"
+  },
+  "نشز": {
+   "entry": "نشز",
+   "len": 271,
+   "method": "exact"
+  },
+  "طمن": {
+   "entry": "طمن",
+   "len": 101,
+   "method": "exact"
+  },
+  "طير": {
+   "entry": "طير",
+   "len": 1198,
+   "method": "exact"
+  },
+  "صور": {
+   "entry": "صور",
+   "len": 1606,
+   "method": "exact"
+  },
+  "جبل": {
+   "entry": "جبل",
+   "len": 655,
+   "method": "exact"
+  },
+  "جزأ": {
+   "entry": "جزأ",
+   "len": 689,
+   "method": "exact"
+  },
+  "غنى": {
+   "entry": "غنى",
+   "len": 940,
+   "method": "exact"
+  },
+  "ترب": {
+   "entry": "ترب",
+   "len": 632,
+   "method": "exact"
+  },
+  "وبل": {
+   "entry": "وبل",
+   "len": 958,
+   "method": "exact"
+  },
+  "صلد": {
+   "entry": "صلد",
+   "len": 724,
+   "method": "exact"
+  },
+  "طلل": {
+   "entry": "طل",
+   "len": 1078,
+   "method": "doubled"
+  },
+  "نخل": {
+   "entry": "نخل",
+   "len": 333,
+   "method": "exact"
+  },
+  "عنب": {
+   "entry": "عنب",
+   "len": 664,
+   "method": "exact"
+  },
+  "عصر": {
+   "entry": "عصر",
+   "len": 5679,
+   "method": "exact"
+  },
+  "حرق": {
+   "entry": "حرق",
+   "len": 1991,
+   "method": "exact"
+  },
+  "يمم": {
+   "entry": "يم",
+   "len": 1244,
+   "method": "doubled"
+  },
+  "خبث": {
+   "entry": "خبث",
+   "len": 214,
+   "method": "exact"
+  },
+  "غمض": {
+   "entry": "غمض",
+   "len": 1226,
+   "method": "exact"
+  },
+  "فقر": {
+   "entry": "فقر",
+   "len": 1629,
+   "method": "exact"
+  },
+  "خفى": {
+   "entry": "خفى",
+   "len": 691,
+   "method": "exact"
+  },
+  "عفف": {
+   "entry": "عف",
+   "len": 562,
+   "method": "doubled"
+  },
+  "لحف": {
+   "entry": "لحف",
+   "len": 131,
+   "method": "exact"
+  },
+  "خبط": {
+   "entry": "خبط",
+   "len": 1284,
+   "method": "exact"
+  },
+  "سلف": {
+   "entry": "سلف",
+   "len": 806,
+   "method": "exact"
+  },
+  "عود": {
+   "entry": "عود",
+   "len": 3167,
+   "method": "exact"
+  },
+  "محق": {
+   "entry": "محق",
+   "len": 526,
+   "method": "exact"
+  },
+  "حرب": {
+   "entry": "حرب",
+   "len": 934,
+   "method": "exact"
+  },
+  "بخس": {
+   "entry": "بخس",
+   "len": 307,
+   "method": "exact"
+  },
+  "صغر": {
+   "entry": "صغر",
+   "len": 280,
+   "method": "exact"
+  },
+  "قسط": {
+   "entry": "قسط",
+   "len": 636,
+   "method": "exact"
+  },
+  "رهن": {
+   "entry": "رهن",
+   "len": 1022,
+   "method": "exact"
+  },
+  "أصر": {
+   "entry": "أصر",
+   "len": 713,
+   "method": "exact"
+  },
+  "نقم": {
+   "entry": "نقم",
+   "len": 242,
+   "method": "exact"
+  },
+  "زيغ": {
+   "entry": "زيغ",
+   "len": 497,
+   "method": "exact"
+  },
+  "رسخ": {
+   "entry": "رسخ",
+   "len": 90,
+   "method": "exact"
+  },
+  "وهب": {
+   "entry": "وهب",
+   "len": 282,
+   "method": "exact"
+  },
+  "لدن": {
+   "entry": "لدن",
+   "len": 349,
+   "method": "exact"
+  },
+  "دأب": {
+   "entry": "دأب",
+   "len": 248,
+   "method": "exact"
+  },
+  "ذنب": {
+   "entry": "ذنب",
+   "len": 1005,
+   "method": "exact"
+  },
+  "عبر": {
+   "entry": "عبر",
+   "len": 4221,
+   "method": "exact"
+  },
+  "شهو": {
+   "entry": "شهو",
+   "len": 84,
+   "method": "exact"
+  },
+  "فضض": {
+   "entry": "فض",
+   "len": 824,
+   "method": "doubled"
+  },
+  "خيل": {
+   "entry": "خيل",
+   "len": 1568,
+   "method": "exact"
+  },
+  "أوب": {
+   "entry": "أوب",
+   "len": 2077,
+   "method": "exact"
+  },
+  "غرر": {
+   "entry": "غر",
+   "len": 981,
+   "method": "doubled"
+  },
+  "فرى": {
+   "entry": "فرى",
+   "len": 2031,
+   "method": "exact"
+  },
+  "نزع": {
+   "entry": "نزع",
+   "len": 1269,
+   "method": "exact"
+  },
+  "ولج": {
+   "entry": "ولج",
+   "len": 682,
+   "method": "exact"
+  },
+  "صدر": {
+   "entry": "صدر",
+   "len": 737,
+   "method": "exact"
+  },
+  "أمد": {
+   "entry": "أمد",
+   "len": 63,
+   "method": "exact"
+  },
+  "وضع": {
+   "entry": "وضع",
+   "len": 853,
+   "method": "exact"
+  },
+  "رجم": {
+   "entry": "رجم",
+   "len": 390,
+   "method": "exact"
+  },
+  "كفل": {
+   "entry": "كفل",
+   "len": 1560,
+   "method": "exact"
+  },
+  "غلم": {
+   "entry": "غلم",
+   "len": 341,
+   "method": "exact"
+  },
+  "عقر": {
+   "entry": "عقر",
+   "len": 7428,
+   "method": "exact"
+  },
+  "رمز": {
+   "entry": "رمز",
+   "len": 209,
+   "method": "exact"
+  },
+  "عشو": {
+   "entry": "عشو",
+   "len": 1545,
+   "method": "exact"
+  },
+  "وحى": {
+   "entry": "وحى",
+   "len": 484,
+   "method": "exact"
+  },
+  "قلم": {
+   "entry": "قلم",
+   "len": 1030,
+   "method": "exact"
+  },
+  "كهل": {
+   "entry": "كهل",
+   "len": 690,
+   "method": "exact"
+  },
+  "طين": {
+   "entry": "طين",
+   "len": 231,
+   "method": "exact"
+  },
+  "هيأ": {
+   "entry": "هيأ",
+   "len": 150,
+   "method": "exact"
+  },
+  "نفخ": {
+   "entry": "نفخ",
+   "len": 256,
+   "method": "exact"
+  },
+  "كمه": {
+   "entry": "كمه",
+   "len": 204,
+   "method": "exact"
+  },
+  "برص": {
+   "entry": "برص",
+   "len": 453,
+   "method": "exact"
+  },
+  "ذخر": {
+   "entry": "ذخر",
+   "len": 598,
+   "method": "exact"
+  },
+  "حسس": {
+   "entry": "حس",
+   "len": 1640,
+   "method": "doubled"
+  },
+  "حور": {
+   "entry": "حور",
+   "len": 2301,
+   "method": "exact"
+  },
+  "مكر": {
+   "entry": "مكر",
+   "len": 153,
+   "method": "exact"
+  },
+  "بهل": {
+   "entry": "بهل",
+   "len": 627,
+   "method": "exact"
+  },
+  "دنر": {
+   "entry": "دنر",
+   "len": 112,
+   "method": "exact"
+  },
+  "دوم": {
+   "entry": "دوم",
+   "len": 2484,
+   "method": "exact"
+  },
+  "لوى": {
+   "entry": "لوي",
+   "len": 929,
+   "method": "normalized"
+  },
+  "لسن": {
+   "entry": "لسن",
+   "len": 1220,
+   "method": "exact"
+  },
+  "درس": {
+   "entry": "درس",
+   "len": 1036,
+   "method": "exact"
+  },
+  "برك": {
+   "entry": "برك",
+   "len": 3374,
+   "method": "exact"
+  },
+  "عوج": {
+   "entry": "عوج",
+   "len": 1882,
+   "method": "exact"
+  },
+  "عصم": {
+   "entry": "عصم",
+   "len": 3423,
+   "method": "exact"
+  },
+  "حبل": {
+   "entry": "حبل",
+   "len": 1965,
+   "method": "exact"
+  },
+  "صبح": {
+   "entry": "صبح",
+   "len": 1203,
+   "method": "exact"
+  },
+  "حفر": {
+   "entry": "حفر",
+   "len": 1113,
+   "method": "exact"
+  },
+  "نقذ": {
+   "entry": "نقذ",
+   "len": 159,
+   "method": "exact"
+  },
+  "نكر": {
+   "entry": "نكر",
+   "len": 495,
+   "method": "exact"
+  },
+  "ذوق": {
+   "entry": "ذوق",
+   "len": 534,
+   "method": "exact"
+  },
+  "دبر": {
+   "entry": "دبر",
+   "len": 3004,
+   "method": "exact"
+  },
+  "صرر": {
+   "entry": "صر",
+   "len": 3303,
+   "method": "doubled"
+  },
+  "خبل": {
+   "entry": "خبل",
+   "len": 850,
+   "method": "exact"
+  },
+  "بغض": {
+   "entry": "بغض",
+   "len": 228,
+   "method": "exact"
+  },
+  "فوه": {
+   "entry": "فوه",
+   "len": 610,
+   "method": "exact"
+  },
+  "عضض": {
+   "entry": "عض",
+   "len": 3983,
+   "method": "doubled"
+  },
+  "نمل": {
+   "entry": "نمل",
+   "len": 767,
+   "method": "exact"
+  },
+  "غيظ": {
+   "entry": "غيظ",
+   "len": 225,
+   "method": "exact"
+  },
+  "فرح": {
+   "entry": "فرح",
+   "len": 693,
+   "method": "exact"
+  },
+  "كيد": {
+   "entry": "كيد",
+   "len": 522,
+   "method": "exact"
+  },
+  "غدو": {
+   "entry": "غدو",
+   "len": 322,
+   "method": "exact"
+  },
+  "همم": {
+   "entry": "هم",
+   "len": 1285,
+   "method": "doubled"
+  },
+  "فشل": {
+   "entry": "فشل",
+   "len": 83,
+   "method": "exact"
+  },
+  "وكل": {
+   "entry": "وكل",
+   "len": 590,
+   "method": "exact"
+  },
+  "فور": {
+   "entry": "فور",
+   "len": 380,
+   "method": "exact"
+  },
+  "خمس": {
+   "entry": "خمس",
+   "len": 1148,
+   "method": "exact"
+  },
+  "طرف": {
+   "entry": "طرف",
+   "len": 2302,
+   "method": "exact"
+  },
+  "كبت": {
+   "entry": "كبت",
+   "len": 246,
+   "method": "exact"
+  },
+  "كظم": {
+   "entry": "كظم",
+   "len": 707,
+   "method": "exact"
+  },
+  "سير": {
+   "entry": "سير",
+   "len": 554,
+   "method": "exact"
+  },
+  "وهن": {
+   "entry": "وهن",
+   "len": 992,
+   "method": "exact"
+  },
+  "قرح": {
+   "entry": "قرح",
+   "len": 1783,
+   "method": "exact"
+  },
+  "دول": {
+   "entry": "دول",
+   "len": 743,
+   "method": "exact"
+  },
+  "محص": {
+   "entry": "محص",
+   "len": 531,
+   "method": "exact"
+  },
+  "كان": {
+   "entry": "كان",
+   "len": 65,
+   "method": "exact"
+  },
+  "سرف": {
+   "entry": "سرف",
+   "len": 933,
+   "method": "exact"
+  },
+  "رعب": {
+   "entry": "رعب",
+   "len": 703,
+   "method": "exact"
+  },
+  "سلط": {
+   "entry": "سلط",
+   "len": 299,
+   "method": "exact"
+  },
+  "أوى": {
+   "entry": "أوى",
+   "len": 788,
+   "method": "exact"
+  },
+  "ثوى": {
+   "entry": "ثوى",
+   "len": 458,
+   "method": "exact"
+  },
+  "صعد": {
+   "entry": "صعد",
+   "len": 1729,
+   "method": "exact"
+  },
+  "فوت": {
+   "entry": "فوت",
+   "len": 800,
+   "method": "exact"
+  },
+  "نعس": {
+   "entry": "نعس",
+   "len": 217,
+   "method": "exact"
+  },
+  "ضجع": {
+   "entry": "ضجع",
+   "len": 890,
+   "method": "exact"
+  },
+  "غزو": {
+   "entry": "غزو",
+   "len": 497,
+   "method": "exact"
+  },
+  "لين": {
+   "entry": "لين",
+   "len": 139,
+   "method": "exact"
+  },
+  "فظظ": {
+   "entry": "فظ",
+   "len": 1005,
+   "method": "doubled"
+  },
+  "خذل": {
+   "entry": "خذل",
+   "len": 513,
+   "method": "exact"
+  },
+  "غلل": {
+   "entry": "غل",
+   "len": 869,
+   "method": "doubled"
+  },
+  "لحق": {
+   "entry": "لحق",
+   "len": 320,
+   "method": "exact"
+  },
+  "حظظ": {
+   "entry": "حظ",
+   "len": 236,
+   "method": "doubled"
+  },
+  "ملو": {
+   "entry": "ملو",
+   "len": 275,
+   "method": "exact"
+  },
+  "ميز": {
+   "entry": "ميز",
+   "len": 305,
+   "method": "exact"
+  },
+  "طلع": {
+   "entry": "طلع",
+   "len": 1215,
+   "method": "exact"
+  },
+  "جبى": {
+   "entry": "جبى",
+   "len": 459,
+   "method": "exact"
+  },
+  "بخل": {
+   "entry": "بخل",
+   "len": 156,
+   "method": "exact"
+  },
+  "زبر": {
+   "entry": "زبر",
+   "len": 1381,
+   "method": "exact"
+  },
+  "فوز": {
+   "entry": "فوز",
+   "len": 1214,
+   "method": "exact"
+  },
+  "جنب": {
+   "entry": "جنب",
+   "len": 1252,
+   "method": "exact"
+  },
+  "ربط": {
+   "entry": "ربط",
+   "len": 1138,
+   "method": "exact"
+  },
+  "حوب": {
+   "entry": "حوب",
+   "len": 1014,
+   "method": "exact"
+  },
+  "نحل": {
+   "entry": "نحل",
+   "len": 917,
+   "method": "exact"
+  },
+  "هنأ": {
+   "entry": "هنأ",
+   "len": 420,
+   "method": "exact"
+  },
+  "بدر": {
+   "entry": "بدر",
+   "len": 1008,
+   "method": "exact"
+  },
+  "قسم": {
+   "entry": "قسم",
+   "len": 1212,
+   "method": "exact"
+  },
+  "سدد": {
+   "entry": "سد",
+   "len": 896,
+   "method": "doubled"
+  },
+  "صلى": {
+   "entry": "صلى",
+   "len": 1379,
+   "method": "exact"
+  },
+  "سعر": {
+   "entry": "سعر",
+   "len": 2088,
+   "method": "exact"
+  },
+  "سدس": {
+   "entry": "سدس",
+   "len": 451,
+   "method": "exact"
+  },
+  "درى": {
+   "entry": "درى",
+   "len": 3570,
+   "method": "exact"
+  },
+  "عتد": {
+   "entry": "عتد",
+   "len": 1130,
+   "method": "exact"
+  },
+  "مقت": {
+   "entry": "مقت",
+   "len": 328,
+   "method": "exact"
+  },
+  "عمم": {
+   "entry": "عم",
+   "len": 3994,
+   "method": "doubled"
+  },
+  "خول": {
+   "entry": "خول",
+   "len": 656,
+   "method": "exact"
+  },
+  "صلب": {
+   "entry": "صلب",
+   "len": 1417,
+   "method": "exact"
+  },
+  "حصن": {
+   "entry": "حصن",
+   "len": 603,
+   "method": "exact"
+  },
+  "سفح": {
+   "entry": "سفح",
+   "len": 399,
+   "method": "exact"
+  },
+  "طول": {
+   "entry": "طول",
+   "len": 1021,
+   "method": "exact"
+  },
+  "فتى": {
+   "entry": "فتى",
+   "len": 1001,
+   "method": "exact"
+  },
+  "خدن": {
+   "entry": "خدن",
+   "len": 189,
+   "method": "exact"
+  },
+  "ميل": {
+   "entry": "ميل",
+   "len": 506,
+   "method": "exact"
+  },
+  "كرم": {
+   "entry": "كرم",
+   "len": 849,
+   "method": "exact"
+  },
+  "وفق": {
+   "entry": "وفق",
+   "len": 290,
+   "method": "exact"
+  },
+  "جور": {
+   "entry": "جور",
+   "len": 473,
+   "method": "exact"
+  },
+  "فخر": {
+   "entry": "فخر",
+   "len": 705,
+   "method": "exact"
+  },
+  "قرن": {
+   "entry": "قرن",
+   "len": 2610,
+   "method": "exact"
+  },
+  "ثقل": {
+   "entry": "ثقل",
+   "len": 507,
+   "method": "exact"
+  },
+  "سكر": {
+   "entry": "سكر",
+   "len": 826,
+   "method": "exact"
+  },
+  "غسل": {
+   "entry": "غسل",
+   "len": 397,
+   "method": "exact"
+  },
+  "غوط": {
+   "entry": "غوط",
+   "len": 253,
+   "method": "exact"
+  },
+  "لمس": {
+   "entry": "لمس",
+   "len": 687,
+   "method": "exact"
+  },
+  "مسح": {
+   "entry": "مسح",
+   "len": 1202,
+   "method": "exact"
+  },
+  "طعن": {
+   "entry": "طعن",
+   "len": 496,
+   "method": "exact"
+  },
+  "طمس": {
+   "entry": "طمس",
+   "len": 128,
+   "method": "exact"
+  },
+  "فتل": {
+   "entry": "فتل",
+   "len": 490,
+   "method": "exact"
+  },
+  "جبت": {
+   "entry": "جبت",
+   "len": 64,
+   "method": "exact"
+  },
+  "نقر": {
+   "entry": "نقر",
+   "len": 1507,
+   "method": "exact"
+  },
+  "نضج": {
+   "entry": "نضج",
+   "len": 569,
+   "method": "exact"
+  },
+  "جلد": {
+   "entry": "جلد",
+   "len": 1205,
+   "method": "exact"
+  },
+  "زعم": {
+   "entry": "زعم",
+   "len": 1432,
+   "method": "exact"
+  },
+  "حلف": {
+   "entry": "حلف",
+   "len": 670,
+   "method": "exact"
+  },
+  "حرج": {
+   "entry": "حرج",
+   "len": 1249,
+   "method": "exact"
+  },
+  "رفق": {
+   "entry": "رفق",
+   "len": 1304,
+   "method": "exact"
+  },
+  "نفر": {
+   "entry": "نفر",
+   "len": 1008,
+   "method": "exact"
+  },
+  "ثبى": {
+   "entry": "ثبى",
+   "len": 1061,
+   "method": "exact"
+  },
+  "بطأ": {
+   "entry": "بطأ",
+   "len": 176,
+   "method": "exact"
+  },
+  "درك": {
+   "entry": "درك",
+   "len": 1005,
+   "method": "exact"
+  },
+  "برج": {
+   "entry": "برج",
+   "len": 393,
+   "method": "exact"
+  },
+  "شيد": {
+   "entry": "شيد",
+   "len": 227,
+   "method": "exact"
+  },
+  "فقه": {
+   "entry": "فقه",
+   "len": 276,
+   "method": "exact"
+  },
+  "ذيع": {
+   "entry": "ذيع",
+   "len": 395,
+   "method": "exact"
+  },
+  "نبط": {
+   "entry": "نبط",
+   "len": 274,
+   "method": "exact"
+  },
+  "حرض": {
+   "entry": "حرض",
+   "len": 1265,
+   "method": "exact"
+  },
+  "قوت": {
+   "entry": "قوت",
+   "len": 556,
+   "method": "exact"
+  },
+  "ركس": {
+   "entry": "ركس",
+   "len": 403,
+   "method": "exact"
+  },
+  "ودى": {
+   "entry": "ودى",
+   "len": 729,
+   "method": "exact"
+  },
+  "عمد": {
+   "entry": "عمد",
+   "len": 4335,
+   "method": "exact"
+  },
+  "غنم": {
+   "entry": "غنم",
+   "len": 361,
+   "method": "exact"
+  },
+  "رغم": {
+   "entry": "رغم",
+   "len": 947,
+   "method": "exact"
+  },
+  "وقع": {
+   "entry": "وقع",
+   "len": 1842,
+   "method": "exact"
+  },
+  "قصر": {
+   "entry": "قصر",
+   "len": 2589,
+   "method": "exact"
+  },
+  "سلح": {
+   "entry": "سلح",
+   "len": 356,
+   "method": "exact"
+  },
+  "مطر": {
+   "entry": "مطر",
+   "len": 832,
+   "method": "exact"
+  },
+  "رمى": {
+   "entry": "رمى",
+   "len": 614,
+   "method": "exact"
+  },
+  "مرد": {
+   "entry": "مرد",
+   "len": 1002,
+   "method": "exact"
+  },
+  "بتك": {
+   "entry": "بتك",
+   "len": 435,
+   "method": "exact"
+  },
+  "حيص": {
+   "entry": "حيص",
+   "len": 343,
+   "method": "exact"
+  },
+  "شحح": {
+   "entry": "شح",
+   "len": 843,
+   "method": "doubled"
+  },
+  "علق": {
+   "entry": "علق",
+   "len": 8942,
+   "method": "exact"
+  },
+  "خوض": {
+   "entry": "خوض",
+   "len": 146,
+   "method": "exact"
+  },
+  "حوذ": {
+   "entry": "حوذ",
+   "len": 640,
+   "method": "exact"
+  },
+  "كسل": {
+   "entry": "كسل",
+   "len": 216,
+   "method": "exact"
+  },
+  "ذبذب": {
+   "entry": "ذب",
+   "len": 2284,
+   "method": "quad"
+  },
+  "سفل": {
+   "entry": "سفل",
+   "len": 331,
+   "method": "exact"
+  },
+  "طبع": {
+   "entry": "طبع",
+   "len": 1392,
+   "method": "exact"
+  },
+  "شكك": {
+   "entry": "شك",
+   "len": 1167,
+   "method": "doubled"
+  },
+  "طرق": {
+   "entry": "طرق",
+   "len": 5874,
+   "method": "exact"
+  },
+  "نكف": {
+   "entry": "نكف",
+   "len": 1006,
+   "method": "exact"
+  },
+  "بهم": {
+   "entry": "بهم",
+   "len": 553,
+   "method": "exact"
+  },
+  "صيد": {
+   "entry": "صيد",
+   "len": 666,
+   "method": "exact"
+  },
+  "قلد": {
+   "entry": "قلد",
+   "len": 1509,
+   "method": "exact"
+  },
+  "جرم": {
+   "entry": "جرم",
+   "len": 1313,
+   "method": "exact"
+  },
+  "شنأ": {
+   "entry": "شنا",
+   "len": 510,
+   "method": "normalized"
+  },
+  "خنق": {
+   "entry": "خنق",
+   "len": 634,
+   "method": "exact"
+  },
+  "وقذ": {
+   "entry": "وقذ",
+   "len": 196,
+   "method": "exact"
+  },
+  "ردى": {
+   "entry": "ردى",
+   "len": 1729,
+   "method": "exact"
+  },
+  "نطح": {
+   "entry": "نطح",
+   "len": 694,
+   "method": "exact"
+  },
+  "زلم": {
+   "entry": "زلم",
+   "len": 927,
+   "method": "exact"
+  },
+  "يأس": {
+   "entry": "يأس",
+   "len": 587,
+   "method": "exact"
+  },
+  "خمص": {
+   "entry": "خمص",
+   "len": 1076,
+   "method": "exact"
+  },
+  "جرح": {
+   "entry": "جرح",
+   "len": 895,
+   "method": "exact"
+  },
+  "كلب": {
+   "entry": "كلب",
+   "len": 1421,
+   "method": "exact"
+  },
+  "كعب": {
+   "entry": "كعب",
+   "len": 591,
+   "method": "exact"
+  },
+  "نقب": {
+   "entry": "نقب",
+   "len": 1489,
+   "method": "exact"
+  },
+  "عزر": {
+   "entry": "عزر",
+   "len": 271,
+   "method": "exact"
+  },
+  "غرو": {
+   "entry": "غرو",
+   "len": 591,
+   "method": "exact"
+  },
+  "صنع": {
+   "entry": "صنع",
+   "len": 469,
+   "method": "exact"
+  },
+  "فتر": {
+   "entry": "فتر",
+   "len": 566,
+   "method": "exact"
+  },
+  "جبر": {
+   "entry": "جبر",
+   "len": 958,
+   "method": "exact"
+  },
+  "تيه": {
+   "entry": "تيه",
+   "len": 105,
+   "method": "exact"
+  },
+  "أسو": {
+   "entry": "أسو",
+   "len": 623,
+   "method": "exact"
+  },
+  "بحث": {
+   "entry": "بحث",
+   "len": 863,
+   "method": "exact"
+  },
+  "عجز": {
+   "entry": "عجز",
+   "len": 2692,
+   "method": "exact"
+  },
+  "ندم": {
+   "entry": "ندم",
+   "len": 295,
+   "method": "exact"
+  },
+  "وسل": {
+   "entry": "وسل",
+   "len": 269,
+   "method": "exact"
+  },
+  "سرق": {
+   "entry": "سرق",
+   "len": 204,
+   "method": "exact"
+  },
+  "سحت": {
+   "entry": "سحت",
+   "len": 472,
+   "method": "exact"
+  },
+  "حبر": {
+   "entry": "حبر",
+   "len": 2000,
+   "method": "exact"
+  },
+  "أنف": {
+   "entry": "أنف",
+   "len": 514,
+   "method": "exact"
+  },
+  "أثر": {
+   "entry": "أثر",
+   "len": 1887,
+   "method": "exact"
+  },
+  "همن": {
+   "entry": "همن",
+   "len": 117,
+   "method": "exact"
+  },
+  "شرع": {
+   "entry": "شرع",
+   "len": 1417,
+   "method": "exact"
+  },
+  "نهج": {
+   "entry": "نهج",
+   "len": 371,
+   "method": "exact"
+  },
+  "لوم": {
+   "entry": "لوم",
+   "len": 713,
+   "method": "exact"
+  },
+  "حزب": {
+   "entry": "حزب",
+   "len": 393,
+   "method": "exact"
+  },
+  "لعب": {
+   "entry": "لعب",
+   "len": 727,
+   "method": "exact"
+  },
+  "قصد": {
+   "entry": "قصد",
+   "len": 1027,
+   "method": "exact"
+  },
+  "أفك": {
+   "entry": "أفك",
+   "len": 421,
+   "method": "exact"
+  },
+  "قسس": {
+   "entry": "قس",
+   "len": 1511,
+   "method": "doubled"
+  },
+  "دمع": {
+   "entry": "دمع",
+   "len": 950,
+   "method": "exact"
+  },
+  "رجس": {
+   "entry": "رجس",
+   "len": 307,
+   "method": "exact"
+  },
+  "رمح": {
+   "entry": "رمح",
+   "len": 547,
+   "method": "exact"
+  },
+  "سيب": {
+   "entry": "سيب",
+   "len": 529,
+   "method": "exact"
+  },
+  "حبس": {
+   "entry": "حبس",
+   "len": 417,
+   "method": "exact"
+  },
+  "عثر": {
+   "entry": "عثر",
+   "len": 1057,
+   "method": "exact"
+  },
+  "ميد": {
+   "entry": "ميد",
+   "len": 1179,
+   "method": "exact"
+  },
+  "مكن": {
+   "entry": "مكن",
+   "len": 530,
+   "method": "exact"
+  },
+  "درر": {
+   "entry": "در",
+   "len": 1365,
+   "method": "doubled"
+  },
+  "نشأ": {
+   "entry": "نشأ",
+   "len": 630,
+   "method": "exact"
+  },
+  "حيق": {
+   "entry": "حيق",
+   "len": 154,
+   "method": "exact"
+  },
+  "فطر": {
+   "entry": "فطر",
+   "len": 433,
+   "method": "exact"
+  },
+  "كشف": {
+   "entry": "كشف",
+   "len": 766,
+   "method": "exact"
+  },
+  "قهر": {
+   "entry": "قهر",
+   "len": 526,
+   "method": "exact"
+  },
+  "وقر": {
+   "entry": "وقر",
+   "len": 788,
+   "method": "exact"
+  },
+  "سطر": {
+   "entry": "سطر",
+   "len": 431,
+   "method": "exact"
+  },
+  "نأى": {
+   "entry": "نأي",
+   "len": 941,
+   "method": "normalized"
+  },
+  "وقف": {
+   "entry": "وقف",
+   "len": 1116,
+   "method": "exact"
+  },
+  "سوع": {
+   "entry": "سوع",
+   "len": 421,
+   "method": "exact"
+  },
+  "بغت": {
+   "entry": "بغت",
+   "len": 109,
+   "method": "exact"
+  },
+  "فرط": {
+   "entry": "فرط",
+   "len": 1963,
+   "method": "exact"
+  },
+  "وزر": {
+   "entry": "وزر",
+   "len": 579,
+   "method": "exact"
+  },
+  "لهو": {
+   "entry": "لهو",
+   "len": 363,
+   "method": "exact"
+  },
+  "جحد": {
+   "entry": "جحد",
+   "len": 544,
+   "method": "exact"
+  },
+  "ضرع": {
+   "entry": "ضرع",
+   "len": 502,
+   "method": "exact"
+  },
+  "بلس": {
+   "entry": "بلس",
+   "len": 468,
+   "method": "exact"
+  },
+  "صدف": {
+   "entry": "صدف",
+   "len": 631,
+   "method": "exact"
+  },
+  "خزن": {
+   "entry": "خزن",
+   "len": 675,
+   "method": "exact"
+  },
+  "طرد": {
+   "entry": "طرد",
+   "len": 1205,
+   "method": "exact"
+  },
+  "سقط": {
+   "entry": "سقط",
+   "len": 1534,
+   "method": "exact"
+  },
+  "ورق": {
+   "entry": "ورق",
+   "len": 2382,
+   "method": "exact"
+  },
+  "رطب": {
+   "entry": "رطب",
+   "len": 697,
+   "method": "exact"
+  },
+  "يبس": {
+   "entry": "يبس",
+   "len": 446,
+   "method": "exact"
+  },
+  "كرب": {
+   "entry": "كرب",
+   "len": 1568,
+   "method": "exact"
+  },
+  "شيع": {
+   "entry": "شيع",
+   "len": 1091,
+   "method": "exact"
+  },
+  "بسل": {
+   "entry": "بسل",
+   "len": 721,
+   "method": "exact"
+  },
+  "حمم": {
+   "entry": "حم",
+   "len": 1893,
+   "method": "doubled"
+  },
+  "حير": {
+   "entry": "حير",
+   "len": 395,
+   "method": "exact"
+  },
+  "صنم": {
+   "entry": "صنم",
+   "len": 113,
+   "method": "exact"
+  },
+  "أفل": {
+   "entry": "أفل",
+   "len": 739,
+   "method": "exact"
+  },
+  "قمر": {
+   "entry": "قمر",
+   "len": 1615,
+   "method": "exact"
+  },
+  "بزغ": {
+   "entry": "بزغ",
+   "len": 178,
+   "method": "exact"
+  },
+  "قدو": {
+   "entry": "قدو",
+   "len": 1171,
+   "method": "exact"
+  },
+  "غمر": {
+   "entry": "غمر",
+   "len": 1893,
+   "method": "exact"
+  },
+  "فرد": {
+   "entry": "فرد",
+   "len": 386,
+   "method": "exact"
+  },
+  "فلق": {
+   "entry": "فلق",
+   "len": 822,
+   "method": "exact"
+  },
+  "نوى": {
+   "entry": "نوى",
+   "len": 1118,
+   "method": "exact"
+  },
+  "نجم": {
+   "entry": "نجم",
+   "len": 477,
+   "method": "exact"
+  },
+  "ودع": {
+   "entry": "ودع",
+   "len": 433,
+   "method": "exact"
+  },
+  "خضر": {
+   "entry": "خضر",
+   "len": 1703,
+   "method": "exact"
+  },
+  "زيت": {
+   "entry": "زيت",
+   "len": 99,
+   "method": "exact"
+  },
+  "رمن": {
+   "entry": "رمن",
+   "len": 131,
+   "method": "exact"
+  },
+  "خرق": {
+   "entry": "خرق",
+   "len": 1616,
+   "method": "exact"
+  },
+  "وصف": {
+   "entry": "وصف",
+   "len": 384,
+   "method": "exact"
+  },
+  "لطف": {
+   "entry": "لطف",
+   "len": 203,
+   "method": "exact"
+  },
+  "فأد": {
+   "entry": "فأد",
+   "len": 394,
+   "method": "exact"
+  },
+  "قرف": {
+   "entry": "قرف",
+   "len": 1805,
+   "method": "exact"
+  },
+  "خرص": {
+   "entry": "خرص",
+   "len": 646,
+   "method": "exact"
+  },
+  "شرح": {
+   "entry": "شرح",
+   "len": 128,
+   "method": "exact"
+  },
+  "ضيق": {
+   "entry": "ضيق",
+   "len": 330,
+   "method": "exact"
+  },
+  "ذرأ": {
+   "entry": "ذرأ",
+   "len": 774,
+   "method": "exact"
+  },
+  "زرع": {
+   "entry": "زرع",
+   "len": 295,
+   "method": "exact"
+  },
+  "حصد": {
+   "entry": "حصد",
+   "len": 141,
+   "method": "exact"
+  },
+  "ضأن": {
+   "entry": "ضأن",
+   "len": 170,
+   "method": "exact"
+  },
+  "معز": {
+   "entry": "معز",
+   "len": 368,
+   "method": "exact"
+  },
+  "شمل": {
+   "entry": "شمل",
+   "len": 2070,
+   "method": "exact"
+  },
+  "أبل": {
+   "entry": "أبل",
+   "len": 3341,
+   "method": "exact"
+  },
+  "ظفر": {
+   "entry": "ظفر",
+   "len": 1667,
+   "method": "exact"
+  },
+  "شحم": {
+   "entry": "شحم",
+   "len": 227,
+   "method": "exact"
+  },
+  "حوى": {
+   "entry": "حوى",
+   "len": 559,
+   "method": "exact"
+  },
+  "لمم": {
+   "entry": "لم",
+   "len": 1290,
+   "method": "doubled"
+  },
+  "ملق": {
+   "entry": "ملق",
+   "len": 481,
+   "method": "exact"
+  },
+  "كيل": {
+   "entry": "كيل",
+   "len": 723,
+   "method": "exact"
+  },
+  "وزن": {
+   "entry": "وزن",
+   "len": 443,
+   "method": "exact"
+  },
+  "قيل": {
+   "entry": "قيل",
+   "len": 799,
+   "method": "exact"
+  },
+  "عيش": {
+   "entry": "عيش",
+   "len": 770,
+   "method": "exact"
+  },
+  "ذأم": {
+   "entry": "ذأم",
+   "len": 580,
+   "method": "exact"
+  },
+  "دحر": {
+   "entry": "دحر",
+   "len": 112,
+   "method": "exact"
+  },
+  "وسوس": {
+   "entry": "وس",
+   "len": 229,
+   "method": "quad"
+  },
+  "نصح": {
+   "entry": "نصح",
+   "len": 651,
+   "method": "exact"
+  },
+  "دلل": {
+   "entry": "دل",
+   "len": 654,
+   "method": "doubled"
+  },
+  "طفق": {
+   "entry": "طفق",
+   "len": 195,
+   "method": "exact"
+  },
+  "خصف": {
+   "entry": "خصف",
+   "len": 1241,
+   "method": "exact"
+  },
+  "ريش": {
+   "entry": "ريش",
+   "len": 1356,
+   "method": "exact"
+  },
+  "بدأ": {
+   "entry": "بدأ",
+   "len": 1040,
+   "method": "exact"
+  },
+  "جمل": {
+   "entry": "جمل",
+   "len": 975,
+   "method": "exact"
+  },
+  "حجب": {
+   "entry": "حجب",
+   "len": 337,
+   "method": "exact"
+  },
+  "ستت": {
+   "entry": "ست",
+   "len": 64,
+   "method": "doubled"
+  },
+  "طلب": {
+   "entry": "طلب",
+   "len": 567,
+   "method": "exact"
+  },
+  "حثث": {
+   "entry": "حث",
+   "len": 414,
+   "method": "doubled"
+  },
+  "سوق": {
+   "entry": "سوق",
+   "len": 488,
+   "method": "exact"
+  },
+  "نكد": {
+   "entry": "نكد",
+   "len": 268,
+   "method": "exact"
+  },
+  "نوق": {
+   "entry": "نوق",
+   "len": 1021,
+   "method": "exact"
+  },
+  "سهل": {
+   "entry": "سهل",
+   "len": 310,
+   "method": "exact"
+  },
+  "نحت": {
+   "entry": "نحت",
+   "len": 350,
+   "method": "exact"
+  },
+  "عتو": {
+   "entry": "عتو",
+   "len": 416,
+   "method": "exact"
+  },
+  "رجف": {
+   "entry": "رجف",
+   "len": 623,
+   "method": "exact"
+  },
+  "جثم": {
+   "entry": "جثم",
+   "len": 186,
+   "method": "exact"
+  },
+  "غبر": {
+   "entry": "غبر",
+   "len": 1068,
+   "method": "exact"
+  },
+  "ثعب": {
+   "entry": "ثعب",
+   "len": 403,
+   "method": "exact"
+  },
+  "مدن": {
+   "entry": "مدن",
+   "len": 96,
+   "method": "exact"
+  },
+  "جرد": {
+   "entry": "جرد",
+   "len": 1032,
+   "method": "exact"
+  },
+  "قمل": {
+   "entry": "قمل",
+   "len": 171,
+   "method": "exact"
+  },
+  "نكث": {
+   "entry": "نكث",
+   "len": 394,
+   "method": "exact"
+  },
+  "دمر": {
+   "entry": "دمر",
+   "len": 944,
+   "method": "exact"
+  },
+  "تبر": {
+   "entry": "تبر",
+   "len": 313,
+   "method": "exact"
+  },
+  "جلو": {
+   "entry": "جلو",
+   "len": 651,
+   "method": "exact"
+  },
+  "دكك": {
+   "entry": "دك",
+   "len": 1430,
+   "method": "doubled"
+  },
+  "خرر": {
+   "entry": "خر",
+   "len": 1072,
+   "method": "doubled"
+  },
+  "لوح": {
+   "entry": "لوح",
+   "len": 812,
+   "method": "exact"
+  },
+  "جسد": {
+   "entry": "جسد",
+   "len": 467,
+   "method": "exact"
+  },
+  "خور": {
+   "entry": "خور",
+   "len": 687,
+   "method": "exact"
+  },
+  "أسف": {
+   "entry": "أسف",
+   "len": 552,
+   "method": "exact"
+  },
+  "جرر": {
+   "entry": "جرر",
+   "len": 1662,
+   "method": "exact"
+  },
+  "شمت": {
+   "entry": "شمت",
+   "len": 1333,
+   "method": "exact"
+  },
+  "سكت": {
+   "entry": "سكت",
+   "len": 363,
+   "method": "exact"
+  },
+  "بجس": {
+   "entry": "بجس",
+   "len": 546,
+   "method": "exact"
+  },
+  "حوت": {
+   "entry": "حوت",
+   "len": 255,
+   "method": "exact"
+  },
+  "عذر": {
+   "entry": "عذر",
+   "len": 5109,
+   "method": "exact"
+  },
+  "نتق": {
+   "entry": "نتق",
+   "len": 734,
+   "method": "exact"
+  },
+  "سلخ": {
+   "entry": "سلخ",
+   "len": 395,
+   "method": "exact"
+  },
+  "لهث": {
+   "entry": "لهث",
+   "len": 225,
+   "method": "exact"
+  },
+  "لحد": {
+   "entry": "لحد",
+   "len": 253,
+   "method": "exact"
+  },
+  "متن": {
+   "entry": "متن",
+   "len": 971,
+   "method": "exact"
+  },
+  "صمت": {
+   "entry": "صمت",
+   "len": 1010,
+   "method": "exact"
+  },
+  "بطش": {
+   "entry": "بطش",
+   "len": 133,
+   "method": "exact"
+  },
+  "نزغ": {
+   "entry": "نزغ",
+   "len": 95,
+   "method": "exact"
+  },
+  "نصت": {
+   "entry": "نصت",
+   "len": 200,
+   "method": "exact"
+  },
+  "أصل": {
+   "entry": "أصل",
+   "len": 527,
+   "method": "exact"
+  },
+  "نفل": {
+   "entry": "نفل",
+   "len": 844,
+   "method": "exact"
+  },
+  "شوك": {
+   "entry": "شوك",
+   "len": 694,
+   "method": "exact"
+  },
+  "غوث": {
+   "entry": "غوث",
+   "len": 420,
+   "method": "exact"
+  },
+  "ردف": {
+   "entry": "ردف",
+   "len": 1235,
+   "method": "exact"
+  },
+  "عنق": {
+   "entry": "عنق",
+   "len": 7339,
+   "method": "exact"
+  },
+  "بنن": {
+   "entry": "بن",
+   "len": 1749,
+   "method": "doubled"
+  },
+  "زحف": {
+   "entry": "زحف",
+   "len": 435,
+   "method": "exact"
+  },
+  "حوز": {
+   "entry": "حوز",
+   "len": 818,
+   "method": "exact"
+  },
+  "صدى": {
+   "entry": "صدى",
+   "len": 1329,
+   "method": "exact"
+  },
+  "ركم": {
+   "entry": "ركم",
+   "len": 203,
+   "method": "exact"
+  },
+  "مضى": {
+   "entry": "مضي",
+   "len": 197,
+   "method": "normalized"
+  },
+  "بطر": {
+   "entry": "بطر",
+   "len": 417,
+   "method": "exact"
+  },
+  "نكص": {
+   "entry": "نكص",
+   "len": 198,
+   "method": "exact"
+  },
+  "شرد": {
+   "entry": "شرد",
+   "len": 682,
+   "method": "exact"
+  },
+  "ثخن": {
+   "entry": "ثخن",
+   "len": 441,
+   "method": "exact"
+  },
+  "رصد": {
+   "entry": "رصد",
+   "len": 598,
+   "method": "exact"
+  },
+  "ألل": {
+   "entry": "أل",
+   "len": 2961,
+   "method": "doubled"
+  },
+  "ذمم": {
+   "entry": "ذم",
+   "len": 2502,
+   "method": "doubled"
+  },
+  "شفى": {
+   "entry": "شفى",
+   "len": 1132,
+   "method": "exact"
+  },
+  "كسد": {
+   "entry": "كسد",
+   "len": 164,
+   "method": "exact"
+  },
+  "وطن": {
+   "entry": "وطن",
+   "len": 156,
+   "method": "exact"
+  },
+  "رحب": {
+   "entry": "رحب",
+   "len": 982,
+   "method": "exact"
+  },
+  "نجس": {
+   "entry": "نجس",
+   "len": 630,
+   "method": "exact"
+  },
+  "عيل": {
+   "entry": "عيل",
+   "len": 258,
+   "method": "exact"
+  },
+  "عطو": {
+   "entry": "عطو",
+   "len": 1119,
+   "method": "exact"
+  },
+  "كنز": {
+   "entry": "كنز",
+   "len": 304,
+   "method": "exact"
+  },
+  "كوى": {
+   "entry": "كوى",
+   "len": 65,
+   "method": "exact"
+  },
+  "جبه": {
+   "entry": "جبه",
+   "len": 402,
+   "method": "exact"
+  },
+  "وطأ": {
+   "entry": "وطأ",
+   "len": 445,
+   "method": "exact"
+  },
+  "غور": {
+   "entry": "غور",
+   "len": 1031,
+   "method": "exact"
+  },
+  "زهق": {
+   "entry": "زهق",
+   "len": 1106,
+   "method": "exact"
+  },
+  "لجأ": {
+   "entry": "لجأ",
+   "len": 348,
+   "method": "exact"
+  },
+  "جمح": {
+   "entry": "جمح",
+   "len": 760,
+   "method": "exact"
+  },
+  "لمز": {
+   "entry": "لمز",
+   "len": 436,
+   "method": "exact"
+  },
+  "غرم": {
+   "entry": "غرم",
+   "len": 312,
+   "method": "exact"
+  },
+  "ضحك": {
+   "entry": "ضحك",
+   "len": 1105,
+   "method": "exact"
+  },
+  "قبر": {
+   "entry": "قبر",
+   "len": 856,
+   "method": "exact"
+  },
+  "عرب": {
+   "entry": "عرب",
+   "len": 531,
+   "method": "exact"
+  },
+  "جدر": {
+   "entry": "جدر",
+   "len": 968,
+   "method": "exact"
+  },
+  "أسس": {
+   "entry": "أسّ",
+   "len": 332,
+   "method": "doubled"
+  },
+  "جرف": {
+   "entry": "جرف",
+   "len": 350,
+   "method": "exact"
+  },
+  "هور": {
+   "entry": "هور",
+   "len": 368,
+   "method": "exact"
+  },
+  "أوه": {
+   "entry": "أوه",
+   "len": 443,
+   "method": "exact"
+  },
+  "ظمأ": {
+   "entry": "ظما",
+   "len": 395,
+   "method": "normalized"
+  },
+  "عصف": {
+   "entry": "عصف",
+   "len": 1680,
+   "method": "exact"
+  },
+  "موج": {
+   "entry": "موج",
+   "len": 218,
+   "method": "exact"
+  },
+  "رهق": {
+   "entry": "رهق",
+   "len": 598,
+   "method": "exact"
+  },
+  "شأن": {
+   "entry": "شأن",
+   "len": 431,
+   "method": "exact"
+  },
+  "عزب": {
+   "entry": "عزب",
+   "len": 632,
+   "method": "exact"
+  },
+  "لفت": {
+   "entry": "لفت",
+   "len": 420,
+   "method": "exact"
+  },
+  "بدن": {
+   "entry": "بدن",
+   "len": 904,
+   "method": "exact"
+  },
+  "خبت": {
+   "entry": "خبت",
+   "len": 306,
+   "method": "exact"
+  },
+  "رذل": {
+   "entry": "رذل",
+   "len": 115,
+   "method": "exact"
+  },
+  "لزم": {
+   "entry": "لزم",
+   "len": 146,
+   "method": "exact"
+  },
+  "زرى": {
+   "entry": "زرى",
+   "len": 124,
+   "method": "exact"
+  },
+  "بلع": {
+   "entry": "بلع",
+   "len": 336,
+   "method": "exact"
+  },
+  "قلع": {
+   "entry": "قلع",
+   "len": 1903,
+   "method": "exact"
+  },
+  "نصا": {
+   "entry": "نصا",
+   "len": 753,
+   "method": "exact"
+  },
+  "صيح": {
+   "entry": "صيح",
+   "len": 610,
+   "method": "exact"
+  },
+  "حنذ": {
+   "entry": "حنذ",
+   "len": 617,
+   "method": "exact"
+  },
+  "وجس": {
+   "entry": "وجس",
+   "len": 714,
+   "method": "exact"
+  },
+  "شيخ": {
+   "entry": "شيخ",
+   "len": 160,
+   "method": "exact"
+  },
+  "مجد": {
+   "entry": "مجد",
+   "len": 563,
+   "method": "exact"
+  },
+  "روع": {
+   "entry": "روع",
+   "len": 1126,
+   "method": "exact"
+  },
+  "نوب": {
+   "entry": "نوب",
+   "len": 248,
+   "method": "exact"
+  },
+  "ذرع": {
+   "entry": "ذرع",
+   "len": 1927,
+   "method": "exact"
+  },
+  "عصب": {
+   "entry": "عصب",
+   "len": 5412,
+   "method": "exact"
+  },
+  "هرع": {
+   "entry": "هرع",
+   "len": 646,
+   "method": "exact"
+  },
+  "ضيف": {
+   "entry": "ضيف",
+   "len": 2785,
+   "method": "exact"
+  },
+  "ركن": {
+   "entry": "ركن",
+   "len": 788,
+   "method": "exact"
+  },
+  "سجل": {
+   "entry": "سجل",
+   "len": 864,
+   "method": "exact"
+  },
+  "نضد": {
+   "entry": "نضد",
+   "len": 663,
+   "method": "exact"
+  },
+  "رهط": {
+   "entry": "رهط",
+   "len": 1424,
+   "method": "exact"
+  },
+  "ورد": {
+   "entry": "ورد",
+   "len": 702,
+   "method": "exact"
+  },
+  "رفد": {
+   "entry": "رفد",
+   "len": 146,
+   "method": "exact"
+  },
+  "تبب": {
+   "entry": "تبب",
+   "len": 269,
+   "method": "exact"
+  },
+  "شقو": {
+   "entry": "شقو",
+   "len": 350,
+   "method": "exact"
+  },
+  "سعد": {
+   "entry": "سعد",
+   "len": 842,
+   "method": "exact"
+  },
+  "زفر": {
+   "entry": "زفر",
+   "len": 798,
+   "method": "exact"
+  },
+  "شهق": {
+   "entry": "شهق",
+   "len": 378,
+   "method": "exact"
+  },
+  "جذذ": {
+   "entry": "جذذ",
+   "len": 817,
+   "method": "exact"
+  },
+  "زلف": {
+   "entry": "زلف",
+   "len": 732,
+   "method": "exact"
+  },
+  "ترف": {
+   "entry": "ترف",
+   "len": 250,
+   "method": "exact"
+  },
+  "طرح": {
+   "entry": "طرح",
+   "len": 441,
+   "method": "exact"
+  },
+  "جبب": {
+   "entry": "جبب",
+   "len": 1376,
+   "method": "exact"
+  },
+  "لقط": {
+   "entry": "لقط",
+   "len": 1061,
+   "method": "exact"
+  },
+  "رتع": {
+   "entry": "رتع",
+   "len": 881,
+   "method": "exact"
+  },
+  "قمص": {
+   "entry": "قمص",
+   "len": 523,
+   "method": "exact"
+  },
+  "سول": {
+   "entry": "سول",
+   "len": 278,
+   "method": "exact"
+  },
+  "بضع": {
+   "entry": "بضع",
+   "len": 3256,
+   "method": "exact"
+  },
+  "زهد": {
+   "entry": "زهد",
+   "len": 910,
+   "method": "exact"
+  },
+  "غلق": {
+   "entry": "غلق",
+   "len": 1286,
+   "method": "exact"
+  },
+  "هيت": {
+   "entry": "هيت",
+   "len": 399,
+   "method": "exact"
+  },
+  "قدد": {
+   "entry": "قد",
+   "len": 593,
+   "method": "doubled"
+  },
+  "سجن": {
+   "entry": "سجن",
+   "len": 502,
+   "method": "exact"
+  },
+  "شغف": {
+   "entry": "شغف",
+   "len": 140,
+   "method": "exact"
+  },
+  "حوش": {
+   "entry": "حوش",
+   "len": 1303,
+   "method": "exact"
+  },
+  "خبز": {
+   "entry": "خبز",
+   "len": 265,
+   "method": "exact"
+  },
+  "سمن": {
+   "entry": "سمن",
+   "len": 637,
+   "method": "exact"
+  },
+  "عجف": {
+   "entry": "عجف",
+   "len": 1608,
+   "method": "exact"
+  },
+  "ضغث": {
+   "entry": "ضغث",
+   "len": 284,
+   "method": "exact"
+  },
+  "غيث": {
+   "entry": "غيث",
+   "len": 262,
+   "method": "exact"
+  },
+  "بول": {
+   "entry": "بول",
+   "len": 1191,
+   "method": "exact"
+  },
+  "حصحص": {
+   "entry": "حص",
+   "len": 1249,
+   "method": "quad"
+  },
+  "جهز": {
+   "entry": "جهز",
+   "len": 322,
+   "method": "exact"
+  },
+  "رحل": {
+   "entry": "رحل",
+   "len": 1242,
+   "method": "exact"
+  },
+  "مير": {
+   "entry": "مير",
+   "len": 126,
+   "method": "exact"
+  },
+  "بعر": {
+   "entry": "بعر",
+   "len": 277,
+   "method": "exact"
+  },
+  "حوج": {
+   "entry": "حوج",
+   "len": 536,
+   "method": "exact"
+  },
+  "عير": {
+   "entry": "عير",
+   "len": 1808,
+   "method": "exact"
+  },
+  "فقد": {
+   "entry": "فقد",
+   "len": 351,
+   "method": "exact"
+  },
+  "صوع": {
+   "entry": "صوع",
+   "len": 685,
+   "method": "exact"
+  },
+  "وعى": {
+   "entry": "وعى",
+   "len": 317,
+   "method": "exact"
+  },
+  "برح": {
+   "entry": "برح",
+   "len": 3129,
+   "method": "exact"
+  },
+  "شكو": {
+   "entry": "شكو",
+   "len": 318,
+   "method": "exact"
+  },
+  "ثرب": {
+   "entry": "ثرب",
+   "len": 245,
+   "method": "exact"
+  },
+  "فند": {
+   "entry": "فند",
+   "len": 654,
+   "method": "exact"
+  },
+  "صنو": {
+   "entry": "صنو",
+   "len": 630,
+   "method": "exact"
+  },
+  "جدد": {
+   "entry": "جدد",
+   "len": 2702,
+   "method": "exact"
+  },
+  "سرب": {
+   "entry": "سرب",
+   "len": 1696,
+   "method": "exact"
+  },
+  "محل": {
+   "entry": "محل",
+   "len": 496,
+   "method": "exact"
+  },
+  "سيل": {
+   "entry": "سيل",
+   "len": 787,
+   "method": "exact"
+  },
+  "زبد": {
+   "entry": "زبد",
+   "len": 517,
+   "method": "exact"
+  },
+  "مكث": {
+   "entry": "مكث",
+   "len": 141,
+   "method": "exact"
+  },
+  "قرع": {
+   "entry": "قرع",
+   "len": 1520,
+   "method": "exact"
+  },
+  "محو": {
+   "entry": "محو",
+   "len": 268,
+   "method": "exact"
+  },
+  "جرع": {
+   "entry": "جرع",
+   "len": 576,
+   "method": "exact"
+  },
+  "سوغ": {
+   "entry": "سوغ",
+   "len": 373,
+   "method": "exact"
+  },
+  "رمد": {
+   "entry": "رمد",
+   "len": 1373,
+   "method": "exact"
+  },
+  "جزع": {
+   "entry": "جزع",
+   "len": 508,
+   "method": "exact"
+  },
+  "صرخ": {
+   "entry": "صرخ",
+   "len": 246,
+   "method": "exact"
+  },
+  "فرع": {
+   "entry": "فرع",
+   "len": 1965,
+   "method": "exact"
+  },
+  "جثث": {
+   "entry": "جثث",
+   "len": 783,
+   "method": "exact"
+  },
+  "بور": {
+   "entry": "بور",
+   "len": 853,
+   "method": "exact"
+  },
+  "حصى": {
+   "entry": "حصي",
+   "len": 672,
+   "method": "normalized"
+  },
+  "شخص": {
+   "entry": "شخص",
+   "len": 407,
+   "method": "exact"
+  },
+  "هطع": {
+   "entry": "هطع",
+   "len": 169,
+   "method": "exact"
+  },
+  "قنع": {
+   "entry": "قنع",
+   "len": 2253,
+   "method": "exact"
+  },
+  "زول": {
+   "entry": "زول",
+   "len": 531,
+   "method": "exact"
+  },
+  "صفد": {
+   "entry": "صفد",
+   "len": 474,
+   "method": "exact"
+  },
+  "قطر": {
+   "entry": "قطر",
+   "len": 992,
+   "method": "exact"
+  },
+  "أمل": {
+   "entry": "أمل",
+   "len": 877,
+   "method": "exact"
+  },
+  "سلك": {
+   "entry": "سلك",
+   "len": 346,
+   "method": "exact"
+  },
+  "عرج": {
+   "entry": "عرج",
+   "len": 3071,
+   "method": "exact"
+  },
+  "شهب": {
+   "entry": "شهب",
+   "len": 686,
+   "method": "exact"
+  },
+  "لقح": {
+   "entry": "لقح",
+   "len": 759,
+   "method": "exact"
+  },
+  "صلصل": {
+   "entry": "صل",
+   "len": 1097,
+   "method": "quad"
+  },
+  "قنط": {
+   "entry": "قنط",
+   "len": 177,
+   "method": "exact"
+  },
+  "فضح": {
+   "entry": "فضح",
+   "len": 440,
+   "method": "exact"
+  },
+  "وسم": {
+   "entry": "وسم",
+   "len": 938,
+   "method": "exact"
+  },
+  "عضو": {
+   "entry": "عضو",
+   "len": 500,
+   "method": "exact"
+  },
+  "صدع": {
+   "entry": "صدع",
+   "len": 595,
+   "method": "exact"
+  },
+  "نطف": {
+   "entry": "نطف",
+   "len": 417,
+   "method": "exact"
+  },
+  "دفأ": {
+   "entry": "دفأ",
+   "len": 689,
+   "method": "exact"
+  },
+  "بغل": {
+   "entry": "بغل",
+   "len": 190,
+   "method": "exact"
+  },
+  "مخر": {
+   "entry": "مخر",
+   "len": 742,
+   "method": "exact"
+  },
+  "سقف": {
+   "entry": "سقف",
+   "len": 477,
+   "method": "exact"
+  },
+  "خسف": {
+   "entry": "خسف",
+   "len": 1370,
+   "method": "exact"
+  },
+  "دخر": {
+   "entry": "دخر",
+   "len": 508,
+   "method": "exact"
+  },
+  "وصب": {
+   "entry": "وصب",
+   "len": 268,
+   "method": "exact"
+  },
+  "دسس": {
+   "entry": "دس",
+   "len": 867,
+   "method": "doubled"
+  },
+  "فرث": {
+   "entry": "فرث",
+   "len": 186,
+   "method": "exact"
+  },
+  "لبن": {
+   "entry": "لبن",
+   "len": 1450,
+   "method": "exact"
+  },
+  "حفد": {
+   "entry": "حفد",
+   "len": 522,
+   "method": "exact"
+  },
+  "لمح": {
+   "entry": "لمح",
+   "len": 252,
+   "method": "exact"
+  },
+  "جوو": {
+   "entry": "جوو",
+   "len": 183,
+   "method": "exact"
+  },
+  "ظعن": {
+   "entry": "ظعن",
+   "len": 641,
+   "method": "exact"
+  },
+  "صوف": {
+   "entry": "صوف",
+   "len": 576,
+   "method": "exact"
+  },
+  "وبر": {
+   "entry": "وبر",
+   "len": 232,
+   "method": "exact"
+  },
+  "أثث": {
+   "entry": "أثّ",
+   "len": 525,
+   "method": "doubled"
+  },
+  "عتب": {
+   "entry": "عتب",
+   "len": 2459,
+   "method": "exact"
+  },
+  "وكد": {
+   "entry": "وكد",
+   "len": 185,
+   "method": "exact"
+  },
+  "غزل": {
+   "entry": "غزل",
+   "len": 419,
+   "method": "exact"
+  },
+  "نفد": {
+   "entry": "نفد",
+   "len": 277,
+   "method": "exact"
+  },
+  "عجم": {
+   "entry": "عجم",
+   "len": 2231,
+   "method": "exact"
+  },
+  "جوس": {
+   "entry": "جوس",
+   "len": 203,
+   "method": "exact"
+  },
+  "نشر": {
+   "entry": "نشر",
+   "len": 783,
+   "method": "exact"
+  },
+  "حظر": {
+   "entry": "حظر",
+   "len": 631,
+   "method": "exact"
+  },
+  "أفف": {
+   "entry": "أفّ",
+   "len": 1064,
+   "method": "doubled"
+  },
+  "بذر": {
+   "entry": "بذر",
+   "len": 589,
+   "method": "exact"
+  },
+  "زنى": {
+   "entry": "زنى",
+   "len": 1029,
+   "method": "exact"
+  },
+  "مرح": {
+   "entry": "مرح",
+   "len": 1136,
+   "method": "exact"
+  },
+  "ستر": {
+   "entry": "ستر",
+   "len": 604,
+   "method": "exact"
+  },
+  "رفت": {
+   "entry": "رفت",
+   "len": 493,
+   "method": "exact"
+  },
+  "نغض": {
+   "entry": "نغض",
+   "len": 641,
+   "method": "exact"
+  },
+  "حنك": {
+   "entry": "حنك",
+   "len": 1363,
+   "method": "exact"
+  },
+  "وفر": {
+   "entry": "وفر",
+   "len": 396,
+   "method": "exact"
+  },
+  "فزز": {
+   "entry": "فز",
+   "len": 545,
+   "method": "doubled"
+  },
+  "صوت": {
+   "entry": "صوت",
+   "len": 642,
+   "method": "exact"
+  },
+  "جلب": {
+   "entry": "جلب",
+   "len": 1043,
+   "method": "exact"
+  },
+  "حصب": {
+   "entry": "حصب",
+   "len": 967,
+   "method": "exact"
+  },
+  "تور": {
+   "entry": "تور",
+   "len": 341,
+   "method": "exact"
+  },
+  "قصف": {
+   "entry": "قصف",
+   "len": 802,
+   "method": "exact"
+  },
+  "دلك": {
+   "entry": "دلك",
+   "len": 1101,
+   "method": "exact"
+  },
+  "غسق": {
+   "entry": "غسق",
+   "len": 252,
+   "method": "exact"
+  },
+  "هجد": {
+   "entry": "هجد",
+   "len": 305,
+   "method": "exact"
+  },
+  "شكل": {
+   "entry": "شكل",
+   "len": 1701,
+   "method": "exact"
+  },
+  "نبع": {
+   "entry": "نبع",
+   "len": 450,
+   "method": "exact"
+  },
+  "كسف": {
+   "entry": "كسف",
+   "len": 514,
+   "method": "exact"
+  },
+  "رقى": {
+   "entry": "رقى",
+   "len": 451,
+   "method": "exact"
+  },
+  "تسع": {
+   "entry": "تسع",
+   "len": 263,
+   "method": "exact"
+  },
+  "ثبر": {
+   "entry": "ثبر",
+   "len": 754,
+   "method": "exact"
+  },
+  "لفف": {
+   "entry": "لف",
+   "len": 789,
+   "method": "doubled"
+  },
+  "ذقن": {
+   "entry": "ذقن",
+   "len": 420,
+   "method": "exact"
+  },
+  "خفت": {
+   "entry": "خفت",
+   "len": 512,
+   "method": "exact"
+  },
+  "بخع": {
+   "entry": "بخع",
+   "len": 735,
+   "method": "exact"
+  },
+  "جرز": {
+   "entry": "جرز",
+   "len": 823,
+   "method": "exact"
+  },
+  "كهف": {
+   "entry": "كهف",
+   "len": 64,
+   "method": "exact"
+  },
+  "رقم": {
+   "entry": "رقم",
+   "len": 917,
+   "method": "exact"
+  },
+  "شطط": {
+   "entry": "شط",
+   "len": 941,
+   "method": "doubled"
+  },
+  "زور": {
+   "entry": "زور",
+   "len": 1054,
+   "method": "exact"
+  },
+  "رقد": {
+   "entry": "رقد",
+   "len": 233,
+   "method": "exact"
+  },
+  "وصد": {
+   "entry": "وصد",
+   "len": 223,
+   "method": "exact"
+  },
+  "فرر": {
+   "entry": "فر",
+   "len": 1611,
+   "method": "doubled"
+  },
+  "مهل": {
+   "entry": "مهل",
+   "len": 828,
+   "method": "exact"
+  },
+  "شوى": {
+   "entry": "شوى",
+   "len": 1565,
+   "method": "exact"
+  },
+  "أرك": {
+   "entry": "أرك",
+   "len": 380,
+   "method": "exact"
+  },
+  "حفف": {
+   "entry": "حف",
+   "len": 1296,
+   "method": "doubled"
+  },
+  "بيد": {
+   "entry": "بيد",
+   "len": 589,
+   "method": "exact"
+  },
+  "زلق": {
+   "entry": "زلق",
+   "len": 951,
+   "method": "exact"
+  },
+  "هشم": {
+   "entry": "هشم",
+   "len": 570,
+   "method": "exact"
+  },
+  "ذرو": {
+   "entry": "ذرو",
+   "len": 739,
+   "method": "exact"
+  },
+  "غدر": {
+   "entry": "غدر",
+   "len": 1164,
+   "method": "exact"
+  },
+  "صفف": {
+   "entry": "صف",
+   "len": 736,
+   "method": "doubled"
+  },
+  "شفق": {
+   "entry": "شفق",
+   "len": 1310,
+   "method": "exact"
+  },
+  "عضد": {
+   "entry": "عضد",
+   "len": 3350,
+   "method": "exact"
+  },
+  "وبق": {
+   "entry": "وبق",
+   "len": 149,
+   "method": "exact"
+  },
+  "دحض": {
+   "entry": "دحض",
+   "len": 207,
+   "method": "exact"
+  },
+  "وأل": {
+   "entry": "وأل",
+   "len": 793,
+   "method": "exact"
+  },
+  "حقب": {
+   "entry": "حقب",
+   "len": 815,
+   "method": "exact"
+  },
+  "صخر": {
+   "entry": "صخر",
+   "len": 91,
+   "method": "exact"
+  },
+  "سفن": {
+   "entry": "سفن",
+   "len": 597,
+   "method": "exact"
+  },
+  "قضض": {
+   "entry": "قض",
+   "len": 845,
+   "method": "doubled"
+  },
+  "عيب": {
+   "entry": "عيب",
+   "len": 670,
+   "method": "exact"
+  },
+  "ردم": {
+   "entry": "ردم",
+   "len": 644,
+   "method": "exact"
+  },
+  "غطو": {
+   "entry": "غطو",
+   "len": 160,
+   "method": "exact"
+  },
+  "شعل": {
+   "entry": "شعل",
+   "len": 797,
+   "method": "exact"
+  },
+  "شيب": {
+   "entry": "شيب",
+   "len": 1279,
+   "method": "exact"
+  },
+  "حنن": {
+   "entry": "حن",
+   "len": 1604,
+   "method": "doubled"
+  },
+  "مخض": {
+   "entry": "مخض",
+   "len": 436,
+   "method": "exact"
+  },
+  "جذع": {
+   "entry": "جذع",
+   "len": 549,
+   "method": "exact"
+  },
+  "هزز": {
+   "entry": "هز",
+   "len": 429,
+   "method": "doubled"
+  },
+  "جنى": {
+   "entry": "جنى",
+   "len": 207,
+   "method": "exact"
+  },
+  "حتم": {
+   "entry": "حتم",
+   "len": 838,
+   "method": "exact"
+  },
+  "ضدد": {
+   "entry": "ضد",
+   "len": 228,
+   "method": "doubled"
+  },
+  "أزز": {
+   "entry": "أزّ",
+   "len": 921,
+   "method": "doubled"
+  },
+  "وفد": {
+   "entry": "وفد",
+   "len": 408,
+   "method": "exact"
+  },
+  "أدد": {
+   "entry": "أدّ",
+   "len": 753,
+   "method": "doubled"
+  },
+  "هدد": {
+   "entry": "هد",
+   "len": 1200,
+   "method": "doubled"
+  },
+  "ركز": {
+   "entry": "ركز",
+   "len": 557,
+   "method": "exact"
+  },
+  "قبس": {
+   "entry": "قبس",
+   "len": 501,
+   "method": "exact"
+  },
+  "خلع": {
+   "entry": "خلع",
+   "len": 1673,
+   "method": "exact"
+  },
+  "نعل": {
+   "entry": "نعل",
+   "len": 904,
+   "method": "exact"
+  },
+  "طوى": {
+   "entry": "طوى",
+   "len": 1133,
+   "method": "exact"
+  },
+  "هشش": {
+   "entry": "هش",
+   "len": 424,
+   "method": "doubled"
+  },
+  "أرب": {
+   "entry": "أرب",
+   "len": 3533,
+   "method": "exact"
+  },
+  "ضمم": {
+   "entry": "ضم",
+   "len": 249,
+   "method": "doubled"
+  },
+  "أزر": {
+   "entry": "أزر",
+   "len": 383,
+   "method": "exact"
+  },
+  "قذف": {
+   "entry": "قذف",
+   "len": 827,
+   "method": "exact"
+  },
+  "سحل": {
+   "entry": "سحل",
+   "len": 1187,
+   "method": "exact"
+  },
+  "ونى": {
+   "entry": "ونى",
+   "len": 288,
+   "method": "exact"
+  },
+  "شتت": {
+   "entry": "شت",
+   "len": 803,
+   "method": "doubled"
+  },
+  "سمر": {
+   "entry": "سمر",
+   "len": 758,
+   "method": "exact"
+  },
+  "لحى": {
+   "entry": "لحي",
+   "len": 509,
+   "method": "normalized"
+  },
+  "نسف": {
+   "entry": "نسف",
+   "len": 575,
+   "method": "exact"
+  },
+  "قوع": {
+   "entry": "قوع",
+   "len": 380,
+   "method": "exact"
+  },
+  "صفصف": {
+   "entry": "صف",
+   "len": 736,
+   "method": "quad"
+  },
+  "أمت": {
+   "entry": "أمت",
+   "len": 226,
+   "method": "exact"
+  },
+  "همس": {
+   "entry": "همس",
+   "len": 298,
+   "method": "exact"
+  },
+  "هضم": {
+   "entry": "هضم",
+   "len": 585,
+   "method": "exact"
+  },
+  "ضنك": {
+   "entry": "ضنك",
+   "len": 234,
+   "method": "exact"
+  },
+  "زهر": {
+   "entry": "زهر",
+   "len": 637,
+   "method": "exact"
+  },
+  "صحف": {
+   "entry": "صحف",
+   "len": 483,
+   "method": "exact"
+  },
+  "قصم": {
+   "entry": "قصم",
+   "len": 327,
+   "method": "exact"
+  },
+  "ركض": {
+   "entry": "ركض",
+   "len": 408,
+   "method": "exact"
+  },
+  "خمد": {
+   "entry": "خمد",
+   "len": 179,
+   "method": "exact"
+  },
+  "دمغ": {
+   "entry": "دمغ",
+   "len": 145,
+   "method": "exact"
+  },
+  "فتق": {
+   "entry": "فتق",
+   "len": 441,
+   "method": "exact"
+  },
+  "فجج": {
+   "entry": "فج",
+   "len": 408,
+   "method": "doubled"
+  },
+  "نفح": {
+   "entry": "نفح",
+   "len": 452,
+   "method": "exact"
+  },
+  "نطق": {
+   "entry": "نطق",
+   "len": 1118,
+   "method": "exact"
+  },
+  "نكس": {
+   "entry": "نكس",
+   "len": 311,
+   "method": "exact"
+  },
+  "برد": {
+   "entry": "برد",
+   "len": 1672,
+   "method": "exact"
+  },
+  "نفش": {
+   "entry": "نفش",
+   "len": 213,
+   "method": "exact"
+  },
+  "فهم": {
+   "entry": "فهم",
+   "len": 72,
+   "method": "exact"
+  },
+  "غوص": {
+   "entry": "غوص",
+   "len": 169,
+   "method": "exact"
+  },
+  "نون": {
+   "entry": "نون",
+   "len": 113,
+   "method": "exact"
+  },
+  "فرج": {
+   "entry": "فرج",
+   "len": 1153,
+   "method": "exact"
+  },
+  "حدب": {
+   "entry": "حدب",
+   "len": 370,
+   "method": "exact"
+  },
+  "فزع": {
+   "entry": "فزع",
+   "len": 1126,
+   "method": "exact"
+  },
+  "ذهل": {
+   "entry": "ذهل",
+   "len": 352,
+   "method": "exact"
+  },
+  "مضغ": {
+   "entry": "مضغ",
+   "len": 683,
+   "method": "exact"
+  },
+  "طفل": {
+   "entry": "طفل",
+   "len": 836,
+   "method": "exact"
+  },
+  "همد": {
+   "entry": "همد",
+   "len": 268,
+   "method": "exact"
+  },
+  "بهج": {
+   "entry": "بهج",
+   "len": 188,
+   "method": "exact"
+  },
+  "عطف": {
+   "entry": "عطف",
+   "len": 767,
+   "method": "exact"
+  },
+  "مجس": {
+   "entry": "مجس",
+   "len": 131,
+   "method": "exact"
+  },
+  "صبب": {
+   "entry": "صب",
+   "len": 1413,
+   "method": "doubled"
+  },
+  "صهر": {
+   "entry": "صهر",
+   "len": 741,
+   "method": "exact"
+  },
+  "قمع": {
+   "entry": "قمع",
+   "len": 1707,
+   "method": "exact"
+  },
+  "ضمر": {
+   "entry": "ضمر",
+   "len": 640,
+   "method": "exact"
+  },
+  "عمق": {
+   "entry": "عمق",
+   "len": 1195,
+   "method": "exact"
+  },
+  "تفث": {
+   "entry": "تفث",
+   "len": 228,
+   "method": "exact"
+  },
+  "عتق": {
+   "entry": "عتق",
+   "len": 4185,
+   "method": "exact"
+  },
+  "وثن": {
+   "entry": "وثن",
+   "len": 353,
+   "method": "exact"
+  },
+  "سحق": {
+   "entry": "سحق",
+   "len": 659,
+   "method": "exact"
+  },
+  "وجب": {
+   "entry": "وجب",
+   "len": 1007,
+   "method": "exact"
+  },
+  "عرر": {
+   "entry": "عر",
+   "len": 7672,
+   "method": "doubled"
+  },
+  "هدم": {
+   "entry": "هدم",
+   "len": 523,
+   "method": "exact"
+  },
+  "صمع": {
+   "entry": "صمع",
+   "len": 960,
+   "method": "exact"
+  },
+  "عطل": {
+   "entry": "عطل",
+   "len": 819,
+   "method": "exact"
+  },
+  "عقم": {
+   "entry": "عقم",
+   "len": 2690,
+   "method": "exact"
+  },
+  "ذبب": {
+   "entry": "ذب",
+   "len": 2284,
+   "method": "doubled"
+  },
+  "سلب": {
+   "entry": "سلب",
+   "len": 1377,
+   "method": "exact"
+  },
+  "سلل": {
+   "entry": "سل",
+   "len": 4062,
+   "method": "doubled"
+  },
+  "فكه": {
+   "entry": "فكه",
+   "len": 470,
+   "method": "exact"
+  },
+  "دهن": {
+   "entry": "دهن",
+   "len": 1109,
+   "method": "exact"
+  },
+  "وتر": {
+   "entry": "وتر",
+   "len": 716,
+   "method": "exact"
+  },
+  "نكب": {
+   "entry": "نكب",
+   "len": 849,
+   "method": "exact"
+  },
+  "لجج": {
+   "entry": "لج",
+   "len": 1358,
+   "method": "doubled"
+  },
+  "همز": {
+   "entry": "همز",
+   "len": 457,
+   "method": "exact"
+  },
+  "نسب": {
+   "entry": "نسب",
+   "len": 620,
+   "method": "exact"
+  },
+  "لفح": {
+   "entry": "لفح",
+   "len": 200,
+   "method": "exact"
+  },
+  "كلح": {
+   "entry": "كلح",
+   "len": 781,
+   "method": "exact"
+  },
+  "عبث": {
+   "entry": "عبث",
+   "len": 455,
+   "method": "exact"
+  },
+  "غضض": {
+   "entry": "غض",
+   "len": 220,
+   "method": "doubled"
+  },
+  "جيب": {
+   "entry": "جيب",
+   "len": 199,
+   "method": "exact"
+  },
+  "عور": {
+   "entry": "عور",
+   "len": 3121,
+   "method": "exact"
+  },
+  "أيم": {
+   "entry": "أيم",
+   "len": 1026,
+   "method": "exact"
+  },
+  "زجج": {
+   "entry": "زج",
+   "len": 263,
+   "method": "doubled"
+  },
+  "ودق": {
+   "entry": "ودق",
+   "len": 691,
+   "method": "exact"
+  },
+  "ذعن": {
+   "entry": "ذعن",
+   "len": 376,
+   "method": "exact"
+  },
+  "حيف": {
+   "entry": "حيف",
+   "len": 174,
+   "method": "exact"
+  },
+  "لوذ": {
+   "entry": "لوذ",
+   "len": 635,
+   "method": "exact"
+  },
+  "هبو": {
+   "entry": "هبو",
+   "len": 751,
+   "method": "exact"
+  },
+  "نثر": {
+   "entry": "نثر",
+   "len": 867,
+   "method": "exact"
+  },
+  "فلن": {
+   "entry": "فلن",
+   "len": 176,
+   "method": "exact"
+  },
+  "فسر": {
+   "entry": "فسر",
+   "len": 192,
+   "method": "exact"
+  },
+  "رسس": {
+   "entry": "رس",
+   "len": 768,
+   "method": "doubled"
+  },
+  "مرج": {
+   "entry": "مرج",
+   "len": 387,
+   "method": "exact"
+  },
+  "فرت": {
+   "entry": "فرت",
+   "len": 96,
+   "method": "exact"
+  },
+  "ملح": {
+   "entry": "ملح",
+   "len": 1251,
+   "method": "exact"
+  },
+  "أجج": {
+   "entry": "أجّ",
+   "len": 855,
+   "method": "doubled"
+  },
+  "سرج": {
+   "entry": "سرج",
+   "len": 463,
+   "method": "exact"
+  },
+  "خضع": {
+   "entry": "خضع",
+   "len": 3363,
+   "method": "exact"
+  },
+  "ضير": {
+   "entry": "ضير",
+   "len": 179,
+   "method": "exact"
+  },
+  "طود": {
+   "entry": "طود",
+   "len": 217,
+   "method": "exact"
+  },
+  "كبكب": {
+   "entry": "كب",
+   "len": 1048,
+   "method": "quad"
+  },
+  "شحن": {
+   "entry": "شحن",
+   "len": 528,
+   "method": "exact"
+  },
+  "ريع": {
+   "entry": "ريع",
+   "len": 869,
+   "method": "exact"
+  },
+  "فره": {
+   "entry": "فره",
+   "len": 172,
+   "method": "exact"
+  },
+  "هيم": {
+   "entry": "هيم",
+   "len": 325,
+   "method": "exact"
+  },
+  "وزع": {
+   "entry": "وزع",
+   "len": 457,
+   "method": "exact"
+  },
+  "حطم": {
+   "entry": "حطم",
+   "len": 636,
+   "method": "exact"
+  },
+  "بسم": {
+   "entry": "بسم",
+   "len": 123,
+   "method": "exact"
+  },
+  "هدهد": {
+   "entry": "هد",
+   "len": 1200,
+   "method": "quad"
+  },
+  "خبأ": {
+   "entry": "خبأ",
+   "len": 217,
+   "method": "exact"
+  },
+  "عفر": {
+   "entry": "عفر",
+   "len": 4366,
+   "method": "exact"
+  },
+  "صرح": {
+   "entry": "صرح",
+   "len": 926,
+   "method": "exact"
+  },
+  "حدق": {
+   "entry": "حدق",
+   "len": 868,
+   "method": "exact"
+  },
+  "حجز": {
+   "entry": "حجز",
+   "len": 932,
+   "method": "exact"
+  },
+  "فوج": {
+   "entry": "فوج",
+   "len": 189,
+   "method": "exact"
+  },
+  "جمد": {
+   "entry": "جمد",
+   "len": 370,
+   "method": "exact"
+  },
+  "تقن": {
+   "entry": "تقن",
+   "len": 311,
+   "method": "exact"
+  },
+  "كبب": {
+   "entry": "كب",
+   "len": 1048,
+   "method": "doubled"
+  },
+  "وكز": {
+   "entry": "وكز",
+   "len": 105,
+   "method": "exact"
+  },
+  "ذود": {
+   "entry": "ذود",
+   "len": 339,
+   "method": "exact"
+  },
+  "جذو": {
+   "entry": "جذو",
+   "len": 836,
+   "method": "exact"
+  },
+  "شطا": {
+   "entry": "شطأ",
+   "len": 287,
+   "method": "normalized"
+  },
+  "بقع": {
+   "entry": "بقع",
+   "len": 336,
+   "method": "exact"
+  },
+  "فصح": {
+   "entry": "فصح",
+   "len": 942,
+   "method": "exact"
+  },
+  "قبح": {
+   "entry": "قبح",
+   "len": 457,
+   "method": "exact"
+  },
+  "خطط": {
+   "entry": "خط",
+   "len": 878,
+   "method": "doubled"
+  },
+  "روض": {
+   "entry": "روض",
+   "len": 593,
+   "method": "exact"
+  },
+  "صعر": {
+   "entry": "صعر",
+   "len": 581,
+   "method": "exact"
+  },
+  "خدد": {
+   "entry": "خد",
+   "len": 306,
+   "method": "doubled"
+  },
+  "سبغ": {
+   "entry": "سبغ",
+   "len": 270,
+   "method": "exact"
+  },
+  "ختر": {
+   "entry": "ختر",
+   "len": 282,
+   "method": "exact"
+  },
+  "مهن": {
+   "entry": "مهن",
+   "len": 286,
+   "method": "exact"
+  },
+  "جفو": {
+   "entry": "جفو",
+   "len": 960,
+   "method": "exact"
+  },
+  "جوف": {
+   "entry": "جوف",
+   "len": 316,
+   "method": "exact"
+  },
+  "سلق": {
+   "entry": "سلق",
+   "len": 922,
+   "method": "exact"
+  },
+  "نحب": {
+   "entry": "نحب",
+   "len": 666,
+   "method": "exact"
+  },
+  "وطر": {
+   "entry": "وطر",
+   "len": 82,
+   "method": "exact"
+  },
+  "مزق": {
+   "entry": "مزق",
+   "len": 251,
+   "method": "exact"
+  },
+  "سرد": {
+   "entry": "سرد",
+   "len": 478,
+   "method": "exact"
+  },
+  "جفن": {
+   "entry": "جفن",
+   "len": 199,
+   "method": "exact"
+  },
+  "عرم": {
+   "entry": "عرم",
+   "len": 1767,
+   "method": "exact"
+  },
+  "خمط": {
+   "entry": "خمط",
+   "len": 348,
+   "method": "exact"
+  },
+  "أثل": {
+   "entry": "أثل",
+   "len": 1422,
+   "method": "exact"
+  },
+  "سدر": {
+   "entry": "سدر",
+   "len": 449,
+   "method": "exact"
+  },
+  "نوش": {
+   "entry": "نوش",
+   "len": 285,
+   "method": "exact"
+  },
+  "لغب": {
+   "entry": "لغب",
+   "len": 873,
+   "method": "exact"
+  },
+  "قمح": {
+   "entry": "قمح",
+   "len": 828,
+   "method": "exact"
+  },
+  "جدث": {
+   "entry": "جدث",
+   "len": 62,
+   "method": "exact"
+  },
+  "شغل": {
+   "entry": "شغل",
+   "len": 377,
+   "method": "exact"
+  },
+  "مسخ": {
+   "entry": "مسخ",
+   "len": 486,
+   "method": "exact"
+  },
+  "رمم": {
+   "entry": "رم",
+   "len": 2053,
+   "method": "doubled"
+  },
+  "زجر": {
+   "entry": "زجر",
+   "len": 168,
+   "method": "exact"
+  },
+  "ثقب": {
+   "entry": "ثقب",
+   "len": 286,
+   "method": "exact"
+  },
+  "لزب": {
+   "entry": "لزب",
+   "len": 418,
+   "method": "exact"
+  },
+  "لذذ": {
+   "entry": "لذ",
+   "len": 220,
+   "method": "doubled"
+  },
+  "غول": {
+   "entry": "غول",
+   "len": 416,
+   "method": "exact"
+  },
+  "نزف": {
+   "entry": "نزف",
+   "len": 440,
+   "method": "exact"
+  },
+  "زقم": {
+   "entry": "زقم",
+   "len": 212,
+   "method": "exact"
+  },
+  "شوب": {
+   "entry": "شوب",
+   "len": 266,
+   "method": "exact"
+  },
+  "سقم": {
+   "entry": "سقم",
+   "len": 81,
+   "method": "exact"
+  },
+  "روغ": {
+   "entry": "روغ",
+   "len": 543,
+   "method": "exact"
+  },
+  "زفف": {
+   "entry": "زف",
+   "len": 360,
+   "method": "doubled"
+  },
+  "تلل": {
+   "entry": "تلل",
+   "len": 434,
+   "method": "exact"
+  },
+  "جبن": {
+   "entry": "جبن",
+   "len": 196,
+   "method": "exact"
+  },
+  "أبق": {
+   "entry": "أبق",
+   "len": 748,
+   "method": "exact"
+  },
+  "سهم": {
+   "entry": "سهم",
+   "len": 945,
+   "method": "exact"
+  },
+  "لقم": {
+   "entry": "لقم",
+   "len": 276,
+   "method": "exact"
+  },
+  "سوح": {
+   "entry": "سوح",
+   "len": 384,
+   "method": "exact"
+  },
+  "لوت": {
+   "entry": "لوت",
+   "len": 178,
+   "method": "exact"
+  },
+  "نوص": {
+   "entry": "نوص",
+   "len": 460,
+   "method": "exact"
+  },
+  "وتد": {
+   "entry": "وتد",
+   "len": 144,
+   "method": "exact"
+  },
+  "قطط": {
+   "entry": "قط",
+   "len": 1911,
+   "method": "doubled"
+  },
+  "نعج": {
+   "entry": "نعج",
+   "len": 871,
+   "method": "exact"
+  },
+  "صفن": {
+   "entry": "صفن",
+   "len": 759,
+   "method": "exact"
+  },
+  "جود": {
+   "entry": "جود",
+   "len": 346,
+   "method": "exact"
+  },
+  "رخو": {
+   "entry": "رخو",
+   "len": 1177,
+   "method": "exact"
+  },
+  "حنث": {
+   "entry": "حنث",
+   "len": 728,
+   "method": "exact"
+  },
+  "قحم": {
+   "entry": "قحم",
+   "len": 492,
+   "method": "exact"
+  },
+  "كور": {
+   "entry": "كور",
+   "len": 908,
+   "method": "exact"
+  },
+  "هيج": {
+   "entry": "هيج",
+   "len": 455,
+   "method": "exact"
+  },
+  "زمر": {
+   "entry": "زمر",
+   "len": 740,
+   "method": "exact"
+  },
+  "أزف": {
+   "entry": "أزف",
+   "len": 837,
+   "method": "exact"
+  },
+  "فوض": {
+   "entry": "فوض",
+   "len": 583,
+   "method": "exact"
+  },
+  "سلسل": {
+   "entry": "سل",
+   "len": 4062,
+   "method": "quad"
+  },
+  "سجر": {
+   "entry": "سجر",
+   "len": 1060,
+   "method": "exact"
+  },
+  "دخن": {
+   "entry": "دخن",
+   "len": 599,
+   "method": "exact"
+  },
+  "صرصر": {
+   "entry": "صر",
+   "len": 3303,
+   "method": "quad"
+  },
+  "نحس": {
+   "entry": "نحس",
+   "len": 676,
+   "method": "exact"
+  },
+  "كمم": {
+   "entry": "كم",
+   "len": 626,
+   "method": "doubled"
+  },
+  "أفق": {
+   "entry": "أفق",
+   "len": 3652,
+   "method": "exact"
+  },
+  "ركد": {
+   "entry": "ركد",
+   "len": 297,
+   "method": "exact"
+  },
+  "كوب": {
+   "entry": "كوب",
+   "len": 159,
+   "method": "exact"
+  },
+  "برم": {
+   "entry": "برم",
+   "len": 2217,
+   "method": "exact"
+  },
+  "رهو": {
+   "entry": "رهو",
+   "len": 1443,
+   "method": "exact"
+  },
+  "عتل": {
+   "entry": "عتل",
+   "len": 723,
+   "method": "exact"
+  },
+  "دهر": {
+   "entry": "دهر",
+   "len": 1749,
+   "method": "exact"
+  },
+  "حقف": {
+   "entry": "حقف",
+   "len": 407,
+   "method": "exact"
+  },
+  "تعس": {
+   "entry": "تعس",
+   "len": 143,
+   "method": "exact"
+  },
+  "أسن": {
+   "entry": "أسن",
+   "len": 654,
+   "method": "exact"
+  },
+  "عسل": {
+   "entry": "عسل",
+   "len": 2527,
+   "method": "exact"
+  },
+  "شرط": {
+   "entry": "شرط",
+   "len": 2031,
+   "method": "exact"
+  },
+  "قفل": {
+   "entry": "قفل",
+   "len": 430,
+   "method": "exact"
+  },
+  "ضغن": {
+   "entry": "ضغن",
+   "len": 725,
+   "method": "exact"
+  },
+  "لحن": {
+   "entry": "لحن",
+   "len": 779,
+   "method": "exact"
+  },
+  "محن": {
+   "entry": "محن",
+   "len": 173,
+   "method": "exact"
+  },
+  "لقب": {
+   "entry": "لقب",
+   "len": 128,
+   "method": "exact"
+  },
+  "جسس": {
+   "entry": "جسس",
+   "len": 354,
+   "method": "exact"
+  },
+  "شعب": {
+   "entry": "شعب",
+   "len": 2256,
+   "method": "exact"
+  },
+  "بسق": {
+   "entry": "بسق",
+   "len": 1011,
+   "method": "exact"
+  },
+  "لفظ": {
+   "entry": "لفظ",
+   "len": 299,
+   "method": "exact"
+  },
+  "حيد": {
+   "entry": "حيد",
+   "len": 376,
+   "method": "exact"
+  },
+  "حبك": {
+   "entry": "حبك",
+   "len": 383,
+   "method": "exact"
+  },
+  "سهو": {
+   "entry": "سهو",
+   "len": 486,
+   "method": "exact"
+  },
+  "هجع": {
+   "entry": "هجع",
+   "len": 153,
+   "method": "exact"
+  },
+  "صكك": {
+   "entry": "صك",
+   "len": 513,
+   "method": "doubled"
+  },
+  "رقق": {
+   "entry": "رق",
+   "len": 934,
+   "method": "doubled"
+  },
+  "مور": {
+   "entry": "مور",
+   "len": 994,
+   "method": "exact"
+  },
+  "دعع": {
+   "entry": "دع",
+   "len": 591,
+   "method": "doubled"
+  },
+  "ألت": {
+   "entry": "ألت",
+   "len": 151,
+   "method": "exact"
+  },
+  "كهن": {
+   "entry": "كهن",
+   "len": 80,
+   "method": "exact"
+  },
+  "قوب": {
+   "entry": "قوب",
+   "len": 809,
+   "method": "exact"
+  },
+  "قوس": {
+   "entry": "قوس",
+   "len": 1766,
+   "method": "exact"
+  },
+  "ضيز": {
+   "entry": "ضيز",
+   "len": 474,
+   "method": "exact"
+  },
+  "كدى": {
+   "entry": "كدي",
+   "len": 993,
+   "method": "normalized"
+  },
+  "سمد": {
+   "entry": "سمد",
+   "len": 518,
+   "method": "exact"
+  },
+  "همر": {
+   "entry": "همر",
+   "len": 235,
+   "method": "exact"
+  },
+  "دسر": {
+   "entry": "دسر",
+   "len": 1165,
+   "method": "exact"
+  },
+  "قعر": {
+   "entry": "قعر",
+   "len": 249,
+   "method": "exact"
+  },
+  "أشر": {
+   "entry": "أشر",
+   "len": 439,
+   "method": "exact"
+  },
+  "دهى": {
+   "entry": "دهى",
+   "len": 264,
+   "method": "exact"
+  },
+  "فنى": {
+   "entry": "فنى",
+   "len": 585,
+   "method": "exact"
+  },
+  "جلل": {
+   "entry": "جلل",
+   "len": 1862,
+   "method": "exact"
+  },
+  "نفذ": {
+   "entry": "نفذ",
+   "len": 222,
+   "method": "exact"
+  },
+  "شوظ": {
+   "entry": "شوظ",
+   "len": 116,
+   "method": "exact"
+  },
+  "فنن": {
+   "entry": "فن",
+   "len": 330,
+   "method": "doubled"
+  },
+  "طمث": {
+   "entry": "طمث",
+   "len": 602,
+   "method": "exact"
+  },
+  "دهم": {
+   "entry": "دهم",
+   "len": 623,
+   "method": "exact"
+  },
+  "نضخ": {
+   "entry": "نضخ",
+   "len": 356,
+   "method": "exact"
+  },
+  "خيم": {
+   "entry": "خيم",
+   "len": 1422,
+   "method": "exact"
+  },
+  "رفرف": {
+   "entry": "رف",
+   "len": 839,
+   "method": "quad"
+  },
+  "رجج": {
+   "entry": "رج",
+   "len": 920,
+   "method": "doubled"
+  },
+  "بسس": {
+   "entry": "بسّ",
+   "len": 809,
+   "method": "doubled"
+  },
+  "شأم": {
+   "entry": "شأم",
+   "len": 284,
+   "method": "exact"
+  },
+  "ثلل": {
+   "entry": "ثل",
+   "len": 864,
+   "method": "doubled"
+  },
+  "خضد": {
+   "entry": "خضد",
+   "len": 793,
+   "method": "exact"
+  },
+  "طلح": {
+   "entry": "طلح",
+   "len": 482,
+   "method": "exact"
+  },
+  "سكب": {
+   "entry": "سكب",
+   "len": 204,
+   "method": "exact"
+  },
+  "مزن": {
+   "entry": "مزن",
+   "len": 500,
+   "method": "exact"
+  },
+  "فسح": {
+   "entry": "فسح",
+   "len": 122,
+   "method": "exact"
+  },
+  "جلس": {
+   "entry": "جلس",
+   "len": 1041,
+   "method": "exact"
+  },
+  "رصص": {
+   "entry": "رص",
+   "len": 470,
+   "method": "doubled"
+  },
+  "خشب": {
+   "entry": "خشب",
+   "len": 660,
+   "method": "exact"
+  },
+  "سند": {
+   "entry": "سند",
+   "len": 1013,
+   "method": "exact"
+  },
+  "غبن": {
+   "entry": "غبن",
+   "len": 301,
+   "method": "exact"
+  },
+  "طبق": {
+   "entry": "طبق",
+   "len": 1688,
+   "method": "exact"
+  },
+  "نمم": {
+   "entry": "نم",
+   "len": 951,
+   "method": "doubled"
+  },
+  "زنم": {
+   "entry": "زنم",
+   "len": 303,
+   "method": "exact"
+  },
+  "صرم": {
+   "entry": "صرم",
+   "len": 2076,
+   "method": "exact"
+  },
+  "حرد": {
+   "entry": "حرد",
+   "len": 1318,
+   "method": "exact"
+  },
+  "حسم": {
+   "entry": "حسم",
+   "len": 516,
+   "method": "exact"
+  },
+  "صرع": {
+   "entry": "صرع",
+   "len": 750,
+   "method": "exact"
+  },
+  "وهى": {
+   "entry": "وهى",
+   "len": 190,
+   "method": "exact"
+  },
+  "قطف": {
+   "entry": "قطف",
+   "len": 401,
+   "method": "exact"
+  },
+  "حضض": {
+   "entry": "حض",
+   "len": 318,
+   "method": "doubled"
+  },
+  "وتن": {
+   "entry": "وتن",
+   "len": 141,
+   "method": "exact"
+  },
+  "عهن": {
+   "entry": "عهن",
+   "len": 2853,
+   "method": "exact"
+  },
+  "هلع": {
+   "entry": "هلع",
+   "len": 301,
+   "method": "exact"
+  },
+  "وفض": {
+   "entry": "وفض",
+   "len": 193,
+   "method": "exact"
+  },
+  "نسر": {
+   "entry": "نسر",
+   "len": 461,
+   "method": "exact"
+  },
+  "حرس": {
+   "entry": "حرس",
+   "len": 618,
+   "method": "exact"
+  },
+  "هرب": {
+   "entry": "هرب",
+   "len": 118,
+   "method": "exact"
+  },
+  "حطب": {
+   "entry": "حطب",
+   "len": 905,
+   "method": "exact"
+  },
+  "غدق": {
+   "entry": "غدق",
+   "len": 356,
+   "method": "exact"
+  },
+  "لبد": {
+   "entry": "لبد",
+   "len": 1164,
+   "method": "exact"
+  },
+  "زمل": {
+   "entry": "زمل",
+   "len": 835,
+   "method": "exact"
+  },
+  "بتل": {
+   "entry": "بتل",
+   "len": 608,
+   "method": "exact"
+  },
+  "غصص": {
+   "entry": "غص",
+   "len": 139,
+   "method": "doubled"
+  },
+  "كثب": {
+   "entry": "كثب",
+   "len": 822,
+   "method": "exact"
+  },
+  "هيل": {
+   "entry": "هيل",
+   "len": 257,
+   "method": "exact"
+  },
+  "دثر": {
+   "entry": "دثر",
+   "len": 579,
+   "method": "exact"
+  },
+  "عبس": {
+   "entry": "عبس",
+   "len": 449,
+   "method": "exact"
+  },
+  "بسر": {
+   "entry": "بسر",
+   "len": 508,
+   "method": "exact"
+  },
+  "قسر": {
+   "entry": "قسر",
+   "len": 193,
+   "method": "exact"
+  },
+  "حرك": {
+   "entry": "حرك",
+   "len": 174,
+   "method": "exact"
+  },
+  "نضر": {
+   "entry": "نضر",
+   "len": 587,
+   "method": "exact"
+  },
+  "ترق": {
+   "entry": "ترق",
+   "len": 133,
+   "method": "exact"
+  },
+  "مطو": {
+   "entry": "مطو",
+   "len": 654,
+   "method": "exact"
+  },
+  "مشج": {
+   "entry": "مشج",
+   "len": 209,
+   "method": "exact"
+  },
+  "مزج": {
+   "entry": "مزج",
+   "len": 295,
+   "method": "exact"
+  },
+  "كفت": {
+   "entry": "كفت",
+   "len": 1072,
+   "method": "exact"
+  },
+  "شمخ": {
+   "entry": "شمخ",
+   "len": 145,
+   "method": "exact"
+  },
+  "لهب": {
+   "entry": "لهب",
+   "len": 786,
+   "method": "exact"
+  },
+  "وهج": {
+   "entry": "وهج",
+   "len": 227,
+   "method": "exact"
+  },
+  "ثجج": {
+   "entry": "ثج",
+   "len": 306,
+   "method": "doubled"
+  },
+  "دهق": {
+   "entry": "دهق",
+   "len": 212,
+   "method": "exact"
+  },
+  "نشط": {
+   "entry": "نشط",
+   "len": 1249,
+   "method": "exact"
+  },
+  "نخر": {
+   "entry": "نخر",
+   "len": 690,
+   "method": "exact"
+  },
+  "سهر": {
+   "entry": "سهر",
+   "len": 1187,
+   "method": "exact"
+  },
+  "سمك": {
+   "entry": "سمك",
+   "len": 349,
+   "method": "exact"
+  },
+  "غطش": {
+   "entry": "غطش",
+   "len": 468,
+   "method": "exact"
+  },
+  "دحو": {
+   "entry": "دحو",
+   "len": 411,
+   "method": "exact"
+  },
+  "طمم": {
+   "entry": "طم",
+   "len": 754,
+   "method": "doubled"
+  },
+  "قضب": {
+   "entry": "قضب",
+   "len": 791,
+   "method": "exact"
+  },
+  "أبب": {
+   "entry": "أبّ",
+   "len": 1440,
+   "method": "doubled"
+  },
+  "صخخ": {
+   "entry": "صخ",
+   "len": 373,
+   "method": "doubled"
+  },
+  "كدر": {
+   "entry": "كدر",
+   "len": 521,
+   "method": "exact"
+  },
+  "وحش": {
+   "entry": "وحش",
+   "len": 963,
+   "method": "exact"
+  },
+  "وأد": {
+   "entry": "وأد",
+   "len": 1083,
+   "method": "exact"
+  },
+  "كشط": {
+   "entry": "كشط",
+   "len": 125,
+   "method": "exact"
+  },
+  "خنس": {
+   "entry": "خنس",
+   "len": 366,
+   "method": "exact"
+  },
+  "كنس": {
+   "entry": "كنس",
+   "len": 439,
+   "method": "exact"
+  },
+  "عسعس": {
+   "entry": "عس",
+   "len": 2224,
+   "method": "quad"
+  },
+  "ضنن": {
+   "entry": "ضن",
+   "len": 265,
+   "method": "doubled"
+  },
+  "بعثر": {
+   "entry": "بعثر",
+   "len": 143,
+   "method": "exact"
+  },
+  "طفف": {
+   "entry": "طف",
+   "len": 602,
+   "method": "doubled"
+  },
+  "رين": {
+   "entry": "رين",
+   "len": 487,
+   "method": "exact"
+  },
+  "رحق": {
+   "entry": "رحق",
+   "len": 86,
+   "method": "exact"
+  },
+  "سنم": {
+   "entry": "سنم",
+   "len": 177,
+   "method": "exact"
+  },
+  "غمز": {
+   "entry": "غمز",
+   "len": 299,
+   "method": "exact"
+  },
+  "كدح": {
+   "entry": "كدح",
+   "len": 239,
+   "method": "exact"
+  },
+  "وسق": {
+   "entry": "وسق",
+   "len": 759,
+   "method": "exact"
+  },
+  "دفق": {
+   "entry": "دفق",
+   "len": 549,
+   "method": "exact"
+  },
+  "هزل": {
+   "entry": "هزل",
+   "len": 199,
+   "method": "exact"
+  },
+  "سطح": {
+   "entry": "سطح",
+   "len": 626,
+   "method": "exact"
+  },
+  "سوط": {
+   "entry": "سوط",
+   "len": 585,
+   "method": "exact"
+  },
+  "جمم": {
+   "entry": "جمم",
+   "len": 1655,
+   "method": "exact"
+  },
+  "كبد": {
+   "entry": "كبد",
+   "len": 690,
+   "method": "exact"
+  },
+  "نجد": {
+   "entry": "نجد",
+   "len": 1697,
+   "method": "exact"
+  },
+  "فكك": {
+   "entry": "فك",
+   "len": 493,
+   "method": "doubled"
+  },
+  "سغب": {
+   "entry": "سغب",
+   "len": 433,
+   "method": "exact"
+  },
+  "طحو": {
+   "entry": "طحو",
+   "len": 847,
+   "method": "exact"
+  },
+  "لهم": {
+   "entry": "لهم",
+   "len": 505,
+   "method": "exact"
+  },
+  "دمدم": {
+   "entry": "دم",
+   "len": 992,
+   "method": "quad"
+  },
+  "سجو": {
+   "entry": "سجو",
+   "len": 412,
+   "method": "exact"
+  },
+  "تين": {
+   "entry": "تين",
+   "len": 164,
+   "method": "exact"
+  },
+  "سفع": {
+   "entry": "سفع",
+   "len": 1128,
+   "method": "exact"
+  },
+  "زبن": {
+   "entry": "زبن",
+   "len": 677,
+   "method": "exact"
+  },
+  "ضبح": {
+   "entry": "ضبح",
+   "len": 655,
+   "method": "exact"
+  },
+  "قدح": {
+   "entry": "قدح",
+   "len": 1081,
+   "method": "exact"
+  },
+  "نقع": {
+   "entry": "نقع",
+   "len": 2090,
+   "method": "exact"
+  },
+  "كند": {
+   "entry": "كند",
+   "len": 758,
+   "method": "exact"
+  },
+  "حصل": {
+   "entry": "حصل",
+   "len": 668,
+   "method": "exact"
+  },
+  "فيل": {
+   "entry": "فيل",
+   "len": 498,
+   "method": "exact"
+  },
+  "شتو": {
+   "entry": "شتو",
+   "len": 378,
+   "method": "exact"
+  },
+  "صيف": {
+   "entry": "صيف",
+   "len": 770,
+   "method": "exact"
+  },
+  "معن": {
+   "entry": "معن",
+   "len": 633,
+   "method": "exact"
+  },
+  "بتر": {
+   "entry": "بتر",
+   "len": 442,
+   "method": "exact"
+  },
+  "جيد": {
+   "entry": "جيد",
+   "len": 207,
+   "method": "exact"
+  },
+  "مسد": {
+   "entry": "مسد",
+   "len": 560,
+   "method": "exact"
+  },
+  "صمد": {
+   "entry": "صمد",
+   "len": 706,
+   "method": "exact"
+  },
+  "كفأ": {
+   "entry": "كفء",
+   "len": 470,
+   "method": "normalized"
+  },
+  "وقب": {
+   "entry": "وقب",
+   "len": 350,
+   "method": "exact"
+  },
+  "نفث": {
+   "entry": "نفث",
+   "len": 309,
+   "method": "exact"
+  }
+ },
+ "missing": [
+  "يوم",
+  "عون",
+  "صلو",
+  "غشو",
+  "كون",
+  "عمى",
+  "دمو",
+  "زكو",
+  "سوأ",
+  "نسو",
+  "بلو",
+  "سلو",
+  "خطأ",
+  "عصو",
+  "عثو",
+  "دنو",
+  "عصى",
+  "صبا",
+  "يدى",
+  "جاء",
+  "درأ",
+  "قسو",
+  "خزى",
+  "قفو",
+  "سنو",
+  "هات",
+  "برهن",
+  "ليس",
+  "سعى",
+  "رضو",
+  "نيل",
+  "كفى",
+  "خطو",
+  "لفو",
+  "ندو",
+  "خنزر",
+  "قرأ",
+  "دلو",
+  "عسى",
+  "رجو",
+  "أمو",
+  "ألو",
+  "فيأ",
+  "كسو",
+  "ملأ",
+  "فأي",
+  "عرو",
+  "عوم",
+  "سنبل",
+  "ربو",
+  "سأم",
+  "قنطر",
+  "شفو",
+  "خاب",
+  "سنن",
+  "غلظ",
+  "سخط",
+  "عول",
+  "فضو",
+  "غلو",
+  "ذكو",
+  "نفأ",
+  "طفأ",
+  "حمى",
+  "قرطس",
+  "كوكب",
+  "قنو",
+  "ينع",
+  "زخرف",
+  "صغو",
+  "سمم",
+  "ضحو",
+  "لقف",
+  "ضفدع",
+  "حلى",
+  "رسو",
+  "حفو",
+  "وجل",
+  "مكو",
+  "قصو",
+  "ساح",
+  "ضهأ",
+  "نسأ",
+  "ثبط",
+  "بكى",
+  "غيض",
+  "سرى",
+  "ذأب",
+  "درهم",
+  "وكى",
+  "صبو",
+  "فتأ",
+  "زجو",
+  "جفأ",
+  "سربل",
+  "حمأ",
+  "خفض",
+  "طرو",
+  "جأر",
+  "كلو",
+  "قسطس",
+  "خبو",
+  "فجو",
+  "يقظ",
+  "سردق",
+  "غصب",
+  "جثو",
+  "ثرى",
+  "زرق",
+  "عنو",
+  "عرى",
+  "رتق",
+  "كلى",
+  "خردل",
+  "لؤلؤ",
+  "بأر",
+  "سطو",
+  "غثو",
+  "رتل",
+  "عبى",
+  "شرذم",
+  "قلى",
+  "ردأ",
+  "سرمد",
+  "نوأ",
+  "عنكب",
+  "مسو",
+  "حنجر",
+  "عوق",
+  "صيص",
+  "قطمر",
+  "عرجن",
+  "كأس",
+  "قشعر",
+  "شكس",
+  "شمز",
+  "قيض",
+  "غلى",
+  "عيى",
+  "معى",
+  "نبز",
+  "لات",
+  "أنم",
+  "عبقر",
+  "وضن",
+  "وجف",
+  "ثيب",
+  "شفه",
+  "لظى",
+  "نحر"
+ ],
+ "n_heads": 4855,
+ "aliases": {
+  "صرط": "سرط",
+  "دسو": "دسوا",
+  "سدي": "سدو",
+  "حرى": "حروى",
+  "عزو": "عزوى",
+  "قنى": "قنا",
+  "زمهر": "باب ما جاءَ من كلام العرب على أكثر من ثلاثة أحرف أوله زاء",
+  "قمطر": "باب ما جاء من كلام العرب على أكثر من ثلاثة أحرف أوله قاف",
+  "خرطم": "باب ما جاء من كلام العرب على أكثر من ثلاثة أحرف أوله خاء"
+ },
+ "alias_notes": {
+  "صرط": "إبدال الصاد سيناً موثّق في باب «سرط»؛ ويُقدَّم عليه المدخل المباشر «صرط» عند وجوده.",
+  "دسو": "مدخل «دسوا» هو باب الدال والسين والحرف المعتل، وفيه دَسَوْتُ ودَسَا ودَسَّى.",
+  "سدي": "مدخل «سدو» هو باب السين والدال والحرف المعتل، وفيه السَّدْو والسُّدَى.",
+  "حرى": "مدخل «حروى» هو باب الحاء والراء وما بعدها معتل، وفيه حَرًى وحَرِيّ ومَحْراة.",
+  "عزو": "مدخل «عزوى» هو باب العين والزاء والحرف المعتل، وفيه الاعتزاء والتعزّي.",
+  "قنى": "مدخل «قنا» هو باب القاف والنون والحرف المعتل، وفيه قَنَى واقتنى والقِنْو.",
+  "زمهر": "الجذر مذكور في باب ما جاء على أكثر من ثلاثة أحرف أوله زاء: الزَّمْهَرِير وازمهرَّت.",
+  "قمطر": "الجذر مذكور في باب ما جاء على أكثر من ثلاثة أحرف أوله قاف: القَمْطَرِير وبعير قِمَطر.",
+  "خرطم": "الجذر مذكور في باب ما جاء على أكثر من ثلاثة أحرف أوله خاء: الخُرْطُوم والراء زائدة والأصل الخطم."
+ }
+}

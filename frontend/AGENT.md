@@ -8,10 +8,10 @@
 
 | Document | Path |
 | --- | --- |
-| Frozen API contract | [`../IMPLEMENTATION_PLAN.md`](../IMPLEMENTATION_PLAN.md) §A4 |
+| Frozen API contract | [`../docs/plans/done/IMPLEMENTATION_PLAN.md`](../docs/plans/done/IMPLEMENTATION_PLAN.md) §A4 |
 | Backend subsystem guide | [`../backend/AGENT.md`](../backend/AGENT.md) |
 | Project overview | [`../README.md`](../README.md) |
-| AI summary plan | [`../ROOT_AI_SUMMARY_PLAN.md`](../ROOT_AI_SUMMARY_PLAN.md) |
+| AI summary plan | [`../docs/plans/done/ROOT_AI_SUMMARY_PLAN.md`](../docs/plans/done/ROOT_AI_SUMMARY_PLAN.md) |
 
 > When this file conflicts with the backend guide, the frozen contract wins; when those are silent, this file is authoritative. Universal rules (§18-20) always win.
 
@@ -286,7 +286,7 @@ All return the parsed Django envelope — see §6.2. `lib/api.ts:196` `buildUrl`
 
 > **User decision: gradual migration.** v1 is frozen; v2 (`{data,meta}`/`{error:{code}}`) is the target. See `backend/AGENT.md` §5.5 for full spec. Frontend must handle **both** during the transition.
 
-**v1 — Current (frozen — `IMPLEMENTATION_PLAN.md` §A4):**
+**v1 — Current (frozen — `../docs/plans/done/IMPLEMENTATION_PLAN.md` §A4):**
 
 Paginated (list endpoints via `StandardPagination`):
 ```json
@@ -518,5 +518,5 @@ These are existing violations / known gaps. **Do NOT copy these patterns into ne
 | How are morph terms defined? | `src/lib/morphology.ts:85-283` (TERMS, getTerm, TABLE_FIELDS) |
 | How is the root layout set? | `src/app/layout.tsx:15-42` (Amiri font, RTL, SiteHeader) |
 | What is the backend envelope? | `../backend/AGENT.md` §5.5 + `backend/core/pagination.py:4` |
-| What is the dashboard redesign plan? | `../WEBSITE_PLAN.md` §5 |
+| What is the dashboard redesign plan? | `../docs/WEBSITE_PLAN.md` §5 |
 
