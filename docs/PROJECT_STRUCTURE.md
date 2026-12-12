@@ -28,8 +28,13 @@ quran-words/
 │   ├── quranic-corpus-morphology-0.4.txt
 │   ├── arabic_roots.json
 │   ├── arabic_roots.parquet
-│   ├── sources_json/          # README متتبع؛ ملفات JSON محلية
-│   ├── roots/                 # أرشيف محلي غير متتبع
+│   ├── sources/               # نصوص OpenITI (LFS)
+│   ├── sources_json/          # JSON عبر LFS + README عادي
+│   ├── roots/                 # أرشيف الجذور (LFS)
+│   ├── sources.db             # معاجم SQLite (Releases)
+│   ├── umda_index.json        # فهرس العمدة (LFS)
+│   ├── audit/                 # تدقيق قديم (محلي)
+│   ├── purity_audit/          # مراجعة قديمة (محلي)
 │   ├── review/                # سجل المراجعة البشرية (متتبع)
 │   ├── verify_all/            # تقارير التحقق المجمعة
 │   └── verify_roots/          # تقارير التحقق لكل جذر
@@ -69,7 +74,7 @@ quran-words/
     └── olds/                  # نسخ منهجية تاريخية
 ```
 
-> المتتبع من `data/` هو الملفات الأساسية و`data/review/` و`data/sources_json/README.md`. أما `data/roots/` و`data/sources_json/*.json` و`data/sources/` و`data/sources_raw/` فهي أرشيف عمل محلي غير متتبع في Git.
+> المتتبع عبر Git LFS: `data/roots/`، `data/sources/`، `data/sources_json/*.json`، `data/umda_index.json`، إضافة إلى المدخلات الصرفية الكبيرة. `data/review/` و`data/sources_json/README.md` ملفات نصية عادية. أما `data/sources.db` فيُوزّع من Releases، و`data/sources_raw/` و`data/audit/` و`data/purity_audit/` أرشيف محلي غير متتبع.
 
 ---
 

@@ -54,6 +54,9 @@ quran-words/
 │   └── ROOT_SUMMARY_METHODOLOGY_v3.0.md    # current root-summary methodology
 ├── data/
 │   ├── quran_words.db        # ~207 MiB, from Releases (not in Git)
+│   ├── roots/                # per-root source archive (LFS)
+│   ├── sources/              # OpenITI source texts (LFS)
+│   ├── sources.db            # 7 lexicons SQLite (Releases)
 │   ├── arabic_roots.json     # 162 MB lexicon (LFS)
 │   ├── arabic_roots.parquet  # 79 MB (LFS)
 │   └── quranic_corpus_morphology.json
@@ -399,6 +402,8 @@ export function normalizeAr(s: string): string { /* identical */ }
 ### Git LFS Contract
 
 - `data/** filter=lfs` in `.gitattributes` لبقية ملفات البيانات الكبيرة، مع استثناءات نصية صغيرة (`data/review/`، `data/sources_json/README.md`، `data/maqayis_index.json`، `root_corrections.csv`، `roots_ranked.csv`). لا ترفع `*.db` إلى Git.
+- الملفات التالية متتبعة عبر LFS: `data/roots/`، `data/sources/`، `data/sources_json/*.json`، `data/umda_index.json`.
+- `data/sources.db` يُوزّع من **Releases**، و`data/sources_raw/` و`data/audit/` و`data/purity_audit/` محلية.
 - قاعدة البيانات `quran_words.db` تُنزّل من **Releases**؛ بعد `git clone --depth 1` شغّل `git lfs pull` لبقية ملفات `data/`.
 
 ### i18n & RTL Contract

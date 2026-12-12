@@ -7,6 +7,8 @@
 نزّل `quran_words.db.zip` وفكّه إلى `data/quran_words.db`. يقرأها Django مباشرة كـ `managed=False` عبر `backend/config/settings.py:68`.
 
 > النسخة المحلية الحالية: **207.26 MiB** (217,325,568 بايت). إصدار قاعدة البيانات v5 المنشور: **219.5 MiB** غير مضغوط و**48.9 MiB** مضغوط.
+>
+> `data/sources.db` (71 MB، 7 معاجم و11,674 مدخلًا) غير متتبع في Git؛ يُوزّع من **Releases** ويُستخدم لإعادة بناء أرشيف الجذور. أما `data/roots/` و`data/sources/` و`data/sources_json/` فمتتبعة عبر Git LFS.
 
 ---
 
