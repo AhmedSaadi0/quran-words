@@ -1,18 +1,14 @@
 {
-  "latestVersionCode": 5,
-  "latestVersionName": "v5",
-  "downloadUrl": "https://github.com/AhmedSaadi0/quran-words/releases/download/db-v5/quran_words.db.zip",
-  "compressedSize": 51292562,
-  "uncompressedSize": 230203392,
-  "sha256": "f99db8accc41475cfb30786fa44e3df553ddb3210588099215074fe1f6a32da5",
-  "publishedAt": "2026-10-2026-11-28T02:37:17Z:29:52Z",
+  "latestVersionCode": 6,
+  "latestVersionName": "v6",
+  "downloadUrl": "https://github.com/AhmedSaadi0/quran-words/releases/download/db-v6/quran_words.db.zip",
+  "compressedSize": 48213028,
+  "uncompressedSize": 217325568,
+  "sha256": "5b563ad022467ac6b8a65c3ba477dea8a234fa60e0ef3b64ae320f6743e4fa0d",
+  "publishedAt": "2026-12-15T13:09:46Z",
   "minAppVersionCode": 8,
   "releaseNotesAr": [
-    "تطبيق المنهجية 3.0 بالاقتصار على 3 أقسام واضحة (المعنى الأصلي، التطور القرآني، والفروق الدقيقة) وإزالة التكرار",
-    "فصل المعنى اللغوي الأصيل قبل الإسلام عن المعاني القرآنية والشرعية المتأخرة",
-    "صياغة أوضح بلغة عربية معاصرة وسلسة مع شرح الألفاظ الغريبة وإلغاء التكلّف في شرح الجذور",
-    "معالجة أدق للجذور متعددة الأصول، وفصل الكلمات المعرَّبة، وتحسين تغطية الجذور الرباعية والمضعّفة",
-    "ولا تنسى تحديث التطبيق نفسه"
+    "اكمل كل الكلمات على المنهجيه v3"
   ],
-  "releasePageUrl": "https://github.com/AhmedSaadi0/quran-words/releases/tag/db-v5"
+  "releasePageUrl": "https://github.com/AhmedSaadi0/quran-words/releases/tag/db-v6"
 }
