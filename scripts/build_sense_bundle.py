@@ -144,7 +144,7 @@ def main():
             ayat[key] = {
                 "surah": o["surah"],
                 "ayah": o["ayah"],
-                "text_imlaei": o["text_imlaei"],
+                "ayah_text": o["ayah_text"],
                 **entry,
                 "occurrences": [],
             }

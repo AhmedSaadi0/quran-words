@@ -126,3 +126,4 @@ scripts/verify_commit_batch.py
 
 # Contextual sense working files (generated during experiments)
 data/sense_work/
+data/senses/

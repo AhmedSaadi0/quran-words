@@ -172,6 +172,7 @@
 
 | الأداة | الوظيفة |
 |---|---|
+| `scripts/sense_rules.py` | ثوابت ومساعدات مشتركة (تطبيع، بصمة `root_ai_summary`، قراءة الأرشيف، تحليل الآيات) |
 | `scripts/migrate_root_senses.py` | إنشاء الجداول الثلاثة والفهارس (idempotent)، نسخة احتياطية، تسجيل بصمة `root_ai_summary` |
 | `scripts/build_sense_bundle.py <root>` | حزمة الجذر: المواضع بـ `word_ayah_id`، الآيات، مقتطفات ابن عاشور بنوافذ، `hissi`/`tatawwur`/`furuq`، المفردات من الأرشيف، معلومات الأصول، ومسودة `parts` اختيارياً |
 | `scripts/merge_sense_parts.py <root>` | دمج `inventory.json` + `parts/*.json` إلى `payload.json` والتحقق من التغطية وعدم تقسيم الآية |

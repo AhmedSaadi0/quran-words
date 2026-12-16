@@ -313,7 +313,8 @@ def root_occurrences(con: sqlite3.Connection, root_id: int):
     rows = con.execute(
         """SELECT m.word_ayah_id, wa.ayah_id, wa.location, a.surah, a.ayah,
                   wa.position, w.text AS word_text, w.text_plain AS word_plain,
-                  m.pos, m.form, l.lemma_ar, a.text_imlaei
+                  m.pos, m.form, l.lemma_ar,
+                  COALESCE(a.text_imlaei, a.text_uthmani_plain, a.text_uthmani) AS ayah_text
            FROM word_morphology m
            JOIN word_ayah wa ON wa.id = m.word_ayah_id
            JOIN words w ON w.id = wa.word_id
