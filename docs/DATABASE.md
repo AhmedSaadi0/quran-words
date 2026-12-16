@@ -130,7 +130,7 @@
 | model | TEXT | النموذج المستخدم |
 | generated_at | TEXT | تاريخ التوليد |
 
-> القواعد الكاملة والمعايير في [`ROOT_SUMMARY_METHODOLOGY_v3.0.md`](ROOT_SUMMARY_METHODOLOGY_v3.0.md).
+> القواعد الكاملة والمعايير في [`ROOT_SUMMARY_METHODOLOGY_v3.0.md`](done/ROOT_SUMMARY_METHODOLOGY_v3.0.md).
 
 ### `masadir` - المصادر
 | العمود | النوع | الوصف |
@@ -328,4 +328,4 @@ sqlite3 data/quran_words.db "PRAGMA integrity_check;"
 python scripts/verify_roots_final.py
 ```
 
-التفاصيل الكاملة لمعايير القبول في [`ROOT_SUMMARY_METHODOLOGY_v3.0.md`](ROOT_SUMMARY_METHODOLOGY_v3.0.md) §5.
+التفاصيل الكاملة لمعايير القبول في [`ROOT_SUMMARY_METHODOLOGY_v3.0.md`](done/ROOT_SUMMARY_METHODOLOGY_v3.0.md) §5.

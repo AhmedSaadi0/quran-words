@@ -128,7 +128,7 @@ quran-words/
 | الترحيل | `migrate_root_summary_drop_legacy.py` |
 | المصادر | `fetch_shamela.py`، `clean_source.py`، `build_umda_index.py` |
 
-خطوات بناء القاعدة من الصفر موثقة في [`DATABASE.md`](DATABASE.md)، ومعايير الجودة في [`ROOT_SUMMARY_METHODOLOGY_v3.0.md`](ROOT_SUMMARY_METHODOLOGY_v3.0.md).
+خطوات بناء القاعدة من الصفر موثقة في [`DATABASE.md`](DATABASE.md)، ومعايير الجودة في [`ROOT_SUMMARY_METHODOLOGY_v3.0.md`](done/ROOT_SUMMARY_METHODOLOGY_v3.0.md).
 
 ---
 

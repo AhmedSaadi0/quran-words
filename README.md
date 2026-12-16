@@ -23,7 +23,8 @@
 | 📱 **التطبيق على Google Play** | <https://play.google.com/store/apps/details?id=com.quranwords> |
 | 🤖 **مستودع تطبيق Android** | <https://github.com/AhmedSaadi0/quran-words-android> |
 | 💾 **قاعدة البيانات (Releases)** | <https://github.com/AhmedSaadi0/quran-words/releases> |
-| 📜 **منهجية الملخصات الجذرية 3.0** | <https://github.com/AhmedSaadi0/quran-words/blob/main/docs/ROOT_SUMMARY_METHODOLOGY_v3.0.md> |
+| 📜 **منهجية الملخصات الجذرية 3.0 (مؤرشفة)** | <https://github.com/AhmedSaadi0/quran-words/blob/main/docs/done/ROOT_SUMMARY_METHODOLOGY_v3.0.md> |
+| 🧭 **منهجية المعنى السياقي 1.0** | <https://github.com/AhmedSaadi0/quran-words/blob/main/docs/current/CONTEXTUAL_SENSE_METHODOLOGY_v1.0.md> |
 
 ---
 
@@ -48,10 +49,11 @@
 | [هيكل المشروع والكود](docs/PROJECT_STRUCTURE.md) | شجرة المجلدات وتطبيقات الخادم والواجهة |
 | [قاعدة البيانات](docs/DATABASE.md) | المخطط، البناء من الصفر، وأمثلة SQL |
 | [API](backend/README.md) | نقاط النهاية وأمثلة curl |
-| [المنهجية 3.0](https://github.com/AhmedSaadi0/quran-words/blob/main/docs/ROOT_SUMMARY_METHODOLOGY_v3.0.md) | نموذج البيانات وقواعد الصياغة وبوابات الجودة |
+| [منهجية المعنى السياقي 1.0](docs/current/CONTEXTUAL_SENSE_METHODOLOGY_v1.0.md) | طبقة المعنى السياقي: النموذج والصيغة والبوابة |
+| [المنهجية 3.0 (مؤرشفة)](docs/done/ROOT_SUMMARY_METHODOLOGY_v3.0.md) | نموذج البيانات وقواعد الصياغة وبوابات الجودة |
 | [المصادر والتراخيص](docs/SOURCES_AND_LICENSES.md) | الببليوغرافيا الكاملة وتراخيص البيانات |
 | [خريطة المصادر](docs/SOURCES_MAP.md) | توزّع النصوص الخام في المستودع |
-| [خطة الموقع](docs/WEBSITE_PLAN.md) | تصور الموقع والاستضافة |
+| [خطة الموقع (مؤرشفة)](docs/done/WEBSITE_PLAN.md) | تصور الموقع والاستضافة |
 | [الخطط](docs/plans/) | الخطط الجارية والمنتهية |
 | [فهرس التوثيق الكامل](docs/README.md) | كل صفحات التوثيق مصنفة |
 
