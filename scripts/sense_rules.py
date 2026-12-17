@@ -17,7 +17,12 @@ FINGERPRINT_FILE = BACKUPS / "root_ai_summary.sha256"
 DIAC = set("ًٌٍَُِّْٰـ")
 WS = re.compile(r"\s+")
 
-ALLOWED_ORIGIN_BASIS = {"hissi_explicit", "hissi_other", "audited_inference"}
+ALLOWED_ORIGIN_BASIS = {
+    "hissi_explicit",
+    "hissi_other",
+    "audited_inference",
+    "non_analogical",
+}
 ALLOWED_EXCEPTION_REASONS = {"proper_name", "loanword", "morphology_anomaly", "other"}
 
 # المصادر المسموحة لكل كتلة (تُطابق المنهجية §3)
@@ -178,34 +183,47 @@ def parse_ayah_ref(ref: str, by_norm: dict):
     }
 
 
+NUM_WORD_FORMS = {
+    2: r"(?:اصلان|اصلين)",
+    3: r"(?:ثلاثة|ثلاث)",
+    4: r"(?:اربعة|اربعه|اربع)",
+    5: r"(?:خمسة|خمس)",
+    6: r"(?:ستة|ست)",
+    7: r"(?:سبعة|سبع)",
+    8: r"(?:ثمانية|ثمان)",
+    9: r"(?:تسعة|تسع)",
+    10: r"(?:عشرة|عشر)",
+}
+NON_ANALOGICAL_PHRASES = [
+    "لا تنقاس",
+    "لا ينقاس",
+    "لا يقاس",
+    "غير منقاس",
+    "مما لا ينقاس",
+    "لا تكاد تنقاس",
+]
+
+
 def origin_info(hissi: str):
-    """يستخرج عدد الأصول من hissi وفق قواعد §4 من المنهجية."""
+    """يستخرج عدد الأصول (أو عدم الانقياس) من hissi وفق قواعد §4 من المنهجية."""
     lines = [ln.strip() for ln in (hissi or "").splitlines() if ln.strip()]
     first_line = lines[0] if lines else ""
-    multi_pat = re.compile(
-        r"(اصلان|اصلين|ثلاثة اصول|ثلاث اصول|اربعة اصول|اربعه اصول|خمسة اصول|"
-        r"اصول ثلاثة|اصول اربعة|اصول خمسة|اصول متباينة)"
-    )
-    single_pat = re.compile(r"اصل واحد")
 
     def detect(text):
         n = normalize_ar(text)
-        m = multi_pat.search(n)
+        m = re.search(r"(اصلان|اصلين)", n)
         if m:
-            phrase = m.group(1)
-            if "اصلان" in phrase or "اصلين" in phrase:
-                cnt = 2
-            elif "ثلاث" in phrase:
-                cnt = 3
-            elif "ارب" in phrase:
-                cnt = 4
-            elif "خمس" in phrase:
-                cnt = 5
-            else:
-                cnt = None
-            return cnt, phrase
-        m = single_pat.search(n)
-        if m:
+            return 2, m.group(1)
+        for cnt, num_form in NUM_WORD_FORMS.items():
+            if cnt == 2:
+                continue
+            pat = re.compile(
+                rf"({num_form}\s+(?:اصول|ابواب)|(?:اصول|ابواب)\s+{num_form})"
+            )
+            m = pat.search(n)
+            if m:
+                return cnt, m.group(1)
+        if "اصل واحد" in n:
             return 1, "اصل واحد"
         return None, None
 
@@ -215,6 +233,15 @@ def origin_info(hissi: str):
     cnt, phrase = detect(hissi)
     if cnt is not None:
         return {"basis": "hissi_other", "count": cnt, "phrase": phrase, "first_line": first_line}
+    nh = normalize_ar(hissi)
+    for phrase in NON_ANALOGICAL_PHRASES:
+        if normalize_ar(phrase) in nh:
+            return {
+                "basis": "non_analogical",
+                "count": None,
+                "phrase": phrase,
+                "first_line": first_line,
+            }
     return {"basis": "audited_inference", "count": None, "phrase": None, "first_line": first_line}
 
 
@@ -314,6 +341,7 @@ def root_occurrences(con: sqlite3.Connection, root_id: int):
         """SELECT m.word_ayah_id, wa.ayah_id, wa.location, a.surah, a.ayah,
                   wa.position, w.text AS word_text, w.text_plain AS word_plain,
                   m.pos, m.form, l.lemma_ar,
+                  a.text_imlaei, a.text_uthmani,
                   COALESCE(a.text_imlaei, a.text_uthmani_plain, a.text_uthmani) AS ayah_text
            FROM word_morphology m
            JOIN word_ayah wa ON wa.id = m.word_ayah_id

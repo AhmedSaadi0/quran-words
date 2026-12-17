@@ -145,6 +145,8 @@ def main():
                 "surah": o["surah"],
                 "ayah": o["ayah"],
                 "ayah_text": o["ayah_text"],
+                "text_imlaei": o["text_imlaei"],
+                "text_uthmani": o["text_uthmani"],
                 **entry,
                 "occurrences": [],
             }
