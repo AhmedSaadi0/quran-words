@@ -3,6 +3,7 @@
 
 التشغيل: python3 scripts/test_gate_sense.py
 """
+
 import re
 import sys
 import unittest
@@ -10,8 +11,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gate_sense import (  # noqa: E402
+    _definition_echo,
     _development_checks,
     _is_warning,
+    detached_waw_flags,
     development_style_warnings,
     gate_payload,
     uthmani_symbols_in,
@@ -32,9 +35,10 @@ BASELINE_DEF = (
     "من غير أن يحتوي على أي أقواس مراجع أو عبارات ممنوعة."
 )
 BASELINE_DEV = (
-    "أصل الكلمة يعود إلى الحبل والوصلة، وقد بيّن اللغويون أن أصل المدار هو الأصل الأول "
-    "الذي تجتمع عليه الفروع، ثم جاء استعمالها في الآية على المعنى المذكور."
+    "أصلان متباينان: **الحبل والوصلة**، والقطع؛ وهذا المعنى من الأصل الأول: "
+    "الحبل والوصلة الذي تجتمع عليه الفروع، ثم جاء استعمالها في الآية على المعنى المذكور."
 )
+
 
 def refs_from(text):
     out = []
@@ -91,10 +95,7 @@ def default_bullet(root):
                         chosen = toks[:n]
                         break
         snippet = " ".join(chosen)
-        return (
-            f"- **{{{snippet}}}** [{row['name_ar']}: {row['ayah']}] — "
-            "بيان وظيفي دقيق يوضح دلالة الآية في هذا السياق."
-        )
+        return f"- **{{{snippet}}}** [{row['name_ar']}: {row['ayah']}]"
     finally:
         con.close()
 
@@ -120,7 +121,7 @@ def find_quote_ending(ending):
 
 
 def with_bullet(root, prose, bullet=None):
-    return prose + "\n\n" + (bullet or default_bullet(root))
+    return prose + (("\n\n" + bullet) if bullet else "")
 
 
 def make_payload(root, sense_overrides=None, exceptions=None):
@@ -249,10 +250,41 @@ class QuotePolicyTests(unittest.TestCase):
                 msg=old_example,
             )
 
+    def test_rejects_hadith_athar_and_tafsir_isnad_forms(self):
+        cases = (
+            "وفي الحديث: «الباغُونَ البُرَآءَ العَنَتَ» — أي طالبو الأبرياء الضرر [اللسان].",
+            "حديث: «من أراد أن يقرأ القرآن غضاً فليقرأه» — أي على ترتيل [معجم لين].",
+            "عن النبي: «من قال في الجمعة صه فقد لغا» — أي تكلم [المحكم].",
+            "قال رسول الله صلى الله عليه وسلم: «الكلمة الطيبة صدقة» — قول.",
+            "في الأثر: «خير الأمور أوسطها» — قول مأثور.",
+            "عن ابن عباس: «اللغو ما لا خير فيه» — قول.",
+            "قال مجاهد: «لغو اليمين» — قول.",
+        )
+        for old_example in cases:
+            flags = quote_policy_flags(old_example, warnings=[])
+            self.assertIn("EXAMPLE-HADITH-DISALLOWED", flags, msg=old_example)
+            self.assertIn("EXAMPLE-HADITH-DISALLOWED", blocking(flags), msg=old_example)
+
+    def test_accepts_poetry_with_hadith_word_meaning_speech(self):
+        old_example = (
+            "قول الشاعر: «حديثُ الركبِ يطوي الأرضَ طيّاً * وتحدوها المطيُّ بلا زمام» "
+            "— أي خبر القوم في سيرهم."
+        )
+        flags = quote_policy_flags(old_example, warnings=[])
+        self.assertNotIn("EXAMPLE-HADITH-DISALLOWED", flags, msg=old_example)
+
 
 class DevelopmentPolicyTests(unittest.TestCase):
     def test_speculation_phrases_are_flagged(self):
-        for term in ("في البادية", "في الصحراء", "كان البدوي", "تخيل", "على الأرجح", "ربما", "لعلهم"):
+        for term in (
+            "في البادية",
+            "في الصحراء",
+            "كان البدوي",
+            "تخيل",
+            "على الأرجح",
+            "ربما",
+            "لعلهم",
+        ):
             self.assertIn(
                 f"UNVERIFIED-SPECULATION:{term}",
                 speculation_flags(f"نص تجريبي فيه {term} كلام."),
@@ -316,9 +348,7 @@ class DevelopmentPolicyTests(unittest.TestCase):
             "أصل الكلمة يعود إلى الحبل والوصلة [الحج: 15] [الكهف: 85] "
             "[ص: 10] [غافر: 36]."
         )
-        self.assertIn(
-            "TOO-MANY-AYAHS-IN-DEVELOPMENT", development_style_warnings(many)
-        )
+        self.assertIn("TOO-MANY-AYAHS-IN-DEVELOPMENT", development_style_warnings(many))
         dry = "المعنى نسبة وضعية أصلها الميل والعدول عن الطريق."
         self.assertIn("DRY-PATTERN-TEMPLATE", development_style_warnings(dry))
         bare = (
@@ -331,6 +361,12 @@ class DevelopmentPolicyTests(unittest.TestCase):
             "و{آية ثانية} [النساء: 154] وفيه بيان شدة الأخذ للقرى الظالمة."
         )
         self.assertNotIn("BARE-AYAH-LISTING", development_style_warnings(explained))
+        bullets = (
+            "نص تمهيدي.\n\n"
+            "- **{آية أولى}** [البقرة: 83]\n"
+            "- **{آية ثانية}** [النساء: 154]"
+        )
+        self.assertNotIn("BARE-AYAH-LISTING", development_style_warnings(bullets))
         self.assertEqual(development_style_warnings("المعنى كلام عربي طبيعي."), [])
 
     def test_definition_echo_warning(self):
@@ -347,17 +383,259 @@ class DevelopmentPolicyTests(unittest.TestCase):
         _development_checks(definition, development, flags, warnings)
         self.assertIn("DEFINITION-ECHO", warnings)
 
+    def test_cliche_closing_recap_warning(self):
+        for ending in (
+            " وقد استقر المعنى في هذا السياق على ذلك.",
+            " وقد استقرّ اللفظ في هذا السياق على ذلك.",
+            " ثم استقر في سياق الهمّ بالأمر والتشاور فيه.",
+            " وبذلك يجتمع في هذا المعنى أصل الدفع والقيادة وفاعله ومصدره ومصيره.",
+        ):
+            payload = make_payload("سبب", {"development": BASELINE_DEV + ending})
+            flags, warnings = gate_payload(payload, "سبب")
+            self.assertIn("CLICHE-CLOSING-RECAP", warnings)
+        for ending in (
+            " وقد استقر المعنى في هذا السياق على ذلك.",
+            " وقد استقرّ اللفظ في هذا السياق على ذلك.",
+        ):
+            payload = make_payload("سبب", {"development": BASELINE_DEV + ending})
+            flags, _ = gate_payload(payload, "سبب")
+            self.assertIn("EMPTY-TANZIL-CLOSER", blocking(flags))
+
+    def test_empty_tanzil_closer_rejected(self):
+        for ending in (
+            " وقد جرى اللفظ في التنزيل على هذا المعنى.",
+            " وعليه يجري الاستعمال في الآية.",
+            " وعلى هذا الوجه تجري في التنزيل.",
+            " ثم جرى الفعل في الآية على هذا الأصل.",
+        ):
+            payload = make_payload("سبب", {"development": BASELINE_DEV + ending})
+            flags, _ = gate_payload(payload, "سبب")
+            self.assertIn("EMPTY-TANZIL-CLOSER", blocking(flags), msg=ending)
+
+    def test_examples_disallowed_in_development(self):
+        for extra in (
+            " ومن أمثاله «أمرٌ ما أتى بك».",
+            " ومن أمثالهم في ذلك كلام.",
+            " ومن شواهده في الباب.",
+            " قول الشاعر في هذا المعنى.",
+            " كما في «هذا كلام عربي طويل جدا».",
+        ):
+            payload = make_payload("سبب", {"development": BASELINE_DEV + extra})
+            flags, _ = gate_payload(payload, "سبب")
+            self.assertIn("EXAMPLE-IN-DEVELOPMENT", blocking(flags), msg=extra)
+
+    def test_short_morphological_quote_allowed_in_development(self):
+        payload = make_payload(
+            "سبب",
+            {"development": BASELINE_DEV + " ومنه «تَقَوَّلَ عليه» في الاستعمال."},
+        )
+        flags, _ = gate_payload(payload, "سبب")
+        self.assertEqual(blocking(flags), [], msg=flags)
+        self.assertNotIn("EXAMPLE-IN-DEVELOPMENT", flags)
+
+    def test_scholar_dump_warning_in_development(self):
+        dev = (
+            BASELINE_DEV + " قال ابن سيده كذا، وذكر الأزهري كذا، وروى ابن الأعرابي كذا."
+        )
+        payload = make_payload("سبب", {"development": dev})
+        flags, warnings = gate_payload(payload, "سبب")
+        self.assertEqual(blocking(flags), [], msg=flags)
+        self.assertIn("SCHOLAR-DUMP-IN-DEV", warnings)
+
+    def test_ayah_purpose_overreach_rejected_in_definition_and_development(self):
+        for overrides in (
+            {"definition": BASELINE_DEF + " في مساق التعجيز."},
+            {"development": BASELINE_DEV + " للتهديد."},
+            {"development": BASELINE_DEV + " والمراد من الآية كذا."},
+            {"definition": BASELINE_DEF + " وهذا يرجح إرادة المعنى."},
+            {"development": BASELINE_DEV + " ويرجح معنى آخر."},
+            {"definition": BASELINE_DEF + " والمعنيان صالحان في موضعه."},
+            {"development": BASELINE_DEV + " مع حمله على المعنيين."},
+            {"definition": BASELINE_DEF + " وهذا الأرجح في الآية."},
+            {"development": BASELINE_DEV + " والمراد به في الآية كذا."},
+        ):
+            payload = make_payload("سبب", overrides)
+            flags, _ = gate_payload(payload, "سبب")
+            self.assertIn("AYAH-PURPOSE-OVERREACH", flags, msg=overrides)
+            self.assertIn("AYAH-PURPOSE-OVERREACH", blocking(flags), msg=overrides)
+
+    def test_ayah_purpose_overreach_ignores_quoted_witness(self):
+        payload = make_payload(
+            "سبب",
+            {"definition": BASELINE_DEF + " ومن كلامهم «في مساق التعجيز»."},
+        )
+        flags, _ = gate_payload(payload, "سبب")
+        self.assertNotIn("AYAH-PURPOSE-OVERREACH", flags, msg=flags)
+
+    def test_detached_waw_rejected(self):
+        for overrides in (
+            {"definition": BASELINE_DEF + " ومنه **الحبل** و **الوصل**."},
+            {"development": BASELINE_DEV + " ومنه **الحبل** و **الوصل**."},
+            {"development": BASELINE_DEV + " و **الوصل** هنا."},
+        ):
+            payload = make_payload("سبب", overrides)
+            flags, _ = gate_payload(payload, "سبب")
+            self.assertIn("DETACHED-WAW", flags, msg=overrides)
+            self.assertIn("DETACHED-WAW", blocking(flags), msg=overrides)
+        for overrides in (
+            {"definition": BASELINE_DEF + " ومنه **سِبَاعٌ**، **وَأَسْبُعٌ**."},
+            {"definition": BASELINE_DEF + " ومنه **السَّبْعُ وَالسَّبْعَةُ**."},
+        ):
+            payload = make_payload("سبب", overrides)
+            flags, _ = gate_payload(payload, "سبب")
+            self.assertNotIn("DETACHED-WAW", flags, msg=overrides)
+        self.assertTrue(
+            detached_waw_flags("قول الشاعر: «شاهد شعري طويل هنا» — أي كذا و كذا.")
+        )
+        self.assertFalse(
+            detached_waw_flags("قول الشاعر: «وشاهد شعري طويل هنا» — أي كذا.")
+        )
+
+    def test_origin_not_bolded_rejected_after_first_220(self):
+        filler = (
+            "ومن تمام البيان اللغوي التفصيلات المتصلة بأصل الباب ومداره في العربية. "
+            * 4
+        )
+        dev = (
+            "أصل المادة متعدد الوجوه ولهذا المعنى صلة بأصلها القديم. "
+            + filler
+            + "**الحبل والوصلة** ثم يجري المعنى في الاستعمال."
+        )
+        self.assertGreater(dev.index("**"), 220)
+        payload = make_payload(
+            "سبب",
+            {
+                "origin_no": 1,
+                "origin_label": "الحبل والوصلة",
+                "development": dev,
+            },
+        )
+        flags, _ = gate_payload(payload, "سبب")
+        self.assertIn("ORIGIN-NOT-BOLDED", flags)
+        self.assertIn("ORIGIN-NOT-BOLDED", blocking(flags))
+        good = make_payload(
+            "سبب",
+            {
+                "origin_no": 1,
+                "origin_label": "الحبل والوصلة",
+                "development": "للمادة أصلان: **الحبل والوصلة**، والقطع؛ وهذا المعنى من الأصل الأول.",
+            },
+        )
+        flags2, _ = gate_payload(good, "سبب")
+        self.assertNotIn("ORIGIN-NOT-BOLDED", flags2)
+
+    def test_inconsistent_origin_opening_warns(self):
+        root = "سبب"
+        base = make_payload(root)
+        occ = base["senses"][0]["occurrences"]
+        devs = [
+            "أصلان متباينان: **الحبل والوصلة**، والقطع؛ وهذا المعنى من الأصل الأول، وهو الذي يجمع الحبل والوصل ويستعمل في باب التوسل.",
+            "أصلان متباينان: **الوصل والاعتصام**، والقطع؛ وهذا المعنى من الأصل الأول، وهو الذي يجمع الحبل والوصل ويستعمل في باب التوسل.",
+        ]
+        senses = []
+        for i, dev in enumerate(devs):
+            senses.append(
+                {
+                    **base["senses"][0],
+                    "sense_no": i + 1,
+                    "origin_no": 1,
+                    "origin_label": "الحبل والوصلة",
+                    "development": dev,
+                    "occurrences": occ[i::2],
+                }
+            )
+        flags, warnings = gate_payload({**base, "senses": senses}, root)
+        self.assertEqual(blocking(flags), [], msg=flags)
+        self.assertIn("INCONSISTENT-ORIGIN-OPENING", warnings)
+
+    def test_definition_echo_comma_colon_and_six_gram(self):
+        self.assertTrue(
+            _definition_echo(
+                "هذا تعريف تجريبي يشتمل على شطر أول، وشطر ثان مطابق داخل التطور تماما هنا.",
+                "أصل واحد ثم وشطر ثان مطابق داخل التطور تماما هنا في الكلام.",
+            )
+        )
+        self.assertTrue(
+            _definition_echo(
+                "هذا تعريف تجريبي: وفيه عبارة مطولة تظهر بعد النقطتين في التطور.",
+                "أصل واحد ثم وفيه عبارة مطولة تظهر بعد النقطتين في التطور.",
+            )
+        )
+        self.assertTrue(
+            _definition_echo(
+                "كلمة، تدل، على، الشيء، المأخوذ، من مكانه، بسرعة.",
+                "أصل واحد ثم كلمة تدل على الشيء المأخوذ من مكانه بسرعة في الكلام.",
+            )
+        )
+        self.assertFalse(
+            _definition_echo(
+                "الرحمة رقة في القلب تقتضي الإحسان إلى المرحوم، وتكون في الخالق إنعاما.",
+                "أصل واحد هو الرقة والعطف ثم اتسع في الاستعمال العربي.",
+            )
+        )
+
+    def test_excessive_tashkeel_warning(self):
+        heavy_def = "**الْكَلِمَةُ** " + "كَتَبَ " * 25
+        payload = make_payload("سبب", {"definition": heavy_def})
+        flags, warnings = gate_payload(payload, "سبب")
+        self.assertEqual(blocking(flags), [], msg=flags)
+        self.assertIn("EXCESSIVE-TASHKEEL", warnings)
+        heavy_dev = BASELINE_DEV + " " + "كَتَبَ " * 25
+        payload2 = make_payload("سبب", {"development": heavy_dev})
+        flags2, warnings2 = gate_payload(payload2, "سبب")
+        self.assertEqual(blocking(flags2), [], msg=flags2)
+        self.assertIn("EXCESSIVE-TASHKEEL", warnings2)
+
+    def test_attached_bold_prefix_warning(self):
+        for overrides in (
+            {"definition": BASELINE_DEF + " و**الأصلُ** هنا."},
+            {"development": BASELINE_DEV + " ب**الحبلِ** يُتوصَّل."},
+        ):
+            payload = make_payload("سبب", overrides)
+            flags, warnings = gate_payload(payload, "سبب")
+            self.assertEqual(blocking(flags), [], msg=flags)
+            self.assertIn("ATTACHED-BOLD-PREFIX", warnings, msg=overrides)
+        for overrides in (
+            {"development": BASELINE_DEV + "، **والقَطْعُ** هنا."},
+            {"definition": BASELINE_DEF + " ومنه «**تَخَوَّفَ**»."},
+        ):
+            payload = make_payload("سبب", overrides)
+            flags, warnings = gate_payload(payload, "سبب")
+            self.assertEqual(blocking(flags), [], msg=flags)
+            self.assertNotIn("ATTACHED-BOLD-PREFIX", warnings, msg=overrides)
+
+    def test_homograph_pair_unvocalized_warning(self):
+        for text, expected in (
+            (" ومنه **العقر والعقر** في الباب.", True),
+            (" ومنه **العُقْرُ والعَقْرُ** في الباب.", False),
+        ):
+            payload = make_payload("سبب", {"definition": BASELINE_DEF + text})
+            flags, warnings = gate_payload(payload, "سبب")
+            self.assertEqual(blocking(flags), [], msg=(text, flags))
+            self.assertEqual(
+                "HOMOGRAPH-PAIR-UNVOCALIZED" in warnings, expected, msg=(text, warnings)
+            )
+
+    def test_homograph_pair_in_development(self):
+        payload = make_payload(
+            "سبب", {"development": BASELINE_DEV + " ومنه القَرْءُ والقُرْءُ."}
+        )
+        flags, warnings = gate_payload(payload, "سبب")
+        self.assertEqual(blocking(flags), [], msg=flags)
+        self.assertNotIn("HOMOGRAPH-PAIR-UNVOCALIZED", warnings)
+        payload2 = make_payload(
+            "سبب", {"development": BASELINE_DEV + " ومنه القرء والقرء."}
+        )
+        flags2, warnings2 = gate_payload(payload2, "سبب")
+        self.assertEqual(blocking(flags2), [], msg=flags2)
+        self.assertIn("HOMOGRAPH-PAIR-UNVOCALIZED", warnings2)
+
 
 class DevelopmentFormatTests(unittest.TestCase):
-    def test_accepts_prose_plus_one_to_three_bullets(self):
+    def test_accepts_pure_prose(self):
         payload = make_payload("سبب")
         flags, warnings = gate_payload(payload, "سبب")
         self.assertEqual(blocking(flags), [], msg=flags)
-
-    def test_rejects_no_bullets(self):
-        payload = make_payload("سبب", {"development": BASELINE_DEV})
-        flags, _ = gate_payload(payload, "سبب")
-        self.assertIn("NO-AYAH-BULLETS", flags)
 
     def test_rejects_bullets_in_definition(self):
         definition = BASELINE_DEF + "\n" + default_bullet("سبب")
@@ -365,44 +643,64 @@ class DevelopmentFormatTests(unittest.TestCase):
         flags, _ = gate_payload(payload, "سبب")
         self.assertIn("BULLET-LIST-definition", flags)
 
-    def test_rejects_bullet_before_prose(self):
+    def test_rejects_bullets_in_development(self):
         bullet = default_bullet("سبب")
-        dev = bullet + "\n\n" + BASELINE_DEV
+        for dev in (
+            BASELINE_DEV + "\n\n" + bullet,
+            bullet + "\n\n" + BASELINE_DEV,
+        ):
+            payload = make_payload("سبب", {"development": dev})
+            flags, _ = gate_payload(payload, "سبب")
+            self.assertIn("BULLET-LIST-development", flags)
+            self.assertIn("BULLET-LIST-development", blocking(flags))
+
+    def test_inline_ayah_ref_in_same_sense_accepted(self):
+        dev = BASELINE_DEV + " وفي قوله تعالى [التحرير والتنوير: الحج: 15] بيان."
+        payload = make_payload("سبب", {"development": dev})
+        flags, warnings = gate_payload(payload, "سبب")
+        self.assertEqual(blocking(flags), [], msg=flags)
+        self.assertNotIn("AYAH-NOT-IN-SENSE:التحرير والتنوير: الحج: 15", flags)
+
+    def test_inline_ayah_ref_outside_sense_rejected(self):
+        dev = BASELINE_DEV + " وفي قوله تعالى [التحرير والتنوير: النور: 35] بيان."
         payload = make_payload("سبب", {"development": dev})
         flags, _ = gate_payload(payload, "سبب")
-        self.assertIn("NO-DEVELOPMENT-PROSE", flags)
-        self.assertIn("BULLET-NOT-AT-END", flags)
+        self.assertTrue(any("AYAH-NOT-IN-SENSE:" in f for f in flags), msg=flags)
 
-    def test_rejects_bullet_without_ayah(self):
-        dev = with_bullet(
-            "سبب",
-            BASELINE_DEV,
-            "- بند بلا آية — شرح طويل بما يكفي للاختبار هنا فقط.",
+    def test_bare_ayah_ref_disallowed(self):
+        payload = make_payload(
+            "ضرب", {"development": BASELINE_DEV + " ومن شواهده [الأعراف: 54]."}
         )
-        payload = make_payload("سبب", {"development": dev})
-        flags, _ = gate_payload(payload, "سبب")
-        self.assertIn("AYAH-BULLET-FORMAT", flags)
+        flags, _ = gate_payload(payload, "ضرب")
+        self.assertIn("BARE-AYAH-REF-DISALLOWED", blocking(flags))
+        payload2 = make_payload(
+            "ضرب",
+            {"development": BASELINE_DEV + " وفيه [التحرير والتنوير: البقرة: 26]."},
+        )
+        flags2, _ = gate_payload(payload2, "ضرب")
+        self.assertNotIn("BARE-AYAH-REF-DISALLOWED", flags2, msg=flags2)
+        self.assertEqual(blocking(flags2), [], msg=flags2)
 
-    def test_rejects_more_than_three_bullets(self):
-        bullet = default_bullet("سبب")
-        dev = BASELINE_DEV + "\n\n" + "\n".join([bullet] * 4)
-        payload = make_payload("سبب", {"development": dev})
-        flags, _ = gate_payload(payload, "سبب")
-        self.assertIn("TOO-MANY-AYAHS", flags)
-
-    def test_rejects_short_gloss(self):
-        bullet = default_bullet("سبب").split(" — ")[0] + " — شرح قصير"
-        dev = with_bullet("سبب", BASELINE_DEV, bullet)
-        payload = make_payload("سبب", {"development": dev})
-        flags, _ = gate_payload(payload, "سبب")
-        self.assertIn("AYAH-GLOSS-TOO-SHORT", flags)
+    def test_accepts_poetry_with_bold_word_and_single_star_split(self):
+        payload = make_payload(
+            "سبب",
+            {
+                "old_example": (
+                    "قول زهير: «ومن هاب **أَسْبَابَ** المنية يلقها * "
+                    "ولو رام **أَسْبَابَ** السماء بسُلَّم» — أي أسباب الموت "
+                    "وأسباب السماء [اللسان]"
+                ),
+                "example_refs": ["اللسان"],
+            },
+        )
+        flags, warnings = gate_payload(payload, "سبب")
+        self.assertEqual(blocking(flags), [], msg=flags)
+        self.assertNotIn("EXAMPLE-NOT-IN-ARCHIVE", flags)
+        self.assertNotIn("EXAMPLE-QUOTE-TOO-SHORT", flags)
+        self.assertNotIn("NEEDS-EXAMPLE-REVIEW", warnings)
 
     def test_rejects_uthmani_symbols_and_allows_wasla_and_dagger_alef(self):
-        bad_bullet = (
-            "- **{۞ ٱلسَّمَاوَاتِ ۖ}** [البقرة: 26] — "
-            "بيان وظيفي دقيق يوضح دلالة الآية في هذا السياق."
-        )
-        dev = with_bullet("سبب", BASELINE_DEV, bad_bullet)
+        dev = BASELINE_DEV + " ۞"
         payload = make_payload("سبب", {"development": dev})
         flags, _ = gate_payload(payload, "سبب")
         self.assertTrue(
@@ -413,107 +711,6 @@ class DevelopmentFormatTests(unittest.TestCase):
         self.assertEqual(uthmani_symbols_in("الرَّحْمَٰنِ"), [])
         self.assertTrue(uthmani_symbols_in("۞"))
         self.assertTrue(uthmani_symbols_in("ۖ"))
-
-    def test_accepts_uthmani_quote_3_to_8_words(self):
-        con = ro_connect()
-        try:
-            txt = con.execute(
-                "SELECT text_uthmani FROM ayat WHERE surah=22 AND ayah=15"
-            ).fetchone()["text_uthmani"]
-        finally:
-            con.close()
-        toks = strip_uthmani_marks(txt).split()
-        quote = " ".join(toks[:3])
-        bullet = (
-            f"- **{{{quote}}}** [الحج: 15] — "
-            "بيان وظيفي دقيق يوضح دلالة الآية في هذا السياق."
-        )
-        dev = with_bullet("سبب", BASELINE_DEV, bullet)
-        payload = make_payload("سبب", {"development": dev})
-        flags, warnings = gate_payload(payload, "سبب")
-        self.assertEqual(blocking(flags), [], msg=flags)
-        self.assertNotIn("AYAH-TEXT-MISMATCH", flags)
-
-    def test_rejects_ayah_mismatch(self):
-        con = ro_connect()
-        try:
-            txt = con.execute(
-                "SELECT text_uthmani FROM ayat WHERE surah=22 AND ayah=15"
-            ).fetchone()["text_uthmani"]
-        finally:
-            con.close()
-        toks = strip_uthmani_marks(txt).split()
-        bad_quote = toks[0] + " " + toks[1] + " زيد"
-        bullet = (
-            f"- **{{{bad_quote}}}** [الحج: 15] — "
-            "بيان وظيفي دقيق يوضح دلالة الآية في هذا السياق."
-        )
-        dev = with_bullet("سبب", BASELINE_DEV, bullet)
-        payload = make_payload("سبب", {"development": dev})
-        flags, _ = gate_payload(payload, "سبب")
-        self.assertIn("AYAH-TEXT-MISMATCH", flags)
-
-    def test_rejects_quote_too_long_and_warns_over_8(self):
-        con = ro_connect()
-        try:
-            txt = con.execute(
-                "SELECT text_uthmani FROM ayat WHERE surah=24 AND ayah=35"
-            ).fetchone()["text_uthmani"]
-        finally:
-            con.close()
-        toks = strip_uthmani_marks(txt).split()
-        q9 = " ".join(toks[:9])
-        bullet9 = f"- **{{{q9}}}** [النور: 35] — بيان وظيفي دقيق يوضح دلالة الآية في هذا السياق."
-        dev9 = with_bullet("سبب", BASELINE_DEV, bullet9)
-        # جذر سبب لا يملك النور:35 ضمن مواضعه، لذا نختبر الدالة المنفصلة للتنسيق
-        flags, warnings = [], []
-        from gate_sense import development_format_checks
-        development_format_checks(dev9, flags, warnings, ayah_lookup=lambda c: txt)
-        self.assertIn("AYAH-QUOTE-OVER-8-WORDS", warnings)
-        self.assertNotIn("AYAH-QUOTE-TOO-LONG", flags)
-        q11 = " ".join(toks[:11])
-        bullet11 = f"- **{{{q11}}}** [النور: 35] — بيان وظيفي دقيق يوضح دلالة الآية في هذا السياق."
-        dev11 = with_bullet("سبب", BASELINE_DEV, bullet11)
-        flags2, warnings2 = [], []
-        development_format_checks(dev11, flags2, warnings2, ayah_lookup=lambda c: txt)
-        self.assertIn("AYAH-QUOTE-TOO-LONG", flags2)
-
-    def test_rejects_broken_ayah_slice_endings(self):
-        for ending in ("إلا", "كما", "بكل", "هم"):
-            found = find_quote_ending(ending)
-            self.assertIsNotNone(found, msg=ending)
-            name, num, quote = found
-            bullet = (
-                f"- **{{{quote}}}** [{name}: {num}] — "
-                "بيان وظيفي دقيق يوضح دلالة الآية في هذا السياق."
-            )
-            dev = with_bullet("سبب", BASELINE_DEV, bullet)
-            payload = make_payload("سبب", {"development": dev})
-            flags, _ = gate_payload(payload, "سبب")
-            self.assertIn("BROKEN-AYAH-SLICE", flags, msg=(ending, flags))
-
-    def test_warns_ayah_echo_gloss(self):
-        con = ro_connect()
-        try:
-            ayah_txt = con.execute(
-                "SELECT text_uthmani FROM ayat WHERE surah=31 AND ayah=34"
-            ).fetchone()["text_uthmani"]
-        finally:
-            con.close()
-        clean_ayah = strip_uthmani_marks(ayah_txt)
-        # مقطع حقيقي من الآية يحتوي «يعلم ما في الأرحام»
-        start = clean_ayah.find("وَيَعْلَمُ مَا فِى ٱلْأَرْحَامِ")
-        self.assertGreaterEqual(start, 0)
-        quote = "وَيَعْلَمُ مَا فِى ٱلْأَرْحَامِ"
-        echo = (
-            f"- **{{{quote}}}** [لقمان: 34] — "
-            "أي يعلم ما في الأرحام"
-        )
-        dev = with_bullet("رحم", BASELINE_DEV, echo)
-        payload = make_payload("رحم", {"development": dev})
-        flags, warnings = gate_payload(payload, "رحم")
-        self.assertIn("AYAH-ECHO-GLOSS", warnings)
-        self.assertEqual(blocking(flags), [], msg=flags)
 
 
 class GateOriginTests(unittest.TestCase):
@@ -565,6 +762,102 @@ class GateOriginTests(unittest.TestCase):
         )
         flags, warnings = gate_payload(payload, root)
         self.assertEqual(blocking(flags), [], msg=flags)
+        tail = (
+            "أصل الكلمة متعدد الوجوه ولهذا الوجه مسار طويل من الاستعمال العربي "
+            + (
+                "ومن تمام البيان اللغوي التفصيلات المتصلة بأصل الباب ومداره في العربية. "
+                * 5
+            )
+            + "وهذا الوجه معرّب."
+        )
+        payload2 = make_payload(
+            root,
+            {"origin_no": None, "origin_label": None, "development": tail},
+        )
+        flags2, _ = gate_payload(payload2, root)
+        self.assertIn("sense[1]:ORIGIN-NO-DECLARATION-MISSING", blocking(flags2))
+        jamid = make_payload(
+            root,
+            {
+                "origin_no": None,
+                "origin_label": None,
+                "development": (
+                    "أصل المادة اسم جامد لا فعل قبله في العربية، ثم جرى في الاستعمال "
+                    "العربي على وجهه المذكور في المعاجم."
+                ),
+            },
+        )
+        flags3, _ = gate_payload(jamid, root)
+        self.assertNotIn("sense[1]:ORIGIN-NO-DECLARATION-MISSING", flags3)
+
+    def test_exceptions_only_payload_accepted_when_full_coverage(self):
+        root = "أفف"
+        base = make_payload(root)
+        occ = base["senses"][0]["occurrences"]
+        exceptions = [
+            {
+                "word_ayah_id": o["word_ayah_id"],
+                "reason": "other",
+                "note": "استثناء تجريبي موثق",
+            }
+            for o in occ
+        ]
+        payload = {**base, "senses": [], "exceptions": exceptions}
+        flags, _ = gate_payload(payload, root)
+        self.assertEqual(blocking(flags), [], msg=flags)
+
+        partial = {**payload, "exceptions": exceptions[:-1]}
+        flags2, _ = gate_payload(partial, root)
+        self.assertIn("SENSES-EMPTY", blocking(flags2))
+
+    def test_origin_contrast_with_negation_not_mismatch(self):
+        root = "سبب"
+        dev = (
+            "أصلان متباينان: **الحبل والوصلة**، والقطع؛ وهذا المعنى من الأصل الثاني، "
+            "لا من الأصل الأول: القطع الذي يقطع الوصلة، ثم جاء استعماله في الآية على "
+            "المعنى المذكور."
+        )
+        self.assertGreaterEqual(len(dev), 100)
+        payload = make_payload(
+            root,
+            {
+                "origin_no": 2,
+                "origin_label": "القطع",
+                "development": dev,
+            },
+        )
+        flags, _ = gate_payload(payload, root)
+        self.assertEqual(blocking(flags), [], msg=flags)
+
+    def test_old_example_without_refs_rejected(self):
+        root = "سبب"
+        payload = make_payload(
+            root,
+            {
+                "old_example": (
+                    "قول زهير: «ومن هاب أسباب المنية يلقها * ولو رام أسباب السماء "
+                    "بسُلَّم» — أي من خاف أسباب الموت نالته."
+                ),
+                "example_refs": [],
+            },
+        )
+        flags, _ = gate_payload(payload, root)
+        self.assertIn("EMPTY-EXAMPLE-REFS", blocking(flags))
+
+    def test_sanitization_flags_in_texts_not_metadata_date(self):
+        root = "سبب"
+        clean = make_payload(root)
+        self.assertEqual(clean["generated_at"], "2026-12-16")
+        flags, _ = gate_payload(clean, root)
+        self.assertNotIn("PAGENUM-IN-PROSE", blocking(flags))
+        self.assertNotIn("BARE-CITATION", blocking(flags))
+        for extra, expected in (
+            (" ويُنظر 12:34 في الكلام.", "BARE-CITATION"),
+            (" ويُنظر في الصفحة 1234 من الكتاب.", "PAGENUM-IN-PROSE"),
+        ):
+            payload = make_payload(root, {"definition": BASELINE_DEF + extra})
+            flags, _ = gate_payload(payload, root)
+            self.assertIn(expected, blocking(flags), msg=extra)
 
     def test_origin_attribution_mismatch_flagged(self):
         root = "سبب"
@@ -575,8 +868,8 @@ class GateOriginTests(unittest.TestCase):
                 "origin_label": "الحبل والوصلة",
                 "development": with_bullet(
                     "سبب",
-                    "أصل الكلمة متعدد؛ وهذه الدلالة من الأصل الثاني عند ابن فارس، "
-                    "وجاءت في الآية على المعنى المذكور من الحبل والوصلة.",
+                    "أصل الكلمة متعدد؛ **الحبل والوصلة** وهذه الدلالة من الأصل الثاني "
+                    "عند ابن فارس، وجاءت في الآية على المعنى المذكور من الحبل والوصلة.",
                 ),
             },
         )
@@ -595,7 +888,7 @@ class GateOriginTests(unittest.TestCase):
                 ),
                 "development": with_bullet(
                     "سبب",
-                    "أصل الكلمة يعود إلى الحبل والوصلة عند ابن فارس، وربما تخيل "
+                    "أصل الكلمة يعود إلى **الحبل والوصلة** عند ابن فارس، وربما تخيل "
                     "البدوي هذا المشهد في البادية، ثم جاء الاستعمال في الآية.",
                 ),
             },
@@ -615,6 +908,20 @@ class GateOriginTests(unittest.TestCase):
             any(f == "UNVERIFIED-SPECULATION:في البادية" for f in flags), msg=flags
         )
 
+    def test_gate_rejects_hadith_example_end_to_end(self):
+        root = "سبب"
+        payload = make_payload(
+            root,
+            {
+                "old_example": (
+                    "وفي الحديث: «الباغُونَ البُرَآءَ العَنَتَ» — أي طالبو الأبرياء الضرر."
+                ),
+            },
+        )
+        flags, _ = gate_payload(payload, root)
+        self.assertIn("EXAMPLE-HADITH-DISALLOWED", flags)
+        self.assertIn("EXAMPLE-HADITH-DISALLOWED", blocking(flags))
+
     def test_gate_warns_definition_echo(self):
         root = "سبب"
         definition = (
@@ -627,7 +934,8 @@ class GateOriginTests(unittest.TestCase):
                 "definition": definition,
                 "development": with_bullet(
                     "سبب",
-                    "أصل الكلمة يرجع إلى الحبل والوصلة. " + definition
+                    "أصلان متباينان: **الحبل والوصلة**، والقطع؛ وهذا المعنى من الأصل الأول: "
+                    + definition
                     + " وقد جاء ذلك في الآية.",
                 ),
             },
@@ -654,10 +962,13 @@ class GateOriginTests(unittest.TestCase):
         flags, warnings = gate_payload(payload, root)
         self.assertEqual(blocking(flags), [], msg=flags)
 
-    def test_hissi_ref_rejected_outside_first_movement(self):
+    def test_hissi_ref_allowed_anywhere_in_development(self):
         root = "أفف"
         prefix = "هذه مادة لا تنقاس على قياس مطرد، وصوّر أصلُها حدثاً صوتياً ومداره في النطق عند الاستقذار والضجر. "
-        filler = "وقد جرى بيان ذلك في كلام العرب على وجه التفصيل والتمثيل والشرح والإيضاح والمقارنة بين المواضع المتعددة. " * 4
+        filler = (
+            "وقد جرى بيان ذلك في كلام العرب على وجه التفصيل والتمثيل والشرح والإيضاح والمقارنة بين المواضع المتعددة. "
+            * 4
+        )
         dev = with_bullet(
             root, prefix + filler + "ثم نذكر [اللسان] في هذا الموضع المتأخر."
         )
@@ -670,31 +981,67 @@ class GateOriginTests(unittest.TestCase):
             },
         )
         flags, _ = gate_payload(payload, root)
+        self.assertEqual(blocking(flags), [], msg=flags)
+        self.assertFalse(any("HISSI-REF-OUTSIDE-FIRST-MOVEMENT" in f for f in flags))
+        self.assertFalse(any("FABRICATED-ARCHIVE-REF" in f for f in flags))
+
+    def test_maqayis_and_balagha_allowed_anywhere(self):
+        root = "سبب"
+        pad = "ومن تمام البيان اللغوي التفصيلات المتصلة بأصل الباب ومداره في العربية. "
+        for source in ("المقاييس", "أساس البلاغة"):
+            dev = BASELINE_DEV + pad * 10 + f"[{source}]"
+            self.assertGreater(dev.index(f"[{source}]"), 450)
+            payload = make_payload(root, {"development": dev})
+            flags, _ = gate_payload(payload, root)
+            self.assertEqual(blocking(flags), [], msg=(source, flags))
+            self.assertFalse(any("MAQAYIS-NOT-IN-OPENING" in f for f in flags))
+            self.assertFalse(
+                any("HISSI-REF-OUTSIDE-FIRST-MOVEMENT" in f for f in flags)
+            )
+
+    def test_fabricated_archive_source_rejected_in_development(self):
+        root = "أفف"
+        dev = (
+            "هذه مادة لا تنقاس على قياس مطرد، وقد جاءت في الاستعمال على وجهها المذكور "
+            "من غير أن تُرد إلى أصل واحد، ونُقلت في [الفروق] في موضع متأخر من البيان."
+        )
+        payload = make_payload(root, {"origin_count": 0, "development": dev})
+        flags, _ = gate_payload(payload, root)
         self.assertTrue(
-            any("HISSI-REF-OUTSIDE-FIRST-MOVEMENT:اللسان" in f for f in flags),
-            msg=flags,
+            any("FABRICATED-ARCHIVE-REF:الفروق" in f for f in flags), msg=flags
         )
 
-    def test_maqayis_window_extended_to_450(self):
+    def test_too_many_senses_warns_review(self):
         root = "سبب"
-        prefix = (
-            "أصل الكلمة يعود إلى الحبل والوصلة عند ابن فارس، وقد جاءت في التنزيل "
-            "على وجوه من الحقيقة والمجاز."
+        base = make_payload(root)
+        occ = base["senses"][0]["occurrences"]
+        self.assertGreaterEqual(len(occ), 7)
+        senses = []
+        for i in range(7):
+            chunk = occ[i::7]
+            senses.append(
+                {
+                    **base["senses"][0],
+                    "sense_no": i + 1,
+                    "occurrences": chunk,
+                }
+            )
+        payload = {**base, "senses": senses}
+        flags, warnings = gate_payload(payload, root)
+        self.assertEqual(blocking(flags), [], msg=flags)
+        self.assertIn("TOO-MANY-SENSES-REVIEW", warnings)
+        self.assertEqual(
+            len({o["word_ayah_id"] for s in senses for o in s["occurrences"]}), len(occ)
         )
-        pad = "ومن تمام البيان اللغوي التفصيلات المتصلة بأصل الباب ومداره في العربية. "
-        dev_ok = with_bullet(root, prefix + pad * 3 + "[المقاييس]")
-        self.assertGreater(dev_ok.index("[المقاييس]"), 250)
-        self.assertLessEqual(dev_ok.index("[المقاييس]"), 450)
-        payload = make_payload(root, {"development": dev_ok})
-        flags, _ = gate_payload(payload, root)
-        self.assertFalse(any("MAQAYIS-NOT-IN-OPENING" in f for f in flags), msg=flags)
-        dev_bad = with_bullet(root, prefix + pad * 12 + "[المقاييس]")
-        self.assertGreater(dev_bad.index("[المقاييس]"), 450)
-        payload2 = make_payload(root, {"development": dev_bad})
-        flags2, _ = gate_payload(payload2, root)
-        self.assertTrue(
-            any("MAQAYIS-NOT-IN-OPENING" in f for f in flags2), msg=flags2
+
+    def test_origin_info_prefers_numbered_origins_over_negated_dual(self):
+        hissi = (
+            "- **الأصل المادي العام (أربعة أصول متباينة):** فالعدُّ أصلٌ، "
+            "والكفاية أصلٌ؛ بخلاف مجرد الظن والشرف فهما فرعان لا أصلان مستقلان."
         )
+        info = origin_info(hissi)
+        self.assertEqual(info["basis"], "hissi_explicit")
+        self.assertEqual(info["count"], 4)
 
     def test_normalize_ar_used_for_origin_basis(self):
         self.assertEqual(normalize_ar("الأَصْلَانِ"), "الاصلان")

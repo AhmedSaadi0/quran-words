@@ -4,6 +4,7 @@
 الاستخدام: python3 scripts/gate_sense.py <payload.json> <root>
 تعيد 0 عند PASS (مع طباعة التحذيرات غير المانعة)، 1 عند FAIL.
 """
+
 import json
 import re
 import sys
@@ -59,6 +60,10 @@ WARN_PREFIXES = (
     "DEFINITION-ECHO",
     "ORIGIN-STATEMENT-WEAK",
     "ORIGIN-LABEL-NOT-MENTIONED",
+    "CLICHE-CLOSING-RECAP",
+    "SCHOLAR-DUMP-IN-DEV",
+    "TOO-MANY-SENSES-REVIEW",
+    "INCONSISTENT-ORIGIN-OPENING",
 )
 
 # §3.2: يحظر اقتباس التعريفات والشروح المعجمية داخل «...»
@@ -74,6 +79,22 @@ BANNED_QUOTE_DEF_MARKERS = [
     "يقال له",
 ]
 BANNED_LEXICOGRAPHER_PREFACE = ["في وصفه", "في تعريفه", "في تفسيره"]
+# §3.2: الشاهد استعمال عربي قديم فقط؛ لا حديث ولا أثر ولا أقوال مفسرين
+BANNED_HADITH_ISNAD_PHRASES = [
+    "في الحديث",
+    "وفي الحديث",
+    "من الحديث",
+    "حديث:",
+    "عن النبي",
+    "عن رسول الله",
+    "قال رسول الله",
+    "صلى الله عليه",
+    "في الأثر",
+    "عن ابن عباس",
+    "عن ابن مسعود",
+    "قال مجاهد",
+    "قال قتادة",
+]
 # §3.3: حظر عبارات التأليف/التخمين غير الموثقة
 BANNED_SPECULATION = [
     "في البادية",
@@ -84,6 +105,43 @@ BANNED_SPECULATION = [
     "ربما",
     "لعلهم",
 ]
+BANNED_PURPOSE_OVERREACH = [
+    "في مساق",
+    "مساق التعجيز",
+    "والتهكم",
+    "للتهكم",
+    "للتعجيز",
+    "للتوبيخ",
+    "للتهديد",
+    "غرض الآية",
+    "سياق الآية",
+    "المراد في الآية",
+    "المراد من الآية",
+    "المقصود في الآية",
+    "أراد الله",
+    "جاءت الآية ل",
+    "يرجح إرادة",
+    "يرجح معنى",
+    "صالحان في موضعه",
+    "حمله على المعنيين",
+    "الأرجح في الآية",
+    "المراد به في الآية",
+]  # صيغ الترجيح التفسيري المحظورة
+EMPTY_CLOSER_PATTERNS = [
+    re.compile(
+        r"(?:و)?(?:قد\s+)?(?:جري|يجري)\s+"
+        r"(?:(?:اللفظ|الفعل|الوصف|الاسم|الاستعمال|المعني)\s+)?"
+        r"في\s+(?:التنزيل|القران|الاية)\s+علي\s+هذا\s+(?:المعني|الاصل|الوجه)"
+    ),
+    re.compile(r"وعليه\s+يجري\s+الاستعمال\s+في\s+الاية"),
+    re.compile(r"علي\s+هذا\s+الوجه\s+تجري\s+في\s+التنزيل"),
+    re.compile(r"(?:وقد\s+)?استقر\s+(?:المعني|اللفظ)\s+في\s+هذا\s+السياق"),
+]
+TASHKEEL_RE = re.compile(r"[\u064B-\u0652\u0670]")
+ARABIC_LETTER_RE = re.compile(r"[\u0621-\u064A]")
+BOLD_PAIR_RE = re.compile(r"\*\*([^*]+)\*\*")
+WORDS_RE = re.compile(r"[\u0621-\u064A\u064B-\u0652\u0670]+")
+SINGLE_STAR_RE = re.compile(r"(?<!\*)\*(?!\*)")
 PIPELINE_LEAK_PATTERNS = [
     "السطر الأول",
     "مستنتج",
@@ -99,29 +157,12 @@ DRY_PATTERN_TEMPLATES = [
     "حدث صوتي مركب",
 ]
 BARE_AYAH_GAP_MIN = 15
-AYAH_BULLET_RE = re.compile(
-    r"^-\s+\*\*\{(?P<ayah>[^{}]+)\}\*\*\s+\[(?P<cite>[^\]]+)\]\s*(?:—|–|:)\s*(?P<gloss>.+)$"
-)
 UTHMANI_SPECIAL_RE = re.compile(r"[\u06D6-\u06DC\u06DE\u06E9]")
-MAX_AYAH_WORDS = 10
-WARN_AYAH_WORDS = 8
-DANGLING_END_WORDS = {
-    "من", "في", "على", "إلى", "عن", "بكل", "مع", "عند", "بين", "غير",
-    "لا", "لم", "لن", "ما", "كما", "إلا", "ثم", "أو", "أم", "بل", "لكن",
-    "أن", "إن", "لأن", "كي", "حتى", "الذي", "التي", "الذين", "اللاتي",
-    "هم", "هن", "يا", "أيها", "أيتها", "قال", "قالوا",
-}
-BROKEN_START_WORDS = {
-    "و", "ف", "ثم", "أو", "أم", "بل", "لكن", "كما", "لا", "أن", "إن",
-    "الذي", "التي", "الذين", "اللاتي", "يا", "أيها", "أيتها", "بكل",
-    "من", "في", "على", "إلى", "عن", "مع", "عند", "بين", "غير",
-}
-STOPWORDS_AR = {
-    "في", "من", "على", "الى", "ما", "ان", "لا", "الذي", "التي", "هو",
-    "هي", "هم", "هن", "كان", "كانت", "قد", "و", "ف", "ب", "ل", "ك",
-    "عن", "مع", "اي", "ذلك", "هذا", "هذه", "ثم", "او", "بل", "حتى",
-    "اذ", "اذا", "إن", "أن", "لكن", "لك",
-}
+BARE_CITATION_RE = re.compile(r"\d+\s*:\s*\d+")
+PAGENUM_IN_PROSE_RE = re.compile(r"\b\d{4,}\b")
+IMPURE_REF_RE = re.compile(
+    r"https?://|www\.|\.json|\.txt|\.db|shamela|9776", re.IGNORECASE
+)
 ORDINAL_MAP = {
     "الاول": 1,
     "الثاني": 2,
@@ -136,8 +177,7 @@ ORDINAL_MAP = {
 }
 
 ALLOWED_CHARS = set(
-    " \t\n\r،؛؟!«»“”‘’()[]{}:;.,-–—_=+*∗&%$#@/\\|\"'`~^<>…﴿﴾ٰ"
-    "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹"
+    " \t\n\r،؛؟!«»“”‘’()[]{}:;.,-–—_=+*∗&%$#@/\\|\"'`~^<>…﴿﴾ٰ٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹"
 )
 NONARABIC_RE = re.compile(
     r"[^\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF0-9\s"
@@ -177,13 +217,24 @@ def _quote_has_marker(nq: str, marker: str, is_poetry: bool = False) -> bool:
         if is_poetry:
             # في الشعر: لا يُرفض إلا بصيغة شرح صريحة (أي أنه/أي بمعنى...)
             return (
-                re.search(
-                    r"(?:^|\s)اي\s*(?::|انه|أن|بمعنى|كذا)(?=\s|$)", nq
-                )
+                re.search(r"(?:^|\s)اي\s*(?::|انه|أن|بمعنى|كذا)(?=\s|$)", nq)
                 is not None
             )
         return re.search(r"(?:^|\s)اي(?=\s|$)", nq) is not None
     return nm in nq
+
+
+def hadith_example_flags(old_example: str):
+    """يرفض صيغ عزو الحديث/الأثر/أقوال المفسرين دون حظر لفظ «حديث» وحده في الشعر."""
+    if not old_example:
+        return []
+    text = re.sub(r"\s*:\s*", ":", normalize_ar(old_example))
+    text = re.sub(r"\s+", " ", text)
+    for phrase in BANNED_HADITH_ISNAD_PHRASES:
+        target = re.sub(r"\s*:\s*", ":", normalize_ar(phrase))
+        if target in text:
+            return ["EXAMPLE-HADITH-DISALLOWED"]
+    return []
 
 
 def quote_policy_flags(old_example: str, warnings=None):
@@ -191,6 +242,7 @@ def quote_policy_flags(old_example: str, warnings=None):
     flags = []
     if not old_example:
         return flags
+    flags.extend(hadith_example_flags(old_example))
     if "«" in old_example:
         prefix = normalize_ar(old_example.split("«", 1)[0])
         for marker in BANNED_LEXICOGRAPHER_PREFACE:
@@ -204,14 +256,14 @@ def quote_policy_flags(old_example: str, warnings=None):
         return flags
     for q in quotes:
         nq = normalize_ar(q)
-        is_poetry = "*" in q
+        is_poetry = bool(SINGLE_STAR_RE.search(q))
         for marker in BANNED_QUOTE_DEF_MARKERS:
             if _quote_has_marker(nq, marker, is_poetry):
                 flag = f"EXAMPLE-DEFINITIONAL-QUOTE:{marker.strip()}"
                 if flag not in flags:
                     flags.append(flag)
         if (
-            "*" not in q
+            not is_poetry
             and warnings is not None
             and "NEEDS-EXAMPLE-REVIEW" not in warnings
         ):
@@ -227,7 +279,8 @@ def _quote_checks(old_example, archive_quotes, hissi_quote, flags, warnings):
             flags.append(flag)
     quotes = re.findall(r"«([^»]+)»", old_example)
     for q in quotes:
-        pieces = [p for p in re.split(r"[*]", q) if p.strip()]
+        q_no_bold = q.replace("**", "")
+        pieces = [p for p in SINGLE_STAR_RE.split(q_no_bold) if p.strip()]
         for p in pieces:
             np = normalize_quote(p)
             if len(np) < 8:
@@ -269,6 +322,133 @@ def meta_pipeline_leaks(text: str):
     return [term for term in PIPELINE_LEAK_PATTERNS if normalize_ar(term) in ndev]
 
 
+def sanitization_flags(text: str):
+    """فحوص التطهير القياسية للنصوص والمراجع: أرقام عارية، أرقام صفحات، ومراجع غير نقية."""
+    if not isinstance(text, str):
+        return []
+    out = []
+    if BARE_CITATION_RE.search(text):
+        out.append("BARE-CITATION")
+    if PAGENUM_IN_PROSE_RE.search(text):
+        out.append("PAGENUM-IN-PROSE")
+    if IMPURE_REF_RE.search(text):
+        out.append("IMPURE-REF")
+    return out
+
+
+def purpose_overreach_flags(text: str):
+    """يرفض التصريح بغرض الآية البلاغي أو مراد الله فيها بعد تجريد «...» والآيات."""
+    n = re.sub(r"\s+", " ", normalize_ar(_strip_quoted_contexts(text or "")))
+    for phrase in BANNED_PURPOSE_OVERREACH:
+        target = re.sub(r"\s+", " ", normalize_ar(phrase)).strip()
+        if target and target in n:
+            return ["AYAH-PURPOSE-OVERREACH"]
+    return []
+
+
+def empty_closer_flags(development: str):
+    n = re.sub(r"\s+", " ", normalize_ar(development or ""))
+    for pat in EMPTY_CLOSER_PATTERNS:
+        if pat.search(n):
+            return ["EMPTY-TANZIL-CLOSER"]
+    return []
+
+
+def example_in_development_flags(development: str):
+    raw = development or ""
+    n = re.sub(r"\s+", " ", normalize_ar(raw))
+    for phrase in (
+        "ومن امثاله",
+        "من امثالهم",
+        "مثل العرب",
+        "ومن شواهده",
+        "قول الشاعر",
+        "قال الشاعر",
+    ):
+        if phrase in n:
+            return ["EXAMPLE-IN-DEVELOPMENT"]
+    for q in re.findall(r"«([^»]+)»", raw):
+        words = re.findall(r"[\u0621-\u064A]+", normalize_ar(q))
+        if len(words) >= 4:
+            return ["EXAMPLE-IN-DEVELOPMENT"]
+    return []
+
+
+def scholar_dump_warning(development: str) -> bool:
+    clean = _strip_quoted_contexts(development or "")
+    n = re.sub(r"\s+", " ", normalize_ar(clean))
+    verbs = r"(?:قال|ذكر|روي|روى|نقل|حكي|حكى|أورد|نص|استشهد)"
+    names = (
+        r"(?:ابن|ابو|أبو|أبي|الراغب|الجوهري|الازهري|الأزهري|الزمخشري|"
+        r"سيبويه|اللغويون|اللغويين|اهل|أهل|اللسان|التاج|المحكم|الصحاح|"
+        r"المفردات|الفروق|المقاييس)"
+    )
+    matches = re.findall(rf"{verbs}\s+{names}", n)
+    return len(matches) >= 3
+
+
+def tashkeel_ratio(text: str) -> float:
+    t = re.sub(r"«[^«»]*»", " ", text or "")
+    letters = len(ARABIC_LETTER_RE.findall(t))
+    if not letters:
+        return 0.0
+    return len(TASHKEEL_RE.findall(t)) / letters
+
+
+def _vowel_signature(word: str):
+    return "".join(TASHKEEL_RE.findall(word or ""))
+
+
+def _bare_word(word: str) -> str:
+    return TASHKEEL_RE.sub("", word or "")
+
+
+def homograph_pair_flags(text: str):
+    """يرصد تكرار كلمتين متطابقتين رسماً متجاورتين بواو/أو دون اختلاف ضبط."""
+    words = WORDS_RE.findall(text or "")
+    for i, w1 in enumerate(words):
+        if len(_bare_word(w1)) < 3 or i + 1 >= len(words):
+            continue
+        w2 = words[i + 1]
+        bare2 = _bare_word(w2)
+        candidates = []
+        # الواو المتصلة بالكلمة الثانية مثل: العقر والعقر
+        if len(bare2) >= 4 and bare2.startswith("و"):
+            w2_no_conj = re.sub(r"^و[\u064B-\u0652\u0670]*", "", w2)
+            candidates.append(w2_no_conj)
+        # واو/أو منفصلة بين الكلمتين
+        if bare2 in ("و", "او", "أو") and i + 2 < len(words):
+            candidates.append(words[i + 2])
+        for cand in candidates:
+            if (
+                len(_bare_word(cand)) >= 3
+                and _bare_word(w1) == _bare_word(cand)
+                and _vowel_signature(w1) == _vowel_signature(cand)
+            ):
+                return ["HOMOGRAPH-PAIR-UNVOCALIZED"]
+    return []
+
+
+def text_style_warnings(definition: str, development: str, old_example: str = ""):
+    out = []
+    if tashkeel_ratio(definition) > 0.32 or tashkeel_ratio(development) > 0.32:
+        out.append("EXCESSIVE-TASHKEEL")
+    for text in (definition, development, old_example):
+        for m in BOLD_PAIR_RE.finditer(text or ""):
+            j = m.start() - 1
+            while j >= 0 and TASHKEEL_RE.match(text[j]):
+                j -= 1
+            if j >= 0 and ARABIC_LETTER_RE.match(text[j]):
+                if "ATTACHED-BOLD-PREFIX" not in out:
+                    out.append("ATTACHED-BOLD-PREFIX")
+                break
+        if "ATTACHED-BOLD-PREFIX" in out:
+            break
+    if homograph_pair_flags(definition) or homograph_pair_flags(development):
+        out.append("HOMOGRAPH-PAIR-UNVOCALIZED")
+    return out
+
+
 def development_style_warnings(development: str):
     """تحذيرات غير مانعة: قوالب جافة أو أكثر من 3 آيات في فقرة واحدة."""
     out = []
@@ -280,9 +460,7 @@ def development_style_warnings(development: str):
         for m in re.finditer(r"\[([^\]]+)\]", para):
             cite = m.group(1).strip()
             if re.match(r"^(?:التحرير والتنوير\s*:\s*)?[^:\[\]]+\s*:\s*\d+$", cite):
-                nc = re.sub(
-                    r"^التحرير والتنوير\s*:\s*", "", normalize_ar(cite)
-                )
+                nc = re.sub(r"^التحرير والتنوير\s*:\s*", "", normalize_ar(cite))
                 if nc not in cites:
                     cites.append(nc)
         if len(cites) > 3:
@@ -291,8 +469,11 @@ def development_style_warnings(development: str):
     # رصد رصف الآيات بالواو دون فاصل شارح كافٍ
     ayah_quotes = list(re.finditer(r"\{[^{}]*\}", development or ""))
     for prev, nxt in zip(ayah_quotes, ayah_quotes[1:]):
-        gap = (development or "")[prev.end():nxt.start()]
-        gap = re.sub(r"\[[^\]]*\]", " ", gap)
+        gap_raw = (development or "")[prev.end() : nxt.start()]
+        # بنود الآيات الصافية المشروعة ليست رصفاً نصياً قديماً
+        if re.match(r"^\s*\*\*\s*\[[^\]]*\]\s*\n\s*-\s+\*\*\s*$", gap_raw):
+            continue
+        gap = re.sub(r"\[[^\]]*\]", " ", gap_raw)
         gap = normalize_ar(gap)
         letters = len(re.findall(r"[\u0621-\u064A]", gap))
         if letters < BARE_AYAH_GAP_MIN:
@@ -301,132 +482,33 @@ def development_style_warnings(development: str):
     return out
 
 
-def _norm_word(w: str) -> str:
-    w = w.replace("\u0671", "ا")
-    if len(w) > 3 and w[0] in "وف":
-        w = w[1:]
-    if len(w) > 3 and w.startswith("ال"):
-        w = w[2:]
-    return w
-
-
-def _arabic_content_words(text: str):
-    n = normalize_ar(text or "").replace("\u0671", "ا")
-    words = re.findall(r"[\u0621-\u064A]{2,}", n)
-    return [_norm_word(w) for w in words if w not in STOPWORDS_AR]
-
-
-def _gloss_echo(ayah: str, gloss: str) -> bool:
-    aw = set(_arabic_content_words(ayah))
-    gw = set(_arabic_content_words(gloss))
-    if not aw or not gw:
-        return False
-    inter = aw & gw
-    return len(inter) >= 2 and len(inter) / len(gw) >= 0.6
-
-
-def clean_ayah_markup(text: str) -> str:
-    t = UTHMANI_SPECIAL_RE.sub(" ", text or "")
-    return re.sub(r"\s+", " ", t).strip()
-
-
-def _norm_quote_word(w: str) -> str:
-    w = normalize_ar(w or "")
-    w = re.sub(r"[^\u0621-\u064A]", "", w)
-    return w
-
-
-def development_format_checks(development: str, flags, warnings, ayah_lookup=None):
-    """يفحص صيغة development: فقرة نثرية ثم 1-3 بنود آيات بالصيغة الثابتة."""
-    lines = (development or "").splitlines()
-    if any(re.match(r"^\s*[*+]\s+", ln) for ln in lines):
-        if "AYAH-BULLET-FORMAT" not in flags:
-            flags.append("AYAH-BULLET-FORMAT")
-    bullet_indices = [i for i, ln in enumerate(lines) if re.match(r"^\s*-\s+", ln)]
-    if not bullet_indices:
-        if "NO-AYAH-BULLETS" not in flags:
-            flags.append("NO-AYAH-BULLETS")
-        return
-    first = bullet_indices[0]
-    prose = "\n".join(lines[:first]).strip()
-    if not re.search(r"[\u0621-\u064A]", normalize_ar(prose)):
-        if "NO-DEVELOPMENT-PROSE" not in flags:
-            flags.append("NO-DEVELOPMENT-PROSE")
-    for ln in lines[first:]:
-        if ln.strip() and not re.match(r"^\s*-\s+", ln):
-            if "BULLET-NOT-AT-END" not in flags:
-                flags.append("BULLET-NOT-AT-END")
-            break
-    bullets = [lines[i] for i in bullet_indices]
-    if len(bullets) > 3 and "TOO-MANY-AYAHS" not in flags:
-        flags.append("TOO-MANY-AYAHS")
-    for ln in bullets:
-        m = AYAH_BULLET_RE.match(ln.strip())
-        if not m:
-            if "AYAH-BULLET-FORMAT" not in flags:
-                flags.append("AYAH-BULLET-FORMAT")
-            continue
-        cite = m.group("cite").strip()
-        if not re.match(r"^[^:\[\]]+:\s*\d+$", cite):
-            if "AYAH-BULLET-CITATION" not in flags:
-                flags.append("AYAH-BULLET-CITATION")
-        gloss = m.group("gloss")
-        clean = re.sub(r"\[[^\]]*\]", " ", gloss)
-        clean = re.sub(r"\{[^{}]*\}", " ", clean)
-        letters = len(re.findall(r"[\u0621-\u064A]", normalize_ar(clean)))
-        if letters < 15 and "AYAH-GLOSS-TOO-SHORT" not in flags:
-            flags.append("AYAH-GLOSS-TOO-SHORT")
-        if _gloss_echo(m.group("ayah"), gloss) and "AYAH-ECHO-GLOSS" not in warnings:
-            warnings.append("AYAH-ECHO-GLOSS")
-
-        # فحوص مقطع الآية العثماني
-        qclean = clean_ayah_markup(m.group("ayah"))
-        qwords = qclean.split()
-        wc = len(qwords)
-        if wc > MAX_AYAH_WORDS and "AYAH-QUOTE-TOO-LONG" not in flags:
-            flags.append("AYAH-QUOTE-TOO-LONG")
-        elif wc > WARN_AYAH_WORDS and "AYAH-QUOTE-OVER-8-WORDS" not in warnings:
-            warnings.append("AYAH-QUOTE-OVER-8-WORDS")
-        if wc < 3 and "AYAH-QUOTE-TOO-SHORT" not in flags:
-            # يُسمح بـ1-2 فقط إذا كانت الآية نفسها بهذا الطول
-            short_ok = False
-            if ayah_lookup:
-                raw0 = ayah_lookup(cite)
-                if raw0:
-                    short_ok = len(clean_ayah_markup(raw0).split()) <= 2
-            if not short_ok:
-                flags.append("AYAH-QUOTE-TOO-SHORT")
-        raw = ayah_lookup(cite) if ayah_lookup else None
-        if ayah_lookup is not None:
-            if not raw:
-                if "AYAH-TEXT-MISMATCH" not in flags:
-                    flags.append("AYAH-TEXT-MISMATCH")
-            else:
-                aya_clean = clean_ayah_markup(raw)
-                if qclean not in aya_clean:
-                    if "AYAH-TEXT-MISMATCH" not in flags:
-                        flags.append("AYAH-TEXT-MISMATCH")
-                else:
-                    ends_at_end = aya_clean.endswith(qclean)
-                    last_norm = _norm_quote_word(qwords[-1]) if qwords else ""
-                    dangling = {normalize_ar(x) for x in DANGLING_END_WORDS}
-                    if not ends_at_end and last_norm in dangling:
-                        if "BROKEN-AYAH-SLICE" not in flags:
-                            flags.append("BROKEN-AYAH-SLICE")
-                    starts_at_start = aya_clean.startswith(qclean)
-                    first_norm = _norm_quote_word(qwords[0]) if qwords else ""
-                    bstarts = {normalize_ar(x) for x in BROKEN_START_WORDS}
-                    if not starts_at_start and first_norm in bstarts:
-                        if "BROKEN-AYAH-START" not in warnings:
-                            warnings.append("BROKEN-AYAH-START")
+def _word_tokens_for_echo(text: str):
+    t = re.sub(r"\[[^\]]*\]", " ", text or "").replace("**", " ")
+    return re.findall(r"[\u0621-\u064A0-9]+", normalize_ar(t))
 
 
 def _definition_echo(definition: str, development: str) -> bool:
     ndev = normalize_quote(development or "")
-    for sentence in re.split(r"[.!?؟\n]+|؛", definition or ""):
+    for sentence in re.split(r"[.!?؟\n؛،:]+", definition or ""):
         ns = normalize_quote(sentence)
         if len(ns) >= 25 and ns in ndev:
             return True
+    dw = _word_tokens_for_echo(definition)
+    dv = _word_tokens_for_echo(development)
+    if len(dw) >= 6 and len(dv) >= 6:
+        dev_grams = {" ".join(dv[i : i + 6]) for i in range(len(dv) - 5)}
+        for i in range(len(dw) - 5):
+            if " ".join(dw[i : i + 6]) in dev_grams:
+                return True
+    return False
+
+
+def detached_waw_flags(text: str) -> bool:
+    prose = _strip_quoted_contexts(text or "")
+    if re.search(r"(?:^|\s)و\s", prose):
+        return True
+    if re.search(r"(?:^|\s)و\s+(?=\*\*)", text or ""):
+        return True
     return False
 
 
@@ -434,11 +516,28 @@ def _development_checks(definition, development, flags, warnings):
     for flag in speculation_flags(development):
         if flag not in flags:
             flags.append(flag)
+    for flag in empty_closer_flags(development):
+        if flag not in flags:
+            flags.append(flag)
     if _definition_echo(definition, development) and "DEFINITION-ECHO" not in warnings:
         warnings.append("DEFINITION-ECHO")
     for w in development_style_warnings(development):
         if w not in warnings:
             warnings.append(w)
+    ndev = re.sub(r"\s+", " ", normalize_ar(development or ""))
+    if (
+        any(
+            normalize_ar(p) in ndev
+            for p in (
+                "استقر المعنى في هذا السياق",
+                "استقر اللفظ في هذا السياق",
+                "استقر في سياق",
+                "وبذلك يجتمع في هذا المعنى",
+            )
+        )
+        and "CLICHE-CLOSING-RECAP" not in warnings
+    ):
+        warnings.append("CLICHE-CLOSING-RECAP")
     opening = normalize_ar((development or "")[:250])
     if (
         not any(
@@ -480,9 +579,11 @@ def gate_payload(payload, root, con=None, verbose=False):
         except Exception:
             add("BAD-GENERATED-AT")
         senses = payload.get("senses")
-        if not isinstance(senses, list) or not senses:
+        if not isinstance(senses, list):
             add("SENSES-EMPTY")
             return flags, warnings
+        if senses and len(senses) >= 7:
+            warnings.append("TOO-MANY-SENSES-REVIEW")
 
         row = con.execute(
             "SELECT hissi, hissi_refs FROM root_ai_summary WHERE root_id=?", (rid,)
@@ -498,17 +599,6 @@ def gate_payload(payload, root, con=None, verbose=False):
         archive_quotes = archive_quote_texts(archive)
         hissi_quote = normalize_quote(hissi)
         _, by_norm = load_surahs(con)
-
-        def _ayah_lookup(cite):
-            parsed = parse_ayah_ref(cite, by_norm)
-            if not parsed or not parsed.get("valid"):
-                return None
-            ar = con.execute(
-                "SELECT text_uthmani FROM ayat WHERE surah=? AND ayah=?",
-                (parsed["surah_id"], parsed["ayah"]),
-            ).fetchone()
-            return ar["text_uthmani"] if ar else None
-
         occ_rows = root_occurrences(con, rid)
         occ_map = {o["word_ayah_id"]: o for o in occ_rows}
 
@@ -516,6 +606,7 @@ def gate_payload(payload, root, con=None, verbose=False):
         sense_nos = []
         root_origin_counts = set()
         root_bases = set()
+        origin_first_bold = {}
 
         for idx, s in enumerate(senses):
             tag = f"sense[{idx}]"
@@ -545,9 +636,13 @@ def gate_payload(payload, root, con=None, verbose=False):
             definition = raw_def if isinstance(raw_def, str) else ""
             development = raw_dev if isinstance(raw_dev, str) else ""
             old_example = s.get("old_example")
-            if not isinstance(raw_def, str) or not (MIN_DEF <= len(definition) <= MAX_DEF):
+            if not isinstance(raw_def, str) or not (
+                MIN_DEF <= len(definition) <= MAX_DEF
+            ):
                 add(f"{tag}:LEN-DEFINITION:{len(definition)}")
-            if not isinstance(raw_dev, str) or not (MIN_DEV <= len(development) <= MAX_DEV):
+            if not isinstance(raw_dev, str) or not (
+                MIN_DEV <= len(development) <= MAX_DEV
+            ):
                 add(f"{tag}:LEN-DEVELOPMENT:{len(development)}")
             if old_example is not None and (
                 not isinstance(old_example, str)
@@ -559,10 +654,28 @@ def gate_payload(payload, root, con=None, verbose=False):
             old_example_text = old_example if isinstance(old_example, str) else ""
 
             _content_checks(definition, "definition", flags)
-            _content_checks(development, "development", flags, allow_bullets=True)
+            _content_checks(development, "development", flags)
+            for field_text in (definition, development, old_example_text):
+                if detached_waw_flags(field_text):
+                    add("DETACHED-WAW")
+            for field_text in (definition, development):
+                for flag in purpose_overreach_flags(field_text):
+                    add(flag)
+            for flag in example_in_development_flags(development):
+                add(flag)
+            if (
+                scholar_dump_warning(development)
+                and "SCHOLAR-DUMP-IN-DEV" not in warnings
+            ):
+                warnings.append("SCHOLAR-DUMP-IN-DEV")
+            for w in text_style_warnings(definition, development, old_example_text):
+                if w not in warnings:
+                    warnings.append(w)
             if old_example_text:
                 _content_checks(old_example_text, "old_example", flags)
-                _quote_checks(old_example_text, archive_quotes, hissi_quote, flags, warnings)
+                _quote_checks(
+                    old_example_text, archive_quotes, hissi_quote, flags, warnings
+                )
             for field_name, field_text in (
                 ("label", label if isinstance(label, str) else ""),
                 ("definition", definition),
@@ -571,28 +684,40 @@ def gate_payload(payload, root, con=None, verbose=False):
             ):
                 for term in meta_pipeline_leaks(field_text):
                     add(f"META-PIPELINE-LEAK:{field_name}:{term}")
+                for flag in sanitization_flags(field_text):
+                    add(flag)
             bad_u = uthmani_symbols_in(development)
             if bad_u:
                 add(
                     "UTHMANI-SYMBOLS-IN-DEVELOPMENT:"
                     + " ".join(f"U+{ord(c):04X}" for c in bad_u)
                 )
-            development_format_checks(development, flags, warnings, ayah_lookup=_ayah_lookup)
             _development_checks(definition, development, flags, warnings)
 
             # refs
             def_refs = s.get("definition_refs")
             ex_refs = s.get("example_refs") or []
             dev_refs = s.get("development_refs")
-            if not isinstance(def_refs, list) or not all(isinstance(x, str) for x in def_refs):
+            if not isinstance(def_refs, list) or not all(
+                isinstance(x, str) for x in def_refs
+            ):
                 add(f"{tag}:BAD-DEFINITION-REFS")
                 def_refs = []
-            if not isinstance(ex_refs, list) or not all(isinstance(x, str) for x in ex_refs):
+            if not isinstance(ex_refs, list) or not all(
+                isinstance(x, str) for x in ex_refs
+            ):
                 add(f"{tag}:BAD-EXAMPLE-REFS")
                 ex_refs = []
-            if not isinstance(dev_refs, list) or not all(isinstance(x, str) for x in dev_refs):
+            if not isinstance(dev_refs, list) or not all(
+                isinstance(x, str) for x in dev_refs
+            ):
                 add(f"{tag}:BAD-DEVELOPMENT-REFS")
                 dev_refs = []
+            if old_example is not None and not ex_refs:
+                add("EMPTY-EXAMPLE-REFS")
+            for ref in def_refs + ex_refs + dev_refs:
+                for flag in sanitization_flags(ref):
+                    add(flag)
 
             for blk, text, refs in (
                 ("definition", definition, def_refs),
@@ -601,7 +726,9 @@ def gate_payload(payload, root, con=None, verbose=False):
             ):
                 missing_r, orphan_r = _refs_parity(text, refs)
                 if missing_r or orphan_r:
-                    add(f"{tag}:REFS-PARITY-{blk}:missing={missing_r[:2]}|orphan={orphan_r[:2]}")
+                    add(
+                        f"{tag}:REFS-PARITY-{blk}:missing={missing_r[:2]}|orphan={orphan_r[:2]}"
+                    )
 
             for r in def_refs + ex_refs:
                 if normalize_ar(r) not in hissi_refs_norm:
@@ -634,37 +761,36 @@ def gate_payload(payload, root, con=None, verbose=False):
                 assigned[wid] = sn
                 sense_wids.add(wid)
                 if loc is not None and loc != occ_map[wid]["location"]:
-                    add(f"{tag}:LOCATION-MISMATCH:{wid}:{loc}!={occ_map[wid]['location']}")
+                    add(
+                        f"{tag}:LOCATION-MISMATCH:{wid}:{loc}!={occ_map[wid]['location']}"
+                    )
 
-            first_window = normalize_ar(development[:FOUNDING_WINDOW])
-            bracket_hits = [
-                (m.start(), normalize_ar(m.group(1).strip()))
-                for m in re.finditer(r"\[(.*?)\]", development or "")
-                if m.group(1).strip()
-            ]
+            known_dev_sources = {
+                normalize_ar(x)
+                for x in (
+                    *DEV_SOURCES,
+                    "أساس البلاغة",
+                    "اللسان",
+                    "الصحاح",
+                    "العين",
+                    "المحكم",
+                    "التاج",
+                    "معجم لين",
+                )
+            } | hissi_refs_norm
             for r in dev_refs:
                 rn = normalize_ar(r)
-                if rn in {normalize_ar(x) for x in DEV_SOURCES}:
-                    if not has_source_material_dev(r, archive):
-                        add(f"{tag}:FABRICATED-ARCHIVE-REF:{r}")
-                    if "مقاييس" in rn and "المقاييس" not in first_window:
-                        add(f"{tag}:MAQAYIS-NOT-IN-OPENING")
-                    continue
-                if rn in hissi_refs_norm:
-                    if not archive_has_source(r, archive, hissi_refs):
-                        add(f"{tag}:FABRICATED-ARCHIVE-REF:{r}")
-                    positions = [pos for pos, cite in bracket_hits if cite == rn]
-                    first_pos = min(positions) if positions else None
-                    if (
-                        first_pos is None
-                        or first_pos >= FOUNDING_WINDOW
-                        or any(pos >= FOUNDING_WINDOW for pos in positions)
-                    ):
-                        add(f"{tag}:HISSI-REF-OUTSIDE-FIRST-MOVEMENT:{r}")
-                    continue
                 parsed = parse_ayah_ref(r, by_norm)
                 if parsed is None:
-                    add(f"{tag}:BAD-DEVELOPMENT-REF:{r}")
+                    if has_source_material_dev(r, archive):
+                        continue
+                    if rn in known_dev_sources:
+                        add(f"{tag}:FABRICATED-ARCHIVE-REF:{r}")
+                    else:
+                        add(f"{tag}:BAD-DEVELOPMENT-REF:{r}")
+                    continue
+                if not normalize_ar(r).startswith(normalize_ar("التحرير والتنوير")):
+                    add("BARE-AYAH-REF-DISALLOWED")
                     continue
                 if not parsed["valid"]:
                     add(f"{tag}:BAD-AYAH:{r}")
@@ -709,17 +835,44 @@ def gate_payload(payload, root, con=None, verbose=False):
                 add(f"{tag}:BAD-ORIGIN-LABEL")
 
             # توافق development مع الأصل
-            ndev = normalize_ar(development)
-            open_dev = ndev[:300]
+            ndev = re.sub(r"\s+", " ", normalize_ar(development))
+            if ob != "non_analogical" and ono is not None:
+                if not BOLD_PAIR_RE.search(development[:220]):
+                    add("ORIGIN-NOT-BOLDED")
+            first_bold = BOLD_PAIR_RE.search(development)
+            if isinstance(ono, int) and first_bold:
+                fb = re.sub(r"\s+", " ", normalize_ar(first_bold.group(1))).strip()
+                if ono in origin_first_bold and origin_first_bold[ono] != fb:
+                    if "INCONSISTENT-ORIGIN-OPENING" not in warnings:
+                        warnings.append("INCONSISTENT-ORIGIN-OPENING")
+                else:
+                    origin_first_bold.setdefault(ono, fb)
+            ordinal_matches = []
             for m in re.finditer(
                 r"الاصل\s+(الاول|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع|العاشر)",
-                open_dev,
+                ndev,
             ):
-                ordinal = ORDINAL_MAP[m.group(1)]
+                prefix = ndev[max(0, m.start() - 30) : m.start()]
+                if re.search(
+                    r"(?:^|\s)(?:لا\s+من|وليس\s+من|ليس\s+من|بخلاف|دون|غير)\s*$",
+                    prefix,
+                ):
+                    continue
+                ordinal_matches.append((m.group(1), ORDINAL_MAP[m.group(1)]))
+            for _, ordinal in ordinal_matches:
                 if isinstance(ono, int) and ordinal != ono:
                     flag = f"{tag}:ORIGIN-ATTRIBUTION-MISMATCH:{ordinal}!={ono}"
                     if flag not in flags:
                         flags.append(flag)
+            if (
+                isinstance(ono, int)
+                and isinstance(oc, int)
+                and oc >= 2
+                and not any(ordinal == ono for _, ordinal in ordinal_matches)
+            ):
+                flag = f"{tag}:ORIGIN-ATTRIBUTION-MISMATCH:missing-explicit-origin"
+                if flag not in flags:
+                    flags.append(flag)
             if (
                 isinstance(ono, int)
                 and isinstance(oc, int)
@@ -734,50 +887,82 @@ def gate_payload(payload, root, con=None, verbose=False):
                 if ob == "non_analogical":
                     if not any(
                         k in ndev
-                        for k in ("لا تنقاس", "لا ينقاس", "لا يقاس", "غير منقاس", "لا ينساق")
+                        for k in (
+                            "لا تنقاس",
+                            "لا ينقاس",
+                            "لا يقاس",
+                            "غير منقاس",
+                            "لا ينساق",
+                        )
                     ):
                         add(f"{tag}:NONANALOGICAL-NOT-STATED")
                 elif (
                     isinstance(oc, int)
-                    and oc > 1
+                    and oc >= 1
                     and not any(
-                        k in ndev
-                        for k in ("معرب", "اعجمي", "لا ينساق", "غير منساق", "شاذ")
+                        k in normalize_ar((development or "")[:280])
+                        for k in (
+                            "معرب",
+                            "اعجمي",
+                            "جامد",
+                            "لا ينساق",
+                            "غير منساق",
+                            "شاذ",
+                            "ابدال",
+                            "لا يرجع",
+                        )
                     )
                 ):
                     add(f"{tag}:ORIGIN-NO-DECLARATION-MISSING")
 
-        if sorted(sense_nos) != list(range(1, len(sense_nos) + 1)):
-            add(f"SENSE-NO-SEQUENCE:{sorted(sense_nos)}")
+        if senses:
+            if sorted(sense_nos) != list(range(1, len(sense_nos) + 1)):
+                add(f"SENSE-NO-SEQUENCE:{sorted(sense_nos)}")
 
-        if len(root_origin_counts) > 1:
-            add(f"ORIGIN-COUNT-INCONSISTENT:{sorted(root_origin_counts, key=str)}")
-        if len(root_bases) > 1:
-            add(f"ORIGIN-BASIS-INCONSISTENT:{sorted(root_bases)}")
-        declared = next(iter(root_origin_counts)) if root_origin_counts else None
-        basis = next(iter(root_bases)) if root_bases else None
-        if info["basis"] == "non_analogical":
-            if basis != "non_analogical":
-                add(f"ORIGIN-BASIS-MISMATCH:expected=non_analogical got={basis}")
-            if declared not in (None, 0):
-                add("NONANALOGICAL-COUNT-MUST-BE-ZERO-OR-NULL")
-        elif info["basis"] == "hissi_explicit":
-            if basis != "hissi_explicit":
-                add(f"ORIGIN-BASIS-MISMATCH:expected=hissi_explicit got={basis}")
-            if declared is not None and declared != info["count"]:
-                add(f"ORIGIN-COUNT-MISMATCH:expected={info['count']} got={declared}")
-        elif info["basis"] == "hissi_other":
-            if basis != "hissi_other":
-                add(f"ORIGIN-BASIS-MISMATCH:expected=hissi_other got={basis}")
-            if declared is not None and declared != info["count"]:
-                add(f"ORIGIN-COUNT-MISMATCH:expected={info['count']} got={declared}")
-            if "ORIGIN-COUNT-NOT-FIRST-LINE" not in warnings:
-                warnings.append("ORIGIN-COUNT-NOT-FIRST-LINE")
-        else:
-            if basis != "audited_inference":
-                add(f"ORIGIN-BASIS-MISMATCH:expected=audited_inference got={basis}")
-            if "ORIGIN-COUNT-INFERRED" not in warnings:
-                warnings.append("ORIGIN-COUNT-INFERRED")
+            if len(root_origin_counts) > 1:
+                add(f"ORIGIN-COUNT-INCONSISTENT:{sorted(root_origin_counts, key=str)}")
+
+            if len(root_bases) > 1:
+                add(f"ORIGIN-BASIS-INCONSISTENT:{sorted(root_bases)}")
+
+            declared = next(iter(root_origin_counts)) if root_origin_counts else None
+
+            basis = next(iter(root_bases)) if root_bases else None
+
+            if info["basis"] == "non_analogical":
+                if basis != "non_analogical":
+                    add(f"ORIGIN-BASIS-MISMATCH:expected=non_analogical got={basis}")
+
+                if declared not in (None, 0):
+                    add("NONANALOGICAL-COUNT-MUST-BE-ZERO-OR-NULL")
+
+            elif info["basis"] == "hissi_explicit":
+                if basis != "hissi_explicit":
+                    add(f"ORIGIN-BASIS-MISMATCH:expected=hissi_explicit got={basis}")
+
+                if declared is not None and declared != info["count"]:
+                    add(
+                        f"ORIGIN-COUNT-MISMATCH:expected={info['count']} got={declared}"
+                    )
+
+            elif info["basis"] == "hissi_other":
+                if basis != "hissi_other":
+                    add(f"ORIGIN-BASIS-MISMATCH:expected=hissi_other got={basis}")
+
+                if declared is not None and declared != info["count"]:
+                    add(
+                        f"ORIGIN-COUNT-MISMATCH:expected={info['count']} got={declared}"
+                    )
+
+                if "ORIGIN-COUNT-NOT-FIRST-LINE" not in warnings:
+                    warnings.append("ORIGIN-COUNT-NOT-FIRST-LINE")
+
+            else:
+                if basis != "audited_inference":
+                    add(f"ORIGIN-BASIS-MISMATCH:expected=audited_inference got={basis}")
+
+                if "ORIGIN-COUNT-INFERRED" not in warnings:
+                    warnings.append("ORIGIN-COUNT-INFERRED")
 
         exceptions = payload.get("exceptions") or []
         if not isinstance(exceptions, list):
@@ -801,11 +986,18 @@ def gate_payload(payload, root, con=None, verbose=False):
                 add(f"BAD-EXCEPTION-REASON:{e.get('reason')}")
             if not isinstance(e.get("note"), str) or not e.get("note", "").strip():
                 add(f"EXCEPTION-NOTE-MISSING:{wid}")
+            elif isinstance(e.get("note"), str):
+                for flag in sanitization_flags(e["note"]):
+                    add(flag)
 
         missing_occ = sorted(set(occ_map) - set(assigned) - excluded)
         if missing_occ:
             locs = [occ_map[w]["location"] for w in missing_occ[:5]]
             add(f"MISSING-OCCURRENCES:{len(missing_occ)}:{locs}")
+        if not senses and not (
+            len(assigned) == 0 and len(excluded) == len(occ_map) and len(occ_map) > 0
+        ):
+            add("SENSES-EMPTY")
         return flags, sorted(set(warnings))
     finally:
         if own:

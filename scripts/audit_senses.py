@@ -41,11 +41,13 @@ def main():
     for r in rows:
         if root_filter and r["root"] != root_filter:
             continue
+        if r["assigned"] + r["excluded"] == 0:
+            continue
         if r["assigned"] + r["excluded"] != r["total"]:
             coverage_bad.append(
                 {"root": r["root"], "total": r["total"], "assigned": r["assigned"], "excluded": r["excluded"]}
             )
-        elif r["assigned"] > 0:
+        elif r["assigned"] + r["excluded"] > 0:
             covered_roots += 1
 
     zero_senses = con.execute(
@@ -67,6 +69,39 @@ def main():
         "SELECT COUNT(DISTINCT root_id) FROM root_senses"
     ).fetchone()[0]
     fk = con.execute("PRAGMA foreign_key_check").fetchall()
+    overlap_sense_exception = con.execute(
+        """SELECT r.root, l.word_ayah_id
+           FROM root_sense_ayat l
+           JOIN root_senses s ON s.id=l.sense_id
+           JOIN roots r ON r.id=s.root_id
+           JOIN root_sense_exceptions e ON e.word_ayah_id=l.word_ayah_id
+           ORDER BY r.root, l.word_ayah_id
+           LIMIT 20"""
+    ).fetchall()
+    ayah_id_mismatch = con.execute(
+        """SELECT l.sense_id, l.word_ayah_id, l.ayah_id, wa.ayah_id AS expected_ayah_id
+           FROM root_sense_ayat l
+           JOIN word_ayah wa ON wa.id=l.word_ayah_id
+           WHERE l.ayah_id <> wa.ayah_id
+           ORDER BY l.sense_id, l.word_ayah_id
+           LIMIT 20"""
+    ).fetchall()
+    root_id_mismatch = con.execute(
+        """SELECT 'ayat' AS source, r.root, l.word_ayah_id, s.root_id, m.root_id
+           FROM root_sense_ayat l
+           JOIN root_senses s ON s.id=l.sense_id
+           JOIN word_morphology m ON m.word_ayah_id=l.word_ayah_id
+           JOIN roots r ON r.id=s.root_id
+           WHERE s.root_id <> m.root_id
+           UNION ALL
+           SELECT 'exception' AS source, r.root, e.word_ayah_id, e.root_id, m.root_id
+           FROM root_sense_exceptions e
+           JOIN word_morphology m ON m.word_ayah_id=e.word_ayah_id
+           JOIN roots r ON r.id=e.root_id
+           WHERE e.root_id <> m.root_id
+           ORDER BY 1, 2, 3
+           LIMIT 20"""
+    ).fetchall()
     fp_now = root_fingerprint(con)
     fp_saved = load_saved_fingerprint()
 
@@ -83,11 +118,21 @@ def main():
         "root_ai_summary_fingerprint": fp_now,
         "fingerprint_matches_saved": fp_now == fp_saved,
         "db_bytes": DB.stat().st_size,
+        "consistency": {
+            "sense_exception_overlap": len(overlap_sense_exception),
+            "ayah_id_mismatch": len(ayah_id_mismatch),
+            "root_id_mismatch": len(root_id_mismatch),
+        },
+        "consistency_samples": {
+            "sense_exception_overlap": [tuple(x) for x in overlap_sense_exception[:5]],
+            "ayah_id_mismatch": [tuple(x) for x in ayah_id_mismatch[:5]],
+            "root_id_mismatch": [tuple(x) for x in root_id_mismatch[:5]],
+        },
     }
     backups = sorted(BACKUPS.glob("quran_words.pre-contextual-senses-*.db"))
     if backups:
-        report["baseline_backup_bytes"] = backups[-1].stat().st_size
-        report["db_growth_bytes"] = DB.stat().st_size - backups[-1].stat().st_size
+        report["baseline_backup_bytes"] = backups[0].stat().st_size
+        report["db_growth_bytes"] = DB.stat().st_size - backups[0].stat().st_size
     if as_json:
         print(json.dumps(report, ensure_ascii=False, indent=1))
     else:
@@ -100,6 +145,7 @@ def main():
         print("foreign_key_check", report["foreign_key_check"])
         print("fingerprint_matches_saved", report["fingerprint_matches_saved"])
         print("db_bytes", report["db_bytes"], "growth_bytes", report.get("db_growth_bytes"))
+        print("consistency", report["consistency"])
     con.close()
     return 0
 

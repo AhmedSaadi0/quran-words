@@ -71,58 +71,58 @@ data/quran_words.db.bak-2026-11-10.sha256
 quran_words.db
 reports/
 w_report/
-scripts/*.py.bak
-scripts/root_overrides.json
-scripts/add_tafsir_to_archive.py
-scripts/apply_audited_payload.py
-scripts/apply_pilot_payload.py
-scripts/apply_root_corrections.py
-scripts/apply_targeted_fix.py
-scripts/audit_root_quality.py
-scripts/audit_root_summaries.py
-scripts/build_batch_longcat_1_3.py
-scripts/build_evidence_bundle.py
-scripts/build_ibn_ashur_db.py
-scripts/build_missing_archives.py
-scripts/build_review_bundles.py
-scripts/build_umda_index.py
-scripts/clean_maqayis.py
-scripts/clean_non_arabic.py
-scripts/clean_pages.py
-scripts/clean_shamela.py
-scripts/clean_source.py
-scripts/collect_root_sources.py
-scripts/digest_root.py
-scripts/dump_root_arabic.py
-scripts/dump_root_archive.py
-scripts/dump_root_brief.py
-scripts/dump_tafsir.py
-scripts/extract_raghib_contrasts.py
-scripts/fetch_ibn_ashur_tafsir.py
-scripts/fetch_ketabonline.py
-scripts/fetch_shamela.py
-scripts/fetch_shamela_roots.py
-scripts/find_source_entries.py
-scripts/fix_lemmas.py
-scripts/gate_root.py
-scripts/gate_rules.py
-scripts/grep_source.py
-scripts/lane_filter.py
-scripts/longcat_payloads.py
-scripts/migrate_leeds_level2.py
-scripts/pilot_digest.py
-scripts/plan_fix_types.py
-scripts/purity_wave_prep.py
-scripts/rank_roots.py
-scripts/reconcile_morphology_leeds.py
-scripts/relabel_roots.py
-scripts/repair_sources_phase1.py
-scripts/resolve_roots.py
-scripts/save_for_review.py
-scripts/scan_artifacts.py
-scripts/scan_furuq.py
-scripts/test_gate_regressions.py
-scripts/verify_commit_batch.py
+# scripts/*.py.bak
+# scripts/root_overrides.json
+# scripts/add_tafsir_to_archive.py
+# scripts/apply_audited_payload.py
+# scripts/apply_pilot_payload.py
+# scripts/apply_root_corrections.py
+# scripts/apply_targeted_fix.py
+# scripts/audit_root_quality.py
+# scripts/audit_root_summaries.py
+# scripts/build_batch_longcat_1_3.py
+# scripts/build_evidence_bundle.py
+# scripts/build_ibn_ashur_db.py
+# scripts/build_missing_archives.py
+# scripts/build_review_bundles.py
+# scripts/build_umda_index.py
+# scripts/clean_maqayis.py
+# scripts/clean_non_arabic.py
+# scripts/clean_pages.py
+# scripts/clean_shamela.py
+# scripts/clean_source.py
+# scripts/collect_root_sources.py
+# scripts/digest_root.py
+# scripts/dump_root_arabic.py
+# scripts/dump_root_archive.py
+# scripts/dump_root_brief.py
+# scripts/dump_tafsir.py
+# scripts/extract_raghib_contrasts.py
+# scripts/fetch_ibn_ashur_tafsir.py
+# scripts/fetch_ketabonline.py
+# scripts/fetch_shamela.py
+# scripts/fetch_shamela_roots.py
+# scripts/find_source_entries.py
+# scripts/fix_lemmas.py
+# scripts/gate_root.py
+# scripts/gate_rules.py
+# scripts/grep_source.py
+# scripts/lane_filter.py
+# scripts/longcat_payloads.py
+# scripts/migrate_leeds_level2.py
+# scripts/pilot_digest.py
+# scripts/plan_fix_types.py
+# scripts/purity_wave_prep.py
+# scripts/rank_roots.py
+# scripts/reconcile_morphology_leeds.py
+# scripts/relabel_roots.py
+# scripts/repair_sources_phase1.py
+# scripts/resolve_roots.py
+# scripts/save_for_review.py
+# scripts/scan_artifacts.py
+# scripts/scan_furuq.py
+# scripts/test_gate_regressions.py
+# scripts/verify_commit_batch.py
 
 # Contextual sense working files (generated during experiments)
 data/sense_work/

@@ -75,7 +75,7 @@ def normalize_preserve_len(t: str) -> str:
             out.append("ي")
         elif ch == "ة":
             out.append("ه")
-        elif ("\u0621" <= ch <= "\u064A") or ch.isdigit():
+        elif ("\u0621" <= ch <= "\u064a") or ch.isdigit():
             out.append(ch)
         else:
             out.append(" ")
@@ -94,7 +94,7 @@ def normalize_with_map(t: str):
             ch = "ي"
         elif ch == "ة":
             ch = "ه"
-        if ("\u0621" <= ch <= "\u064A") or ch.isdigit():
+        if ("\u0621" <= ch <= "\u064a") or ch.isdigit():
             out.append(ch)
         else:
             out.append(" ")
@@ -133,13 +133,17 @@ def save_fingerprint(con: sqlite3.Connection, note: str = "") -> str:
     BACKUPS.mkdir(parents=True, exist_ok=True)
     fp = root_fingerprint(con)
     payload = {"root_ai_summary_sha256": fp, "note": note}
-    FINGERPRINT_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+    FINGERPRINT_FILE.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
     return fp
 
 
 def load_saved_fingerprint() -> str | None:
     try:
-        return json.loads(FINGERPRINT_FILE.read_text(encoding="utf-8"))["root_ai_summary_sha256"]
+        return json.loads(FINGERPRINT_FILE.read_text(encoding="utf-8"))[
+            "root_ai_summary_sha256"
+        ]
     except Exception:
         return None
 
@@ -170,7 +174,9 @@ def parse_ayah_ref(ref: str, by_norm: dict):
         if not m:
             return None
         source, name, num = "", m.group(1).strip(), int(m.group(2))
-    rec = by_norm.get(normalize_ar(name)) or by_norm.get(normalize_ar(name.replace(" ", "")))
+    rec = by_norm.get(normalize_ar(name)) or by_norm.get(
+        normalize_ar(name.replace(" ", ""))
+    )
     if not rec:
         return None
     valid = 1 <= num <= rec["ayah_count"]
@@ -211,9 +217,6 @@ def origin_info(hissi: str):
 
     def detect(text):
         n = normalize_ar(text)
-        m = re.search(r"(اصلان|اصلين)", n)
-        if m:
-            return 2, m.group(1)
         for cnt, num_form in NUM_WORD_FORMS.items():
             if cnt == 2:
                 continue
@@ -223,16 +226,29 @@ def origin_info(hissi: str):
             m = pat.search(n)
             if m:
                 return cnt, m.group(1)
+        m = re.search(r"(?<![\u0621-\u064a])(اصلان|اصلين)(?![\u0621-\u064a])", n)
+        if m:
+            return 2, m.group(1)
         if "اصل واحد" in n:
             return 1, "اصل واحد"
         return None, None
 
     cnt, phrase = detect(first_line)
     if cnt is not None:
-        return {"basis": "hissi_explicit", "count": cnt, "phrase": phrase, "first_line": first_line}
+        return {
+            "basis": "hissi_explicit",
+            "count": cnt,
+            "phrase": phrase,
+            "first_line": first_line,
+        }
     cnt, phrase = detect(hissi)
     if cnt is not None:
-        return {"basis": "hissi_other", "count": cnt, "phrase": phrase, "first_line": first_line}
+        return {
+            "basis": "hissi_other",
+            "count": cnt,
+            "phrase": phrase,
+            "first_line": first_line,
+        }
     nh = normalize_ar(hissi)
     for phrase in NON_ANALOGICAL_PHRASES:
         if normalize_ar(phrase) in nh:
@@ -242,7 +258,12 @@ def origin_info(hissi: str):
                 "phrase": phrase,
                 "first_line": first_line,
             }
-    return {"basis": "audited_inference", "count": None, "phrase": None, "first_line": first_line}
+    return {
+        "basis": "audited_inference",
+        "count": None,
+        "phrase": None,
+        "first_line": first_line,
+    }
 
 
 def load_archive(root: str):
@@ -294,7 +315,11 @@ def archive_has_source(citation: str, archive, hissi_refs: list[str]) -> bool:
     if not archive:
         return False
     src = archive.get("sources", {})
-    books = [normalize_ar(e.get("book_name") or "") for e in (src.get("root_meanings") or []) if isinstance(e, dict)]
+    books = [
+        normalize_ar(e.get("book_name") or "")
+        for e in (src.get("root_meanings") or [])
+        if isinstance(e, dict)
+    ]
     if "مقاييس" in hn:
         return bool((src.get("maqayis") or {}).get("entries"))
     if "فروق" in hn:
@@ -306,19 +331,29 @@ def archive_has_source(citation: str, archive, hissi_refs: list[str]) -> bool:
 
 
 def has_source_material_dev(citation: str, archive) -> bool:
-    """وجود مادة للمصادر في development: المفردات/الفروق/المقاييس."""
+    """وجود مادة أصلية للمصدر في أرشيف الجذر لأي موضع في development."""
     if not archive:
         return False
     src = archive.get("sources", {})
-    cn = normalize_ar(citation)
+    cn = normalize_ar((citation or "").split(":", 1)[0].strip())
     if "مقاييس" in cn:
         return bool((src.get("maqayis") or {}).get("entries"))
     if "فروق" in cn:
         return bool(src.get("furuq"))
-    if "مفردات" in cn:
-        books = [normalize_ar(e.get("book_name") or "") for e in (src.get("root_meanings") or []) if isinstance(e, dict)]
-        return any("المفردات" in b for b in books)
-    return False
+    books = [
+        normalize_ar(e.get("book_name") or "")
+        for e in (src.get("root_meanings") or [])
+        if isinstance(e, dict)
+    ]
+    if not books:
+        return False
+    for key, hint in HISSI_BOOK_HINTS.items():
+        nk = normalize_ar(key)
+        if nk == cn:
+            hint_n = normalize_ar(hint)
+            if any(hint_n in b for b in books):
+                return True
+    return any(cn and cn in b for b in books)
 
 
 def parse_refs(raw):
@@ -357,7 +392,11 @@ def root_occurrences(con: sqlite3.Connection, root_id: int):
 
 def resolve_root(con: sqlite3.Connection, root_arg: str):
     if str(root_arg).isdigit():
-        row = con.execute("SELECT id, root FROM roots WHERE id=?", (int(root_arg),)).fetchone()
+        row = con.execute(
+            "SELECT id, root FROM roots WHERE id=?", (int(root_arg),)
+        ).fetchone()
     else:
-        row = con.execute("SELECT id, root FROM roots WHERE root=?", (root_arg,)).fetchone()
+        row = con.execute(
+            "SELECT id, root FROM roots WHERE root=?", (root_arg,)
+        ).fetchone()
     return (row["id"], row["root"]) if row else (None, None)

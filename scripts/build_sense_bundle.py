@@ -7,8 +7,10 @@
 - المواضع كاملة بـ word_ayah_id (المفتاح القانوني) مع الآية والكلمة والصرف
 - hissi/tatawwur/furuq من root_ai_summary (قراءة فقط) + معلومات عدد الأصول
 - مقتطفات ابن عاشور للآيات ذات الصلة (نوافذ ±400 حرف، سقف 1200)
-- مواد الأرشيف: المفردات، المقاييس، الفروق، وأسماء كتب root_meanings
+- مواد الأرشيف: `lexicons` (نصوص كتب root_meanings كاملة: العين، الصحاح، المحكم،
+  اللسان، التاج، أساس البلاغة، المفردات، معجم لين...)، والمقاييس والفروق كاملة، وأسماء الكتب
 """
+
 import json
 import re
 import sys
@@ -34,7 +36,13 @@ HEAD_FALLBACK = 800
 
 def strip_ar(t: str) -> str:
     t = re.sub(r"[\u064B-\u0652\u0670\u0640]", "", t or "")
-    return t.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا").replace("ى", "ي")
+    return (
+        t.replace("أ", "ا")
+        .replace("إ", "ا")
+        .replace("آ", "ا")
+        .replace("ى", "ي")
+        .replace("ة", "ه")
+    )
 
 
 def make_terms(occ_rows, root):
@@ -68,7 +76,12 @@ def tafsir_excerpt(text: str, terms: list[str]):
             orig_a = positions[idx]
             orig_b = positions[idx + len(term) - 1] + 1
             hits.append(idx)
-            spans.append((max(0, orig_a - WINDOW_RADIUS), min(len(original), orig_b + WINDOW_RADIUS)))
+            spans.append(
+                (
+                    max(0, orig_a - WINDOW_RADIUS),
+                    min(len(original), orig_b + WINDOW_RADIUS),
+                )
+            )
             start = idx + len(term)
         if len(hits) >= 2:
             break
@@ -138,7 +151,12 @@ def main():
                     "tafsir_chars": chars,
                 }
             else:
-                entry = {"chars_full": 0, "tafsir_excerpt": "", "tafsir_method": "missing", "tafsir_chars": 0}
+                entry = {
+                    "chars_full": 0,
+                    "tafsir_excerpt": "",
+                    "tafsir_method": "missing",
+                    "tafsir_chars": 0,
+                }
             tafsir_cache[key] = entry
         if key not in ayat:
             ayat[key] = {
@@ -165,24 +183,30 @@ def main():
 
     archive = load_archive(root)
     arc_src = (archive or {}).get("sources", {})
+    lexicons = [
+        {
+            "book_name": e.get("book_name"),
+            "definition": e.get("definition") or "",
+        }
+        for e in (arc_src.get("root_meanings") or [])
+        if isinstance(e, dict)
+    ]
     mufradat = None
-    for e in arc_src.get("root_meanings") or []:
-        if isinstance(e, dict) and "المفردات" in (e.get("book_name") or ""):
-            mufradat = {"book_name": e.get("book_name"), "definition": (e.get("definition") or "")[:8000]}
+    for e in lexicons:
+        if "المفردات" in (e.get("book_name") or ""):
+            mufradat = e
             break
     furuq = [
-        {"title": e.get("title"), "text": (e.get("text") or "")[:2000]}
+        {"title": e.get("title"), "text": e.get("text") or ""}
         for e in (arc_src.get("furuq") or [])
         if isinstance(e, dict)
     ]
     maqayis = [
-        {"title": e.get("title"), "text": (e.get("text") or "")[:3000]}
+        {"title": e.get("title"), "text": e.get("text") or ""}
         for e in ((arc_src.get("maqayis") or {}).get("entries") or [])
         if isinstance(e, dict)
     ]
-    archive_books = [
-        e.get("book_name") for e in (arc_src.get("root_meanings") or []) if isinstance(e, dict)
-    ]
+    archive_books = [e.get("book_name") for e in lexicons]
 
     bundle = {
         "root": root,
@@ -216,20 +240,31 @@ def main():
         "archive": {
             "found": bool(archive),
             "books": archive_books,
+            "lexicons": lexicons,
             "mufradat": mufradat,
             "furuq": furuq,
             "maqayis": maqayis,
         },
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(bundle, ensure_ascii=False, indent=1), encoding="utf-8")
+    out_path.write_text(
+        json.dumps(bundle, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
     total_full = sum(a["chars_full"] for a in bundle["ayat"])
     total_ex = sum(a["tafsir_chars"] for a in bundle["ayat"])
     print(f"BUNDLE {out_path}")
-    print(f"root={root} root_id={rid} occurrences={len(occ)} ayat={len(bundle['ayat'])}")
-    print(f"origin_info={bundle['origin_info']['basis']} count={bundle['origin_info']['count']}")
+    print(
+        f"root={root} root_id={rid} occurrences={len(occ)} ayat={len(bundle['ayat'])}"
+    )
+    print(
+        f"origin_info={bundle['origin_info']['basis']} count={bundle['origin_info']['count']}"
+    )
     print(f"tafsir_full_chars={total_full} tafsir_excerpt_chars={total_ex}")
-    print(f"archive_found={bool(archive)} books={len(archive_books)} mufradat={bool(mufradat)} furuq={len(furuq)} maqayis={len(maqayis)}")
+    print(
+        f"archive_found={bool(archive)} books={len(archive_books)} "
+        f"lexicons_chars={sum(len(x['definition']) for x in lexicons)} "
+        f"mufradat={bool(mufradat)} furuq={len(furuq)} maqayis={len(maqayis)}"
+    )
     con.close()
     return 0
 

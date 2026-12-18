@@ -3,10 +3,11 @@
 
 الاستخدام: python3 scripts/build_sense_queue.py [--limit N] [--out path]
 
-- يرتب الجذور حسب occurrences (تنازلياً)
+- يرتب الجذور حسب DI (تنازلياً) ثم occurrences (تنازلياً)
 - يستبعد الجذور التي لها معاني مثبتة في root_senses
-- الجذور الكبيرة (>50 موضعاً) تُفرد وحدها، والصغيرة تُجمع في دفعات من 5
+- الصغيرة (≤10 مواضع) تُجمع في دفعات من 3، والمتوسطة (11–50) والكبيرة (>50) تُفرد وحدها
 """
+
 import csv
 import json
 import sys
@@ -32,18 +33,44 @@ def main():
                 occ = int(r.get("occurrences") or 0)
             except ValueError:
                 occ = 0
-            rows.append({"root": r["root"].strip(), "occurrences": occ, "rank": r.get("rank")})
+            try:
+                di = int(r.get("DI") or 0)
+            except ValueError:
+                di = 0
+            rows.append(
+                {
+                    "root": r["root"].strip(),
+                    "occurrences": occ,
+                    "DI": di,
+                    "rank": r.get("rank"),
+                }
+            )
     con = ro_connect()
-    done = {x[0] for x in con.execute("SELECT DISTINCT root_id FROM root_senses")}
-    done_roots = {
-        x[0] for x in con.execute("SELECT r.root FROM root_senses s JOIN roots r ON r.id=s.root_id")
+    done = {
+        x[0]
+        for x in con.execute(
+            "SELECT DISTINCT root_id FROM root_senses "
+            "UNION SELECT DISTINCT root_id FROM root_sense_exceptions"
+        )
     }
-    counts = {x[0]: x[1] for x in con.execute(
-        "SELECT r.root, COUNT(*) FROM word_morphology m JOIN roots r ON r.id=m.root_id GROUP BY r.root"
-    )}
+    done_roots = {
+        x[0]
+        for x in con.execute(
+            "SELECT r.root FROM root_senses s JOIN roots r ON r.id=s.root_id "
+            "UNION SELECT r.root FROM root_sense_exceptions e JOIN roots r ON r.id=e.root_id"
+        )
+    }
+    counts = {
+        x[0]: x[1]
+        for x in con.execute(
+            "SELECT r.root, COUNT(*) FROM word_morphology m JOIN roots r ON r.id=m.root_id GROUP BY r.root"
+        )
+    }
     con.close()
     rows = [r for r in rows if r["root"] not in done_roots]
-    rows.sort(key=lambda r: r["occurrences"], reverse=True)
+    for r in rows:
+        r["occurrences"] = counts.get(r["root"], 0)
+    rows.sort(key=lambda r: (-r["DI"], -r["occurrences"], r["root"]))
     if limit:
         rows = rows[:limit]
 
@@ -53,24 +80,46 @@ def main():
     def flush():
         nonlocal small
         if small:
-            batches.append({"size": len(small), "roots": small})
+            batches.append(
+                {
+                    "size": len(small),
+                    "roots": small,
+                    "kind": "small_group",
+                    "occurrences": sum(counts.get(x, 0) for x in small),
+                }
+            )
             small = []
 
     for r in rows:
-        actual = counts.get(r["root"], 0)
-        if actual > 50 or actual <= 10:
-            flush()
-            batches.append({"size": 1, "roots": [r["root"]], "kind": "single", "occurrences": actual})
-        else:
+        actual = r["occurrences"]
+        if actual <= 10:
             small.append(r["root"])
-            if len(small) >= 5:
+            if len(small) >= 3:
                 flush()
+            continue
+        flush()
+        batches.append(
+            {
+                "size": 1,
+                "roots": [r["root"]],
+                "kind": "large" if actual > 50 else "medium",
+                "occurrences": actual,
+                "DI": r["DI"],
+            }
+        )
     flush()
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({"total_batches": len(batches), "batches": batches}, ensure_ascii=False, indent=1), encoding="utf-8")
+    out.write_text(
+        json.dumps(
+            {"total_batches": len(batches), "batches": batches},
+            ensure_ascii=False,
+            indent=1,
+        ),
+        encoding="utf-8",
+    )
     print(f"QUEUE {out}")
     print(f"roots_pending={len(rows)} batches={len(batches)} done_roots={len(done)}")
-    print("first_batches", [b["roots"] for b in batches[:3]])
+    print("first_batches", [(b["roots"], b.get("DI")) for b in batches[:5]])
     return 0
 
 

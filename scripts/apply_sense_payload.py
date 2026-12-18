@@ -97,7 +97,11 @@ def main():
                     s.get("old_example"),
                     s["development"],
                     json.dumps(s["definition_refs"], ensure_ascii=False),
-                    json.dumps(s.get("example_refs") or [], ensure_ascii=False),
+                    (
+                        None
+                        if s.get("old_example") is None
+                        else json.dumps(s.get("example_refs") or [], ensure_ascii=False)
+                    ),
                     json.dumps(s["development_refs"], ensure_ascii=False),
                     s["origin_count"],
                     s.get("origin_no"),
