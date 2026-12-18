@@ -9,7 +9,7 @@
 | Document | Path |
 | --- | --- |
 | Frozen contract (15 endpoints) | [`../docs/plans/done/IMPLEMENTATION_PLAN.md`](../docs/plans/done/IMPLEMENTATION_PLAN.md) §A4 |
-| Architecture plan | [`../docs/WEBSITE_PLAN.md`](../docs/WEBSITE_PLAN.md) |
+| Architecture plan | [`../docs/done/WEBSITE_PLAN.md`](../docs/done/WEBSITE_PLAN.md) |
 | Operational detail | [`README.md`](README.md) |
 | Query ground truth | [`../examples/queries.sql`](../examples/queries.sql) |
 

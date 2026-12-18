@@ -130,7 +130,40 @@
 | model | TEXT | النموذج المستخدم |
 | generated_at | TEXT | تاريخ التوليد |
 
-> القواعد الكاملة والمعايير في [`ROOT_SUMMARY_METHODOLOGY_v3.0.md`](ROOT_SUMMARY_METHODOLOGY_v3.0.md).
+> القواعد الكاملة والمعايير في [`ROOT_SUMMARY_METHODOLOGY_v3.0.md`](done/ROOT_SUMMARY_METHODOLOGY_v3.0.md).
+
+### `root_senses` - المعاني السياقية للجذور
+| العمود | النوع | الوصف |
+|--------|-------|-------|
+| id | INTEGER | معرف المعنى |
+| root_id | INTEGER | FK -> roots |
+| sense_no | INTEGER | ترتيب المعنى داخل الجذر |
+| label | TEXT | اسم مختصر للمعنى السياقي |
+| definition | TEXT | التعريف الشامل للسياق (Markdown) |
+| old_example | TEXT | مثال عربي قديم موثق (قد يكون NULL) |
+| development | TEXT | عدد الأصول ومسار التطور (Markdown) |
+| definition_refs / example_refs / development_refs | TEXT (JSON) | مراجع كل كتلة (تطابق 1:1 لأقواس المتن) |
+| origin_count / origin_no / origin_label | INTEGER / INTEGER / TEXT | عدد الأصول ورقمها ووصفها من `hissi` |
+| origin_basis | TEXT | `hissi_explicit` / `hissi_other` / `audited_inference` |
+| model / generated_at | TEXT | توثيق التوليد والتدقيق |
+
+> المنهجية الكاملة في [`CONTEXTUAL_SENSE_METHODOLOGY_v1.0.md`](current/CONTEXTUAL_SENSE_METHODOLOGY_v1.0.md) و[`CONTEXTUAL_MEANING_PLAN.md`](plans/done/CONTEXTUAL_MEANING_PLAN.md).
+
+### `root_sense_ayat` - ربط المعاني السياقية بمواضع الآيات
+| العمود | النوع | الوصف |
+|--------|-------|-------|
+| sense_id | INTEGER | FK -> root_senses |
+| word_ayah_id | INTEGER UNIQUE | FK -> word_ayah (موضع الكلمة؛ المفتاح القانوني) |
+| ayah_id | INTEGER | FK -> ayat (لتجميع الآيات) |
+
+### `root_sense_exceptions` - المواضع غير المُسنَدة لمعنى
+| العمود | النوع | الوصف |
+|--------|-------|-------|
+| word_ayah_id | INTEGER PK | FK -> word_ayah |
+| root_id | INTEGER | FK -> roots |
+| reason | TEXT | `proper_name` / `loanword` / `morphology_anomaly` / `other` |
+| note | TEXT | تعليل إلزامي |
+| model / generated_at | TEXT | توثيق المدقق |
 
 ### `masadir` - المصادر
 | العمود | النوع | الوصف |
@@ -212,6 +245,9 @@
 | `root_meanings` | 9,966 |
 | `root_glosses` | 1,642 |
 | `root_ai_summary` | 1,642 |
+| `root_senses` | 21 (تجربة 5 جذور) |
+| `root_sense_ayat` | 2,403 (تجربة 5 جذور) |
+| `root_sense_exceptions` | 0 |
 | `masadir` | 5,273 |
 | `derivatives` | 20,127 |
 | `word_masdar` | 66,436 |
@@ -328,4 +364,4 @@ sqlite3 data/quran_words.db "PRAGMA integrity_check;"
 python scripts/verify_roots_final.py
 ```
 
-التفاصيل الكاملة لمعايير القبول في [`ROOT_SUMMARY_METHODOLOGY_v3.0.md`](ROOT_SUMMARY_METHODOLOGY_v3.0.md) §5.
+التفاصيل الكاملة لمعايير القبول في [`ROOT_SUMMARY_METHODOLOGY_v3.0.md`](done/ROOT_SUMMARY_METHODOLOGY_v3.0.md) §5.

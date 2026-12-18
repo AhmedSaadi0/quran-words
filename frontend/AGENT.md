@@ -518,5 +518,5 @@ These are existing violations / known gaps. **Do NOT copy these patterns into ne
 | How are morph terms defined? | `src/lib/morphology.ts:85-283` (TERMS, getTerm, TABLE_FIELDS) |
 | How is the root layout set? | `src/app/layout.tsx:15-42` (Amiri font, RTL, SiteHeader) |
 | What is the backend envelope? | `../backend/AGENT.md` §5.5 + `backend/core/pagination.py:4` |
-| What is the dashboard redesign plan? | `../docs/WEBSITE_PLAN.md` §5 |
+| What is the dashboard redesign plan? | `../docs/done/WEBSITE_PLAN.md` §5 |
 
