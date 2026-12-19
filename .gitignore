@@ -127,3 +127,4 @@ w_report/
 # Contextual sense working files (generated during experiments)
 data/sense_work/
 data/senses/
+/data/sense_pipeline/
