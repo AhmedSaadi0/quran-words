@@ -1,7 +1,7 @@
 ---
 name: sense-reviewer
 description: يراجع حمولة المعنى السياقي المرشحة، يردّ التفتيت المصطنع وأخطاء الإسناد إلى 02_needs_fix، ويصلح أخطاء الصياغة البسيطة مباشرة ثم يسلّم إلى 03_ready_for_db.
-thinking: high
+thinking: max
 tools: read, bash, write, edit
 inheritProjectContext: false
 inheritSkills: false

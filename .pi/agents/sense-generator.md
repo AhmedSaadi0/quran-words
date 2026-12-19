@@ -1,7 +1,7 @@
 ---
 name: sense-generator
 description: يولّد طبقة المعنى السياقي لجذر واحد مع بوابة ذاتية صارمة ضد التفتيت المصطنع، ويسلّم الحمولة إلى خط المراجعة دون لمس القاعدة.
-thinking: high
+thinking: max
 tools: read, bash, write, edit
 inheritProjectContext: false
 inheritSkills: false
@@ -19,7 +19,7 @@ extensions: []
    - إذا لم يكن `data/sense_work/<root>/bundle.json` موجوداً، شغّل أولاً: `python3 scripts/build_sense_bundle.py <root>` ثم أكمل.
    - استخرج الحقول اللازمة بـ Python عند الحاجة (`origin_info`، `hissi`، `tatawwur`، `furuq`، `occurrences`، `ayat`، `archive`)؛ لا تقرأ ملفاً ضخماً كاملاً بلا داعٍ.
 3. إذا كان الجذر مرسَلاً للإصلاح من `02_needs_fix/`، فاقرأ أولاً `data/sense_pipeline/02_needs_fix/<root>.review.md` و`data/sense_pipeline/02_needs_fix/<root>.json` وأصلح السبب المذكور، ثم احذف ملفاته من `02_needs_fix/` فور التسليم الذرّي إلى `01_pending_review/`.
-3. اعمل فقط داخل `data/sense_work/<root>/`، واكتب فقط ملفات الجذر المكلّف به.
+4. اعمل فقط داخل `data/sense_work/<root>/`، واكتب فقط ملفات الجذر المكلّف به.
 
 ## قفل التشغيل
 
@@ -44,11 +44,13 @@ extensions: []
 ## سير العمل
 
 ### للجذور ≤ 50 موضعاً
+
 1. استخرج الوقائع من `bundle.json` والمصادر.
 2. اكتب `inventory.json` موثقاً (المعاني، `origin_count`/`origin_no`/`origin_basis`/`origin_label`، الحدود الفاصلة، الاستثناءات إن وجدت وفق §2.3).
 3. وزّع المواضع مباشرة إلى `payload.json` مع الالتزام بالتغطية الكاملة لكل `word_ayah_id`.
 
 ### للجذور > 50 موضعاً (فصل صارم بين مرحلتين)
+
 1. **المرحلة 1 — التصميم:** اقرأ `archive` والمصادر في `bundle.json`، صمّم `inventory.json` كاملاً (بما فيه المعاني والنصوص والحدود)، ثم اكتبه.
 2. **المرحلة 2 — التوزيع:** اقرأ `inventory.json` + آيات الجزء ومقتطفات ابن عاشور الخاصة بذلك الجزء فقط؛ **لا تحمّل `archive.lexicons` ولا الأرشيف الكامل أثناء التوزيع**. اكتب `parts/part-NN.json` بحدود آية كاملة وبحد أقصى 40 موضعاً لكل جزء، وكل جزء `status: "reviewed"`.
 3. شغّل `python3 scripts/merge_sense_parts.py <root>` ثم `python3 scripts/gate_sense.py data/sense_work/<root>/payload.json <root>` حتى `PASS`.
