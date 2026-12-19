@@ -64,7 +64,60 @@ WARN_PREFIXES = (
     "SCHOLAR-DUMP-IN-DEV",
     "TOO-MANY-SENSES-REVIEW",
     "INCONSISTENT-ORIGIN-OPENING",
+    "ORIGIN-GRAMMAR-CASE",
 )
+
+OFFICIAL_BOOK_NAMES = (
+    "المقاييس",
+    "المفردات",
+    "الفروق",
+    "أساس البلاغة",
+    "اللسان",
+    "الصحاح",
+    "العين",
+    "المحكم",
+    "التاج",
+    "معجم لين",
+)
+OFFICIAL_BOOK_NAMES_NORM = {normalize_ar(x) for x in OFFICIAL_BOOK_NAMES}
+TAFSIR_REF_PREFIX = normalize_ar("التحرير والتنوير")
+
+
+def _is_tafsir_ref(ref):
+    return normalize_ar((ref or "").strip()).startswith(TAFSIR_REF_PREFIX)
+
+
+def _book_head(ref):
+    cite = (ref or "").strip()
+    if ":" in cite and not _is_tafsir_ref(cite):
+        return cite.split(":", 1)[0].strip()
+    return cite
+
+
+def _is_official_book(ref):
+    return normalize_ar(_book_head(ref)) in OFFICIAL_BOOK_NAMES_NORM
+
+
+def origin_grammar_case_warning(development):
+    """تحذير غير مانع لضبط الإعراب بعد «يدل على» أو بعد «:» قبل مطلع الأصل."""
+    opening = (development or "")[:250]
+    d = r"[\u064B-\u0652]*"
+    patterns = (
+        (rf"ي{d}د{d}ل{d}\s+ع{d}ل{d}ى?{d}\s+\*\*([^*]+)\*\*", ("ُ", "ٌ")),
+        (r":\s*\*\*([^*]+)\*\*", ("ِ", "ٍ")),
+    )
+    for pattern, endings in patterns:
+        for match in re.finditer(pattern, opening):
+            inner = (match.group(1) or "").strip()
+            words = inner.split()
+            if not words:
+                continue
+            first = words[0].strip("\"'»«()[]{}،,.:؛;!؟?")
+            # قد تتأخر الشدّة أو السكون عن حركة الإعراب في الترتيب اليونيكودي
+            first = first.rstrip("ّْٰـ")
+            if first.endswith(endings):
+                return True
+    return False
 
 # §3.2: يحظر اقتباس التعريفات والشروح المعجمية داخل «...»
 BANNED_QUOTE_DEF_MARKERS = [
@@ -521,6 +574,8 @@ def _development_checks(definition, development, flags, warnings):
             flags.append(flag)
     if _definition_echo(definition, development) and "DEFINITION-ECHO" not in warnings:
         warnings.append("DEFINITION-ECHO")
+    if origin_grammar_case_warning(development) and "ORIGIN-GRAMMAR-CASE" not in warnings:
+        warnings.append("ORIGIN-GRAMMAR-CASE")
     for w in development_style_warnings(development):
         if w not in warnings:
             warnings.append(w)
@@ -731,6 +786,8 @@ def gate_payload(payload, root, con=None, verbose=False):
                     )
 
             for r in def_refs + ex_refs:
+                if not _is_tafsir_ref(r) and not _is_official_book(r):
+                    add(f"{tag}:BAD-BOOK-NAME:{r}")
                 if normalize_ar(r) not in hissi_refs_norm:
                     add(f"{tag}:SOURCE-NOT-IN-HISSI:{r}")
                 elif not archive_has_source(r, archive, hissi_refs):
@@ -782,6 +839,9 @@ def gate_payload(payload, root, con=None, verbose=False):
                 rn = normalize_ar(r)
                 parsed = parse_ayah_ref(r, by_norm)
                 if parsed is None:
+                    if not _is_tafsir_ref(r) and not _is_official_book(r):
+                        add(f"{tag}:BAD-DEVELOPMENT-REF:{r}")
+                        continue
                     if has_source_material_dev(r, archive):
                         continue
                     if rn in known_dev_sources:

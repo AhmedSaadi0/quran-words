@@ -1011,6 +1011,49 @@ class GateOriginTests(unittest.TestCase):
             any("FABRICATED-ARCHIVE-REF:الفروق" in f for f in flags), msg=flags
         )
 
+    def test_rejects_typo_book_name_in_refs(self):
+        root = "سبب"
+        bad_def = BASELINE_DEF + " [الصحاج]"
+        dev = (
+            "للمادة عند ابن فارس أصلٌ واحدٌ: **الحبل والوصلة**، وهذا المعنى من الأصل "
+            "الأول، وقد جاء في الاستعمال العربي على الوجه المذكور. [الصحاج]"
+        )
+        payload = make_payload(
+            root,
+            {
+                "definition": bad_def,
+                "definition_refs": ["الصحاج"],
+                "old_example": (
+                    "قول الشاعر: «حبلٌ واصلٌ بيننا * لا ينفصم» — أي عهد موصول. "
+                    "[الصحاج]"
+                ),
+                "example_refs": ["الصحاج"],
+                "development": dev,
+            },
+        )
+        flags, _ = gate_payload(payload, root)
+        self.assertTrue(
+            any("BAD-BOOK-NAME" in f and "الصحاج" in f for f in flags), msg=flags
+        )
+        self.assertTrue(
+            any("BAD-DEVELOPMENT-REF" in f and "الصحاج" in f for f in flags),
+            msg=flags,
+        )
+
+    def test_origin_grammar_case_warning_is_non_blocking(self):
+        root = "سبب"
+        cases = (
+            "للمادة عند ابن فارس أصلٌ واحدٌ يدل على **خُرُوجُ** الشيء، ثم جرى في "
+            "كلام العرب على المعنى المذكور في هذا الموضع من البيان.",
+            "للمادة عند ابن فارس أصلٌ واحدٌ: **ضَمِّ** شيءٍ إلى شيءٍ، ثم جرى في "
+            "كلام العرب على المعنى المذكور في هذا الموضع من البيان.",
+        )
+        for dev in cases:
+            payload = make_payload(root, {"development": dev})
+            flags, warnings = gate_payload(payload, root)
+            self.assertIn("ORIGIN-GRAMMAR-CASE", warnings, msg=dev)
+            self.assertNotIn("ORIGIN-GRAMMAR-CASE", blocking(flags), msg=dev)
+
     def test_too_many_senses_warns_review(self):
         root = "سبب"
         base = make_payload(root)
