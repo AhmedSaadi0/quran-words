@@ -9,6 +9,7 @@ import json
 import re
 import sys
 from datetime import date
+from difflib import SequenceMatcher
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -65,6 +66,7 @@ WARN_PREFIXES = (
     "TOO-MANY-SENSES-REVIEW",
     "INCONSISTENT-ORIGIN-OPENING",
     "ORIGIN-GRAMMAR-CASE",
+    "SELF-ECHO-IN-DEV",
 )
 
 OFFICIAL_BOOK_NAMES = (
@@ -370,18 +372,32 @@ def unattributed_ancient_poet_flags(old_example, archive_quotes, hissi_quote):
 
 
 def maqayis_origin_quote_flags(development, archive):
-    """يتحقق أن أي اقتباس «...» في مطلع development قرب ابن فارس/المقاييس وارد في archive.maqayis."""
-    opening = (development or "")[:220]
-    nop = normalize_ar(opening)
-    if "ابن فارس" not in nop and "المقاييس" not in nop:
+    """يتحقق أن أي اقتباس «...» منسوب لابن فارس/المقاييس في أول 450 حرفاً
+    أو عند جملة ابن فارس وارد في archive.maqayis."""
+    dev = development or ""
+    matches = list(re.finditer(r"«([^»]+)»", dev))
+    if not matches:
         return []
-    # يُفحص الاقتباس الواقع في جملة نسبة الأصل (قبل إحالة [المقاييس])،
-    # لا الصيغ الصرفية القصيرة الواردة بعد إحالة الأصل.
-    if "[المقاييس]" in opening:
-        opening = opening.split("[المقاييس]", 1)[0]
-    quotes = re.findall(r"«([^»]+)»", opening)
-    if not quotes:
-        return []
+
+    def _near_ibn_faris(m):
+        before = dev[max(0, m.start() - 200) : m.start()]
+        seg = re.split(r"[.!?؟\n]", before)[-1]
+        nseg = normalize_ar(seg)
+        verbs = ("قال", "بقول", "قوله", "نص", "ذكر", "عبارة", "صدر", "صدّر", "حكي")
+        return "ابن فارس" in nseg and any(v in nseg for v in verbs)
+
+    def _attributed(m):
+        # إحالة [المقاييس] ملحقة مباشرة بالاقتباس
+        tail = dev[m.end() : m.end() + 30]
+        if re.match(r"^[\s،,:؛\-]*\[\s*المقاييس\s*\]", tail):
+            return True
+        # أو نسبة صريحة لابن فارس في الجملة/العبارة السابقة للاقتباس
+        before = dev[max(0, m.start() - 160) : m.start()]
+        seg = re.split(r"[.!?؟\n]", before)[-1]
+        nseg = normalize_ar(seg)
+        verbs = ("قال", "بقول", "قوله", "نص", "ذكر", "عبارة", "صدر", "صدّر", "حكي")
+        return "ابن فارس" in nseg and any(v in nseg for v in verbs)
+
     src = ((archive or {}).get("sources") or {}) if isinstance(archive, dict) else {}
     entries = ((src.get("maqayis") or {}).get("entries") or [])
     maqayis_norm = " ".join(
@@ -389,8 +405,12 @@ def maqayis_origin_quote_flags(development, archive):
         for e in entries
         if isinstance(e, dict)
     )
-    for q in quotes:
-        nq = normalize_quote((q or "").replace("**", ""))
+    for m in matches:
+        if m.start() >= 450 and not _near_ibn_faris(m):
+            continue
+        if not _attributed(m):
+            continue
+        nq = normalize_quote((m.group(1) or "").replace("**", ""))
         if not nq:
             continue
         if not maqayis_norm or nq not in maqayis_norm:
@@ -404,6 +424,103 @@ def _strip_quoted_contexts(text: str) -> str:
     t = re.sub(r"«[^«»]*»", " ", t)
     t = re.sub(r"﴿[^﴿﴾]*﴾", " ", t)
     return t
+
+
+_DEV_STOPWORDS_RAW = """
+من في علي الي عن أن إن ما لا ثم و أو أم بل لكن قد كان كانت يكون تكون هذا هذه ذلك تلك
+الذي التي الذين هو هي هم هن به بها له لها مع عند كما أيضا حتى إذا إذ حيث كي لن لم لما
+وهو وهي ومن وفي وعلي الي يا أيها أيتها كل بعض غير بين ماذا متى أين كيف لماذا كذلك هناك هنا
+هنالك إنما كأن لكنه لكنها فهو فهي فمن ففي فما وقد فكان فكانت وكذلك أيضا ولا وما وإن وأن
+لأنه لأنها بأن بأنه بما لما اليه ذا ذي أولئك هؤلاء ايضا حتي اذا اذ انه انها لكي فقد
+ومما مما فيما بما ذات لدي منذ خلال حول دون سوي سواء بيد امام خلف فوق تحت قبل بعد حين
+وقت يوم ربما لعل ليس لست لسنا لستم لسن الا اما انهم اننا انكم انتم نعم بلي اجل
+عند عليه عليها فيها فيه منها منه بهما لهما منهم منهما أنفسهم نفسه نفسها وذلك وتلك وهذا
+وهذه والذين واللذين اللذين
+"""
+_DEV_STOPWORDS = {normalize_ar(w) for w in _DEV_STOPWORDS_RAW.split()}
+_DEV_ATTRIBUTION_RE = re.compile(
+    r"وهذا المعني (?:من|متفرع عن|متفرع من|مشتق من|مشتق من ذلك|من صريح|راجع الي|مبني علي) "
+    r"(?:ذلك )?الاصل(?: (?:الاول|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع|العاشر))?"
+)
+
+
+def _dev_is_stop(word: str) -> bool:
+    if word in _DEV_STOPWORDS:
+        return True
+    if len(word) > 3 and word[0] in "وفبل" and word[1:] in _DEV_STOPWORDS:
+        return True
+    return False
+
+
+def self_echo_in_dev_warning(development: str) -> bool:
+    """تحذير غير مانع: تكرار 4 كلمات متصلة أو تقارب جملتين داخل development."""
+    raw = development or ""
+    # يُستثنى اسم الأصل المبرز في أول صدر الفقرة من مقارنة التكرار
+    t = re.sub(r"\*\*[^*]+\*\*", " ", raw, count=1)
+    t = t.replace("**", " ").replace("«", " ").replace("»", " ")
+    t = re.sub(r"\[[^\]]*\]", " ", t)
+    t = normalize_ar(t)
+    t = _DEV_ATTRIBUTION_RE.sub(" ", t)
+    t = re.sub(r"(?:للمادة )?عند ابن فارس", " ", t)
+    t = t.replace("ابن فارس", " ")
+    sentences = []
+    for part in re.split(r"[.!؟?؛\n]+", t):
+        toks = re.findall(r"[\u0621-\u064a0-9]+", part)
+        if toks:
+            sentences.append(toks)
+
+    windows = []
+    for si, toks in enumerate(sentences):
+        for i in range(len(toks) - 3):
+            w = tuple(toks[i : i + 4])
+            content_n = sum(0 if _dev_is_stop(x) else 1 for x in w)
+            if content_n < 2:
+                continue
+            windows.append((si, i, w))
+
+    for a in range(len(windows)):
+        sia, pa, wa = windows[a]
+        for b in range(a + 1, len(windows)):
+            sib, pb, wb = windows[b]
+            if sia == sib and abs(pa - pb) < 4:
+                continue
+            if wa == wb:
+                return True
+            # تطابق 4 كلمات مع اختلاف كلمة واحدة في جملتين مختلفتين
+            if sia != sib:
+                diff = sum(1 for x, y in zip(wa, wb) if x != y)
+                shared_content = sum(
+                    1 for x, y in zip(wa, wb) if x == y and not _dev_is_stop(x)
+                )
+                if diff == 1 and shared_content >= 2:
+                    return True
+            # تقارب عالٍ على مستوى الكلمات
+            if sia != sib and SequenceMatcher(None, wa, wb).ratio() >= 0.75:
+                shared_content = sum(
+                    1 for x in set(wa) & set(wb) if not _dev_is_stop(x)
+                )
+                if shared_content >= 2:
+                    return True
+
+    # تقارب جملتين بنسبة عالية على مستوى كلمات المحتوى
+    units = []
+    for toks in sentences:
+        ct = [w for w in toks if not _dev_is_stop(w) and len(w) > 1]
+        if len(ct) >= 5:
+            units.append(ct)
+    for i in range(len(units)):
+        for j in range(i + 1, len(units)):
+            a, b = units[i], units[j]
+            sa, sb = set(a), set(b)
+            inter = sa & sb
+            if len(inter) < 4:
+                continue
+            jac = len(inter) / len(sa | sb) if (sa | sb) else 0
+            overlap = len(inter) / min(len(sa), len(sb)) if sa and sb else 0
+            seq = SequenceMatcher(None, a, b).ratio()
+            if seq >= 0.62 or jac >= 0.52 or overlap >= 0.75:
+                return True
+    return False
 
 
 def speculation_flags(development: str):
@@ -627,6 +744,8 @@ def _development_checks(definition, development, flags, warnings):
         warnings.append("DEFINITION-ECHO")
     if origin_grammar_case_warning(development) and "ORIGIN-GRAMMAR-CASE" not in warnings:
         warnings.append("ORIGIN-GRAMMAR-CASE")
+    if self_echo_in_dev_warning(development) and "SELF-ECHO-IN-DEV" not in warnings:
+        warnings.append("SELF-ECHO-IN-DEV")
     for w in development_style_warnings(development):
         if w not in warnings:
             warnings.append(w)

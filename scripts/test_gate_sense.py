@@ -1069,6 +1069,54 @@ class GateOriginTests(unittest.TestCase):
         self.assertIn("ORIGIN-QUOTE-NOT-IN-MAQAYIS", flags)
         self.assertIn("ORIGIN-QUOTE-NOT-IN-MAQAYIS", blocking(flags))
 
+    def test_maqayis_quote_accepted_in_later_ibn_faris_sentence(self):
+        filler = "ثم جرى اللفظ في كلام العرب على مجاوزة الأمر والعدول عنه. " * 10
+        good_dev = (
+            "للمادة عند ابن فارس أصل واحد: **الخروج** [المقاييس]. "
+            + filler
+            + "وقد غلب هذا التوظيف حتى صدّر ابن فارس المادة بقوله «الخروج عن الطاعة» [المقاييس]."
+        )
+        self.assertGreater(good_dev.index("«الخروج عن الطاعة»"), 450)
+        payload = make_payload("فسق", {"development": good_dev})
+        flags, _ = gate_payload(payload, "فسق")
+        self.assertNotIn("ORIGIN-QUOTE-NOT-IN-MAQAYIS", flags)
+
+        bad_dev = good_dev.replace("الخروج عن الطاعة", "الخروج عن العبادة")
+        payload = make_payload("فسق", {"development": bad_dev})
+        flags, _ = gate_payload(payload, "فسق")
+        self.assertIn("ORIGIN-QUOTE-NOT-IN-MAQAYIS", flags)
+
+    def test_short_morph_quote_after_citation_not_origin_quote(self):
+        dev = (
+            "للمادة عند ابن فارس أصل واحد: **الخروج** [المقاييس]. "
+            "وهذا المعنى من الأصل، ثم جاءت صيغة **التخوف** «تَخَوَّنَ» بالنون من التنقص."
+        )
+        payload = make_payload("فسق", {"development": dev})
+        flags, _ = gate_payload(payload, "فسق")
+        self.assertNotIn("ORIGIN-QUOTE-NOT-IN-MAQAYIS", flags)
+
+    def test_self_echo_in_dev_warns_on_repeated_phrase_not_clean_text(self):
+        root = "فسق"
+        dup_dev = (
+            "للمادة عند ابن فارس أصل واحد: **الخروج** [المقاييس]، "
+            "يقال فسقت الرطبة عن قشرها إذا خرجت. ثم قيل في الاستعمال مجازي "
+            "أصله خروج الرطبة عن قشرها."
+        )
+        payload = make_payload(root, {"development": dup_dev})
+        flags, warnings = gate_payload(payload, root)
+        self.assertIn("SELF-ECHO-IN-DEV", warnings)
+        self.assertNotIn("SELF-ECHO-IN-DEV", blocking(flags))
+
+        clean_dev = (
+            "للمادة عند ابن فارس أصل واحد: **الخروج** [المقاييس]، "
+            "يقال فسقت الرطبة عن قشرها إذا خرجت، وفسقت الركاب عن قصد السبيل "
+            "إذا حادت وجارت، ثم أُجري اللفظ على مجاوزة الأمر فقيل فسق عن أمر "
+            "ربه أي خرج عنه."
+        )
+        payload = make_payload(root, {"development": clean_dev})
+        flags, warnings = gate_payload(payload, root)
+        self.assertNotIn("SELF-ECHO-IN-DEV", warnings)
+
     def test_unattributed_ancient_poet_rejected(self):
         old_example = (
             "قول شاعر قديم: «ائتِ غلاماً كالفَنِيقِ ناشئاً * أَبلَجَ **فِسِّيقًا** "
