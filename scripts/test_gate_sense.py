@@ -1054,6 +1054,33 @@ class GateOriginTests(unittest.TestCase):
             self.assertIn("ORIGIN-GRAMMAR-CASE", warnings, msg=dev)
             self.assertNotIn("ORIGIN-GRAMMAR-CASE", blocking(flags), msg=dev)
 
+    def test_maqayis_origin_quote_must_match_archive(self):
+        good_dev = (
+            "قال ابن فارس في أصل **الخروج**: «الخروج عن الطاعة» [المقاييس]، "
+            "ثم فسقت الرطبة عن قشرها أي خرجت، فانتقل اللفظ إلى الخروج عن الأمر."
+        )
+        payload = make_payload("فسق", {"development": good_dev})
+        flags, _ = gate_payload(payload, "فسق")
+        self.assertNotIn("ORIGIN-QUOTE-NOT-IN-MAQAYIS", flags)
+
+        bad_dev = good_dev.replace("الخروج عن الطاعة", "الخروج عن العبادة")
+        payload = make_payload("فسق", {"development": bad_dev})
+        flags, _ = gate_payload(payload, "فسق")
+        self.assertIn("ORIGIN-QUOTE-NOT-IN-MAQAYIS", flags)
+        self.assertIn("ORIGIN-QUOTE-NOT-IN-MAQAYIS", blocking(flags))
+
+    def test_unattributed_ancient_poet_rejected(self):
+        old_example = (
+            "قول شاعر قديم: «ائتِ غلاماً كالفَنِيقِ ناشئاً * أَبلَجَ **فِسِّيقًا** "
+            "كذوباً خاطئاً» — أي غلاماً بالغاً في الفسق [العين]."
+        )
+        payload = make_payload(
+            "فسق", {"old_example": old_example, "example_refs": ["العين"]}
+        )
+        flags, _ = gate_payload(payload, "فسق")
+        self.assertIn("UNATTRIBUTED-ANCIENT-POET:شاعر قديم", flags)
+        self.assertIn("UNATTRIBUTED-ANCIENT-POET:شاعر قديم", blocking(flags))
+
     def test_too_many_senses_warns_review(self):
         root = "سبب"
         base = make_payload(root)

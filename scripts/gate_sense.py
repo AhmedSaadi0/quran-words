@@ -132,6 +132,8 @@ BANNED_QUOTE_DEF_MARKERS = [
     "يقال له",
 ]
 BANNED_LEXICOGRAPHER_PREFACE = ["في وصفه", "في تعريفه", "في تفسيره"]
+# §3.2: يُمنع اختلاق نسبة «شاعر قديم/جاهلي» ما لم ترد العبارة في الأرشيف أو hissi
+ANCIENT_POET_PHRASES = ["شاعر قديم", "شاعر جاهلي"]
 # §3.2: الشاهد استعمال عربي قديم فقط؛ لا حديث ولا أثر ولا أقوال مفسرين
 BANNED_HADITH_ISNAD_PHRASES = [
     "في الحديث",
@@ -330,6 +332,9 @@ def _quote_checks(old_example, archive_quotes, hissi_quote, flags, warnings):
     for flag in quote_policy_flags(old_example, warnings):
         if flag not in flags:
             flags.append(flag)
+    for flag in unattributed_ancient_poet_flags(old_example, archive_quotes, hissi_quote):
+        if flag not in flags:
+            flags.append(flag)
     quotes = re.findall(r"«([^»]+)»", old_example)
     for q in quotes:
         q_no_bold = q.replace("**", "")
@@ -345,6 +350,52 @@ def _quote_checks(old_example, archive_quotes, hissi_quote, flags, warnings):
                 flag = f"EXAMPLE-NOT-IN-ARCHIVE:{np[:40]}"
                 if flag not in flags:
                     flags.append(flag)
+
+
+def unattributed_ancient_poet_flags(old_example, archive_quotes, hissi_quote):
+    """يرفض وصف القائل بـ«شاعر قديم/جاهلي» إن لم ترد العبارة في الأرشيف أو hissi."""
+    if not old_example:
+        return []
+    n = normalize_ar(old_example)
+    flags = []
+    for phrase in ANCIENT_POET_PHRASES:
+        if normalize_ar(phrase) not in n:
+            continue
+        np = normalize_quote(phrase)
+        in_hissi = np in (hissi_quote or "")
+        in_archive = any(np in aq for aq in (archive_quotes or []))
+        if not in_hissi and not in_archive:
+            flags.append(f"UNATTRIBUTED-ANCIENT-POET:{phrase}")
+    return flags
+
+
+def maqayis_origin_quote_flags(development, archive):
+    """يتحقق أن أي اقتباس «...» في مطلع development قرب ابن فارس/المقاييس وارد في archive.maqayis."""
+    opening = (development or "")[:220]
+    nop = normalize_ar(opening)
+    if "ابن فارس" not in nop and "المقاييس" not in nop:
+        return []
+    # يُفحص الاقتباس الواقع في جملة نسبة الأصل (قبل إحالة [المقاييس])،
+    # لا الصيغ الصرفية القصيرة الواردة بعد إحالة الأصل.
+    if "[المقاييس]" in opening:
+        opening = opening.split("[المقاييس]", 1)[0]
+    quotes = re.findall(r"«([^»]+)»", opening)
+    if not quotes:
+        return []
+    src = ((archive or {}).get("sources") or {}) if isinstance(archive, dict) else {}
+    entries = ((src.get("maqayis") or {}).get("entries") or [])
+    maqayis_norm = " ".join(
+        normalize_quote((e or {}).get("text") or "")
+        for e in entries
+        if isinstance(e, dict)
+    )
+    for q in quotes:
+        nq = normalize_quote((q or "").replace("**", ""))
+        if not nq:
+            continue
+        if not maqayis_norm or nq not in maqayis_norm:
+            return ["ORIGIN-QUOTE-NOT-IN-MAQAYIS"]
+    return []
 
 
 def _strip_quoted_contexts(text: str) -> str:
@@ -731,6 +782,8 @@ def gate_payload(payload, root, con=None, verbose=False):
                 _quote_checks(
                     old_example_text, archive_quotes, hissi_quote, flags, warnings
                 )
+            for flag in maqayis_origin_quote_flags(development, archive):
+                add(flag)
             for field_name, field_text in (
                 ("label", label if isinstance(label, str) else ""),
                 ("definition", definition),
