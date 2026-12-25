@@ -20,7 +20,8 @@
 
 | الصفحة | المحتوى |
 |--------|---------|
-| [منهجية الملخصات الجذرية 3.0](ROOT_SUMMARY_METHODOLOGY_v3.0.md) | نموذج البيانات، الأقسام الثلاثة، قواعد الاستخراج، بوابات الجودة |
+| [منهجية المعنى السياقي 1.0](current/CONTEXTUAL_SENSE_METHODOLOGY_v1.0.md) | طبقة المعنى السياقي: النموذج، الصيغة، البوابة، الاستثناءات |
+| [منهجية الملخصات الجذرية 3.0 (مؤرشفة)](done/ROOT_SUMMARY_METHODOLOGY_v3.0.md) | نموذج البيانات، الأقسام الثلاثة، قواعد الاستخراج، بوابات الجودة |
 | [المصادر والتراخيص](SOURCES_AND_LICENSES.md) | الببليوغرافيا الكاملة للكتب، المصادر الرقمية، التراخيص |
 | [خريطة المصادر](SOURCES_MAP.md) | توزّع النصوص الخام بين OpenITI وShamela ومجلدات `data/` |
 | [سجل المعاجم المستوردة](../data/sources_json/README.md) | ملفات JSON وطبعاتها |
@@ -34,7 +35,7 @@
 
 | الصفحة | المحتوى |
 |--------|---------|
-| [خطة الموقع (تاريخية)](WEBSITE_PLAN.md) | تصور ما قبل التنفيذ؛ للبنية الحالية انظر هيكل المشروع |
+| [خطة الموقع (تاريخية)](done/WEBSITE_PLAN.md) | تصور ما قبل التنفيذ؛ للبنية الحالية انظر هيكل المشروع |
 | [دليل الصرف](../frontend/src/app/guide/morphology/page.tsx) | رموز التحليل الصرفي في الواجهة |
 
 ---
@@ -53,8 +54,9 @@
 | [خطة التحقق من كل الجذور](plans/done/ROOTS_ALL_VERIFICATION_PLAN.md) | منتهية |
 | [خطة التحقق من 62 جذرًا](plans/done/ROOTS_62_VERIFICATION_PLAN.md) | منتهية |
 | [نتائج 20 جذرًا](plans/done/ROOTS20_RESULTS.md) | منتهية |
+| [خطة طبقة المعنى السياقي](plans/done/CONTEXTUAL_MEANING_PLAN.md) | منتهية |
 
-> الخطط التاريخية الأقدم في [`plans/done/`](plans/done/) و[`olds/`](olds/). لا تُستخدم كمرجع حالي.
+> الخطط التاريخية الأقدم في [`plans/done/`](plans/done/) و[`done/olds/`](done/olds/). لا تُستخدم كمرجع حالي.
 
 ---
 
@@ -62,11 +64,11 @@
 
 | الملف | المحتوى |
 |-------|---------|
-| [ترتيب الجذور](roots_order.md) | ترتيب الجذور المعتمد |
-| [ترتيب DSF 4.1](DSF4.1_roots_order.md) | ترتيب بديل |
-| [ترتيب MIMO 2.6](MIMO2.6_roots_order.md) | ترتيب بديل |
-| [ملاحظات gpt6](gpt6-luna_from_200_to_300_root.md) | ملاحظات على نطاق 200–300 جذر |
-| [منهجية 2.4 (HTML)](ROOT_SUMMARY_ALGORITHM_2.4.html) | نسخة تاريخية |
+| [ترتيب الجذور](done/roots_order.md) | ترتيب الجذور المعتمد |
+| [ترتيب DSF 4.1](done/DSF4.1_roots_order.md) | ترتيب بديل |
+| [ترتيب MIMO 2.6](done/MIMO2.6_roots_order.md) | ترتيب بديل |
+| [ملاحظات gpt6](done/gpt6-luna_from_200_to_300_root.md) | ملاحظات على نطاق 200–300 جذر |
+| [منهجية 2.4 (HTML)](done/ROOT_SUMMARY_ALGORITHM_2.4.html) | نسخة تاريخية |
 
 ---
 
@@ -75,4 +77,5 @@
 - 📱 **التطبيق:** <https://play.google.com/store/apps/details?id=com.quranwords>
 - 🤖 **مستودع Android:** <https://github.com/AhmedSaadi0/quran-words-android>
 - 💾 **قاعدة البيانات (Releases):** <https://github.com/AhmedSaadi0/quran-words/releases>
-- 📜 **المنهجية 3.0 على GitHub:** <https://github.com/AhmedSaadi0/quran-words/blob/main/docs/ROOT_SUMMARY_METHODOLOGY_v3.0.md>
+- 📜 **المنهجية 3.0 على GitHub (مؤرشفة):** <https://github.com/AhmedSaadi0/quran-words/blob/main/docs/done/ROOT_SUMMARY_METHODOLOGY_v3.0.md>
+- 🧭 **منهجية المعنى السياقي 1.0:** <https://github.com/AhmedSaadi0/quran-words/blob/main/docs/current/CONTEXTUAL_SENSE_METHODOLOGY_v1.0.md>

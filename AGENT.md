@@ -17,7 +17,7 @@
 | Document | Path | Role |
 | --- | --- | --- |
 | Project contract (frozen API) | [`docs/plans/done/IMPLEMENTATION_PLAN.md`](docs/plans/done/IMPLEMENTATION_PLAN.md) | `§A4` — 15 endpoints, literal paths, never break |
-| Website plan (historical) | [`docs/WEBSITE_PLAN.md`](docs/WEBSITE_PLAN.md) | Architecture, DB, hosting decisions |
+| Website plan (historical) | [`docs/done/WEBSITE_PLAN.md`](docs/done/WEBSITE_PLAN.md) | Architecture, DB, hosting decisions |
 | AI summary plan | [`docs/plans/done/ROOT_AI_SUMMARY_PLAN.md`](docs/plans/done/ROOT_AI_SUMMARY_PLAN.md) | `root_ai_summary` generation |
 | Root-correction report | [`docs/plans/done/ROOT_CORRECTION_REPORT.md`](docs/plans/done/ROOT_CORRECTION_REPORT.md) | إصلاح كتابة الجذور واللمّات + توليد الملخّصات |
 | Backend detail | [`backend/README.md`](backend/README.md) | 8 apps, serializers, examples |
@@ -50,8 +50,8 @@ quran-words/
 ├── docs/
 │   ├── plans/done/IMPLEMENTATION_PLAN.md   # frozen contract — API paths literal
 │   ├── plans/done/ROOT_AI_SUMMARY_PLAN.md  # AI summary generation plan
-│   ├── WEBSITE_PLAN.md                     # historical architecture plan
-│   └── ROOT_SUMMARY_METHODOLOGY_v3.0.md    # current root-summary methodology
+│   ├── current/CONTEXTUAL_SENSE_METHODOLOGY_v1.0.md  # current contextual-sense methodology
+│   └── done/                               # archived methodologies, plans and root orders
 ├── data/
 │   ├── quran_words.db        # ~207 MiB, from Releases (not in Git)
 │   ├── roots/                # per-root source archive (LFS)
