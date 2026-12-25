@@ -22,6 +22,7 @@ from sense_rules import (  # noqa: E402
     archive_has_source,
     archive_quote_texts,
     has_source_material_dev,
+    has_bare_citation,
     load_archive,
     load_surahs,
     normalize_ar,
@@ -217,7 +218,6 @@ DRY_PATTERN_TEMPLATES = [
 ]
 BARE_AYAH_GAP_MIN = 15
 UTHMANI_SPECIAL_RE = re.compile(r"[\u06D6-\u06DC\u06DE\u06E9]")
-BARE_CITATION_RE = re.compile(r"\d++\s*+:\s*+\d++")
 PAGENUM_IN_PROSE_RE = re.compile(r"\b\d{4,}\b")
 IMPURE_REF_RE = re.compile(
     r"https?://|www\.|\.json|\.txt|\.db|shamela|9776", re.IGNORECASE
@@ -283,14 +283,32 @@ def _quote_has_marker(nq: str, marker: str, is_poetry: bool = False) -> bool:
     return nm in nq
 
 
+def _normalize_colon_spacing(text):
+    out = []
+    i = 0
+    n = len(text)
+    while i < n:
+        if text[i] == ":":
+            while out and out[-1].isspace():
+                out.pop()
+            out.append(":")
+            i += 1
+            while i < n and text[i].isspace():
+                i += 1
+            continue
+        out.append(text[i])
+        i += 1
+    return "".join(out)
+
+
 def hadith_example_flags(old_example: str):
     """يرفض صيغ عزو الحديث/الأثر/أقوال المفسرين دون حظر لفظ «حديث» وحده في الشعر."""
     if not old_example:
         return []
-    text = re.sub(r"\s*+:\s*+", ":", normalize_ar(old_example))
+    text = _normalize_colon_spacing(normalize_ar(old_example))
     text = re.sub(r"\s+", " ", text)
     for phrase in BANNED_HADITH_ISNAD_PHRASES:
-        target = re.sub(r"\s*+:\s*+", ":", normalize_ar(phrase))
+        target = _normalize_colon_spacing(normalize_ar(phrase))
         if target in text:
             return ["EXAMPLE-HADITH-DISALLOWED"]
     return []
@@ -552,7 +570,7 @@ def sanitization_flags(text: str):
     if not isinstance(text, str):
         return []
     out = []
-    if BARE_CITATION_RE.search(text):
+    if has_bare_citation(text):
         out.append("BARE-CITATION")
     if PAGENUM_IN_PROSE_RE.search(text):
         out.append("PAGENUM-IN-PROSE")

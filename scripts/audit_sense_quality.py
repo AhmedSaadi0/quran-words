@@ -35,7 +35,28 @@ from sense_rules import normalize_quote, strip_d, normalize_ar  # noqa: E402
 from audit_sense_sync import compare_payload_archive  # noqa: E402
 
 DIAC_RE = re.compile(r"[\u064B-\u0652\u0670\u0640]")
-ARABIC_TOKEN_RE = re.compile(r"[\u0621-\u064A]++")
+
+
+def arabic_tokens(text):
+    tokens = []
+    start = None
+    value = text or ""
+    for idx, ch in enumerate(value):
+        if "\u0621" <= ch <= "\u064a":
+            if start is None:
+                start = idx
+        elif start is not None:
+            tokens.append(value[start:idx])
+            start = None
+    if start is not None:
+        tokens.append(value[start:])
+    return tokens
+
+
+def is_arabic_token(text):
+    return bool(text) and all("\u0621" <= ch <= "\u064a" for ch in text)
+
+
 MODERN_TERMS = (
     "الطائرة",
     "الطائرات",
@@ -138,7 +159,7 @@ def other_sense_markers(text: str) -> list[str]:
 def definition_opening_key(definition: str) -> str | None:
     t = (definition or "").replace("**", " ")
     t = strip_d(t)
-    toks = ARABIC_TOKEN_RE.findall(t)
+    toks = arabic_tokens(t)
     if len(toks) < 5:
         return None
     key = " ".join(toks[:5])
@@ -197,11 +218,8 @@ def check_examples(root: str, s: dict, corpus: list[str]) -> list[str]:
             continue
         src, i = found_at
         tail = src[i + len(np) :]
-        last = (
-            ARABIC_TOKEN_RE.findall(strip_d(p))[-1]
-            if ARABIC_TOKEN_RE.findall(strip_d(p))
-            else ""
-        )
+        p_tokens = arabic_tokens(strip_d(p))
+        last = p_tokens[-1] if p_tokens else ""
         # A hemistich ending with a word that normally needs a complement, while source continues.
         if (
             is_poetry
@@ -219,14 +237,14 @@ def has_unvocalized_pattern(text: str) -> list[str]:
     for m in re.finditer(r"على\s+وزن\s+([^\s،؛.:\[\]]+)", text):
         tok = m.group(1)
         if (
-            ARABIC_TOKEN_RE.fullmatch(tok)
+            is_arabic_token(tok)
             and len(tok) <= 4
             and not tok.startswith("ال")
             and not DIAC_RE.search(tok)
         ):
             flags.append(f"UNVOCALIZED-WEIGHT:{tok}")
     for m in re.finditer(r"(?:لغات|لغة)[^.\n،؛]{0,120}", text):
-        toks = ARABIC_TOKEN_RE.findall(m.group(0))
+        toks = arabic_tokens(m.group(0))
         for a, b in zip(toks, toks[1:]):
             if a == b and len(a) >= 2 and not DIAC_RE.search(a):
                 flags.append(f"DUPLICATE-UNVOCALIZED-FORM:{a}")
@@ -321,7 +339,7 @@ def audit_root(path: Path, base: Path = BASE) -> tuple[str, list[str]]:
         mm = label_root_mismatch(root, label, definition)
         if mm:
             issues.append(f"{tag}:label:LABEL-ROOT-MISMATCH:{label}")
-        lw = len(ARABIC_TOKEN_RE.findall(strip_d(label.replace("**", ""))))
+        lw = len(arabic_tokens(strip_d(label.replace("**", ""))))
         if lw and not (2 <= lw <= 6):
             issues.append(f"{tag}:label:LABEL-WORD-COUNT:{lw}")
         lkey = re.sub(r"\s+", " ", normalize_ar(label.replace("**", ""))).strip()

@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 from safe_paths import TMP_BASES, safe_input_path  # noqa: E402
+from sense_rules import has_bare_citation  # noqa: E402
 from gate_rules import (  # noqa: E402  (المسار يُضاف عند التشغيل من scripts/)
     normalize_ar,
     strip_d,
@@ -831,7 +832,7 @@ def gate_payload(d, root, strict=False, model=None, require_audit=False):
             flags.append("STD-SENTENCE-MIXED:%s" % k)
 
     # §5: العزو القرآني القياسي [سورة: آية] — لا أرقام مجردة.
-    if re.search(r"\d++\s*+:\s*+\d++", blob + refsblob):
+    if has_bare_citation(blob + refsblob):
         flags.append("BARE-CITATION")
     if re.search(r"\b\d{4,}\b", blob):
         flags.append("PAGENUM-IN-PROSE")

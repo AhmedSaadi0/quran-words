@@ -160,6 +160,34 @@ def load_surahs(con: sqlite3.Connection):
     return by_id, by_norm
 
 
+def has_bare_citation(text):
+    """يفحص وجود نمط «رقم:رقم» دون regex قد يسبب تراجعاً غير خطي."""
+    s = text or ""
+    n = len(s)
+    i = 0
+    while i < n:
+        if not s[i].isdecimal():
+            i += 1
+            continue
+        j = i
+        while j < n and s[j].isdecimal():
+            j += 1
+        k = j
+        while k < n and s[k].isspace():
+            k += 1
+        if k < n and s[k] == ":":
+            k += 1
+            while k < n and s[k].isspace():
+                k += 1
+            start = k
+            while k < n and s[k].isdecimal():
+                k += 1
+            if k > start:
+                return True
+        i = j
+    return False
+
+
 def parse_ayah_ref(ref: str, by_norm: dict):
     """يحلل مرجع آية: 'سورة: آية' أو 'التحرير والتنوير: سورة: آية'.
 

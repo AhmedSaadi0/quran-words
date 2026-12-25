@@ -116,6 +116,39 @@ RULES = [
 ]
 
 
+_BACKTICK_CODE_CHARS = set(
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_:."
+)
+
+
+def _strip_backtick_latin(text):
+    out = []
+    i = 0
+    n = len(text)
+    changed = False
+    while i < n:
+        if text[i].isspace() or text[i] == "`":
+            j = i
+            if text[i].isspace():
+                while j < n and text[j].isspace():
+                    j += 1
+            if j < n and text[j] == "`":
+                k = j + 1
+                while k < n and text[k] in _BACKTICK_CODE_CHARS:
+                    k += 1
+                if k > j + 1 and k < n and text[k] == "`":
+                    m = k + 1
+                    while m < n and text[m].isspace():
+                        m += 1
+                    out.append(" ")
+                    changed = True
+                    i = m
+                    continue
+        out.append(text[i])
+        i += 1
+    return "".join(out), changed
+
+
 def clean(text):
     """يعيد (نصًّا منقَّى، عددَ المواضع التي استُبدلت)."""
     if not text:
@@ -126,8 +159,8 @@ def clean(text):
         out, n = rx.subn(rep, out)
         hits += n
     # 7) بقايا Latin مفردة بين قوسينٍ لاتينيّين أو مفرداتٍ لاتينية
-    out2 = re.sub(r"\s*+`[A-Za-z0-9_:.]++`\s*+", " ", out)
-    if out2 != out:
+    out2, changed = _strip_backtick_latin(out)
+    if changed:
         hits += 1
         out = out2
     return out, hits
