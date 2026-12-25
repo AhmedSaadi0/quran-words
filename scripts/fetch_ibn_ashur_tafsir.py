@@ -108,21 +108,22 @@ def main():
     def do_one(s):
         fp = OUT / f"surah_{s:03d}.json"
         if fp.exists() and valid(fp):
-            return ("skip", s)
+            return ("skip", s, 0, 0)
         raw, got_url = fetch_rel(f"/{SLUG}/{s}.json", ns.tag)
         if raw is None and ns.tag != "main":
             raw, got_url = fetch_rel(f"/{SLUG}/{s}.json", "main")
         if raw is None:
-            return ("fail", s)
+            return ("fail", s, 0, 0)
         try:
             d = json.loads(raw)
-            assert (
-                isinstance(d, list)
-                and d
-                and all(isinstance(e, dict) and e.get("text") for e in d)
-            )
-        except Exception:
-            return ("fail", s)
+        except (json.JSONDecodeError, TypeError):
+            return ("fail", s, 0, 0)
+        if not (
+            isinstance(d, list)
+            and d
+            and all(isinstance(e, dict) and e.get("text") for e in d)
+        ):
+            return ("fail", s, 0, 0)
         fp.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
         return ("ok", s, len(d), sum(len(e["text"]) for e in d))
 

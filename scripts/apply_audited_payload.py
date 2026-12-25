@@ -13,6 +13,7 @@
 بعد التثبيت: يسجّل التدقيق في أرشيف الجذر (audited_under/audited_at/audit_note/audit_fix_scope)
 تحقيقًا لـ§10. لا يعدّل gate_root.py ولا أي سكربت إنتاج آخر.
 """
+
 import json
 import re
 import sqlite3
@@ -24,20 +25,32 @@ BASE = Path(__file__).resolve().parent.parent
 DB = BASE / "data" / "quran_words.db"
 sys.path.insert(0, str(BASE / "scripts"))
 import gate_root
+from safe_paths import TMP_BASES, safe_input_path  # noqa: E402
 
 # §10: لا قائمة سماح لقيم model. تُحدَّد هوية النموذج عند بدء العمل بـ --model؛
 # وإن لم تُمرَّر، يُستخدم آخر نموذج سُجِّلت به ترقية في القاعدة (§2).
 # ذيل الوسم في §10 — «<المسار>[<رقم>][+<مُعدِّل>...]» — يُستخدم للتوسيم فقط، لا للمنع.
 FIX_LABEL_TAIL = re.compile(r"^[TRBEA](?:\d+)?(?:\+(?:MC|CL|NA|X7|STD))*$")
 KEYS = {
-    "hissi", "tatawwur", "furuq",
-    "hissi_refs", "tatawwur_refs", "furuq_refs",
+    "hissi",
+    "tatawwur",
+    "furuq",
+    "hissi_refs",
+    "tatawwur_refs",
+    "furuq_refs",
 }
 N = gate_root.normalize_ar
-BOILER = [N(x) for x in [
-    "أثر حسي مشاهد", "حركة فيزيائية مشاهدة ملموسة", "موضعه المشاهد المذكور",
-    "وقوعه العيني في موضعه", "كل ما جرى على هذا الوقوع العيني", "كل ما ثبت في موضعه فهو بهذا",
-]]
+BOILER = [
+    N(x)
+    for x in [
+        "أثر حسي مشاهد",
+        "حركة فيزيائية مشاهدة ملموسة",
+        "موضعه المشاهد المذكور",
+        "وقوعه العيني في موضعه",
+        "كل ما جرى على هذا الوقوع العيني",
+        "كل ما ثبت في موضعه فهو بهذا",
+    ]
+]
 
 
 def last_model_used():
@@ -64,13 +77,19 @@ def template_flags(hissi):
 
 def resolve_root(con, root_arg):
     if str(root_arg).isdigit():
-        row = con.execute("SELECT id, root FROM roots WHERE id=?", (int(root_arg),)).fetchone()
+        row = con.execute(
+            "SELECT id, root FROM roots WHERE id=?", (int(root_arg),)
+        ).fetchone()
     else:
-        row = con.execute("SELECT id, root FROM roots WHERE root=?", (root_arg,)).fetchone()
+        row = con.execute(
+            "SELECT id, root FROM roots WHERE root=?", (root_arg,)
+        ).fetchone()
     return (row[0], row[1]) if row else (None, None)
 
 
-def apply_payload(con, payload, root_arg, model, gen_at, note="", scope="", begin=True, verbose=True):
+def apply_payload(
+    con, payload, root_arg, model, gen_at, note="", scope="", begin=True, verbose=True
+):
     """يطبّق حمولة واحدة على اتصال قائم. يعيد (ok, flags, root).
 
     عند begin=False يفترض المتصل أنه فتح معاملة (BEGIN IMMEDIATE) وهو المسؤول
@@ -108,11 +127,15 @@ def apply_payload(con, payload, root_arg, model, gen_at, note="", scope="", begi
         "hissi_refs=?, tatawwur_refs=?, furuq_refs=?, "
         "model=?, generated_at=? WHERE root_id=?",
         (
-            payload["hissi"], payload["tatawwur"], payload["furuq"],
+            payload["hissi"],
+            payload["tatawwur"],
+            payload["furuq"],
             json.dumps(payload["hissi_refs"], ensure_ascii=False),
             json.dumps(payload["tatawwur_refs"], ensure_ascii=False),
             json.dumps(payload["furuq_refs"], ensure_ascii=False),
-            model, gen_at, root_id,
+            model,
+            gen_at,
+            root_id,
         ),
     )
     if cur.rowcount != 1:
@@ -145,8 +168,8 @@ def record_audit(root, model, gen_at, note="", scope="", archive_base=None):
         d["audit_model"] = model
         d["audit_note"] = note or (
             "تدقيق آلي DSF4.1؛ بانتظار توقيع بشري (§9)."
-            if beta else
-            "تدقيق آلي DSF4.1 (§10)."
+            if beta
+            else "تدقيق آلي DSF4.1 (§10)."
         )
         d["audit_fix_scope"] = scope or "active-3.0"
         if beta:
@@ -167,7 +190,10 @@ def record_audit(root, model, gen_at, note="", scope="", archive_base=None):
 
 def main():
     if len(sys.argv) < 3:
-        print("Usage: apply_audited_payload.py <payload.json> <root_id> [--model M] [--date D] [--note N]", flush=True)
+        print(
+            "Usage: apply_audited_payload.py <payload.json> <root_id> [--model M] [--date D] [--note N]",
+            flush=True,
+        )
         return 2
     payload_path, root_arg = sys.argv[1], sys.argv[2]
     model = None
@@ -185,8 +211,13 @@ def main():
             scope = sys.argv[i + 1]
     if model is None:
         model = last_model_used()
-        print("MODEL-NOT-SPECIFIED: using last recorded audit model: %s" % model, flush=True)
-    payload = json.load(open(payload_path, encoding="utf-8-sig"))
+        print(
+            "MODEL-NOT-SPECIFIED: using last recorded audit model: %s" % model,
+            flush=True,
+        )
+    payload_path = safe_input_path(payload_path, bases=TMP_BASES)
+    with open(payload_path, encoding="utf-8-sig") as fh:
+        payload = json.load(fh)
     if set(payload) != KEYS:
         print("REFUSED keys mismatch: %s" % sorted(set(payload) ^ KEYS), flush=True)
         return 2

@@ -166,14 +166,22 @@ def parse_ayah_ref(ref: str, by_norm: dict):
     يعيد dict {source, surah_id, surah, ayah, valid} أو None إن لم يكن مرجع آية.
     """
     s = (ref or "").strip()
-    m = re.match(r"^التحرير والتنوير\s*:\s*(.+?)\s*:\s*(\d+)$", s)
-    if m:
-        source, name, num = "التحرير والتنوير", m.group(1).strip(), int(m.group(2))
-    else:
-        m = re.match(r"^(.+?)\s*:\s*(\d+)$", s)
-        if not m:
-            return None
-        source, name, num = "", m.group(1).strip(), int(m.group(2))
+    source = ""
+    body = s
+    tafsir_prefix = "التحرير والتنوير"
+    if s.startswith(tafsir_prefix):
+        rest = s[len(tafsir_prefix) :].lstrip()
+        if rest.startswith(":"):
+            source = tafsir_prefix
+            body = rest[1:].strip()
+    if ":" not in body:
+        return None
+    name, num_s = body.rsplit(":", 1)
+    name = name.strip()
+    num_s = num_s.strip()
+    if not name or not num_s.isdecimal():
+        return None
+    num = int(num_s)
     rec = by_norm.get(normalize_ar(name)) or by_norm.get(
         normalize_ar(name.replace(" ", ""))
     )

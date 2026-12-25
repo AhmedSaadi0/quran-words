@@ -16,6 +16,8 @@ import sys
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BASE / "scripts"))
+from safe_paths import TMP_BASES, safe_output_path  # noqa: E402
 
 PATTERNS = [
     ("الفرق-الصريح", r"الفرق بين [^.؛\n]{2,80}"),
@@ -79,10 +81,14 @@ def main():
         roots = args
     res = {r: extract(r) for r in roots}
     if "--out" in sys.argv:
-        out = sys.argv[sys.argv.index("--out") + 1]
-        Path(out).write_text(
-            json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8"
-        )
+        try:
+            out = safe_output_path(
+                sys.argv[sys.argv.index("--out") + 1], bases=TMP_BASES
+            )
+        except ValueError as exc:
+            print(f"REFUSED output path: {exc}")
+            return 2
+        out.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
         n = sum(len(v["contrasts"]) for v in res.values())
         print(f"wrote {out}: {len(res)} roots, {n} contrasts")
     else:

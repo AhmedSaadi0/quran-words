@@ -14,6 +14,7 @@
 الأقسام النشطة وحدها: hissi, tatawwur, furuq. لا يقرأ summary_ar ولا الأقسام المعطَّلة.
 لا يكتب في قاعدة البيانات ولا في الأرشيف.
 """
+
 import argparse
 import csv
 import json
@@ -26,6 +27,12 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE / "scripts"))
 import gate_root  # noqa: E402
+from safe_paths import (  # noqa: E402
+    TMP_BASES,
+    safe_input_path,
+    safe_output_dir,
+    safe_output_path,
+)
 
 N = gate_root.normalize_ar
 TXT = gate_root.SECTIONS
@@ -86,7 +93,11 @@ def maqayis_text(root):
         entries = maq.get("entries") or []
     else:
         entries = []
-    return " ".join(re.sub(r"\s+", " ", (e.get("text") or "")) for e in entries if isinstance(e, dict))
+    return " ".join(
+        re.sub(r"\s+", " ", (e.get("text") or ""))
+        for e in entries
+        if isinstance(e, dict)
+    )
 
 
 def nonarabic(text):
@@ -102,10 +113,18 @@ def multi_origin(root):
 def main():
     ap = argparse.ArgumentParser(description="تخطيط وسوم الإصلاح")
     ap.add_argument("--out", default=str(BASE / "data" / "audit"), help="مجلد المخرجات")
-    ap.add_argument("--audit-csv", default="", help="CSV التدقيق (المصدر الوحيد لتصنيف المسار)")
-    ap.add_argument("--base-model", default=BASE_MODEL, help="هوية النموذج المدقِّق في الوسم")
+    ap.add_argument(
+        "--audit-csv", default="", help="CSV التدقيق (المصدر الوحيد لتصنيف المسار)"
+    )
+    ap.add_argument(
+        "--base-model", default=BASE_MODEL, help="هوية النموذج المدقِّق في الوسم"
+    )
     args = ap.parse_args()
-    out = Path(args.out)
+    try:
+        out = safe_output_dir(args.out, bases=TMP_BASES)
+    except ValueError as exc:
+        print("REFUSED output path: %s" % exc, flush=True)
+        return 2
     out.mkdir(parents=True, exist_ok=True)
 
     con = sqlite3.connect(f"file:{BASE / 'data' / 'quran_words.db'}?mode=ro", uri=True)
@@ -117,9 +136,15 @@ def main():
     ).fetchall()
 
     # المصدر الوحيد لتصنيف المسار: CSV التدقيق (§ audit_root_quality.py)
-    audit_csv = args.audit_csv or str(out / "roots_quality.csv")
-    if not Path(audit_csv).exists():
-        print("ERROR: لا يوجد %s — شغّل audit_root_quality.py أولًا" % audit_csv, flush=True)
+    audit_csv_arg = args.audit_csv or str(out / "roots_quality.csv")
+    try:
+        audit_csv = safe_input_path(audit_csv_arg, bases=TMP_BASES)
+    except ValueError as exc:
+        print(
+            "ERROR: لا يوجد %s — شغّل audit_root_quality.py أولًا (%s)"
+            % (audit_csv_arg, exc),
+            flush=True,
+        )
         return 2
     audit = {}
     with open(audit_csv, encoding="utf-8-sig") as fh:
@@ -143,7 +168,11 @@ def main():
         body = "\n".join([ln for ln in d["hissi"].split("\n") if ln.strip()][1:])
 
         code = TRACK_CODE.get(track, "?")
-        label = "%s/%s" % (args.base_model, code) if code != "?" else "%s/?" % args.base_model
+        label = (
+            "%s/%s" % (args.base_model, code)
+            if code != "?"
+            else "%s/?" % args.base_model
+        )
 
         mods = []
         if multi_origin(row["root"]):
@@ -166,7 +195,9 @@ def main():
         }:
             mods.append("STD")
         if mods:
-            mods = sorted(set(mods), key=lambda m: MOD_ORDER.index(m) if m in MOD_ORDER else 99)
+            mods = sorted(
+                set(mods), key=lambda m: MOD_ORDER.index(m) if m in MOD_ORDER else 99
+            )
             label += "+" + "+".join(mods)
 
         scope = []
@@ -188,23 +219,36 @@ def main():
         if code == "A":
             scope.append("archive")
 
-        records.append({
-            "root": row["root"],
-            "root_id": row["root_id"],
-            "occurrences": row["occurrences_count"],
-            "track": track,
-            "track_ar": TRACK_AR.get(track, track),
-            "label": label,
-            "scope": "+".join(dict.fromkeys(scope)),
-            "modifiers": "+".join(mods),
-            "hissi_body_len": len(body),
-            "body_strength": rec["strength"],
-            "flags": ";".join(flags),
-        })
+        records.append(
+            {
+                "root": row["root"],
+                "root_id": row["root_id"],
+                "occurrences": row["occurrences_count"],
+                "track": track,
+                "track_ar": TRACK_AR.get(track, track),
+                "label": label,
+                "scope": "+".join(dict.fromkeys(scope)),
+                "modifiers": "+".join(mods),
+                "hissi_body_len": len(body),
+                "body_strength": rec["strength"],
+                "flags": ";".join(flags),
+            }
+        )
 
-    path = out / "fix_types.csv"
-    fields = ["root", "root_id", "occurrences", "track", "track_ar", "label", "scope",
-              "modifiers", "hissi_body_len", "body_strength", "flags"]
+    path = safe_output_path(out / "fix_types.csv", bases=TMP_BASES)
+    fields = [
+        "root",
+        "root_id",
+        "occurrences",
+        "track",
+        "track_ar",
+        "label",
+        "scope",
+        "modifiers",
+        "hissi_body_len",
+        "body_strength",
+        "flags",
+    ]
     with open(path, "w", encoding="utf-8-sig", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=fields)
         w.writeheader()

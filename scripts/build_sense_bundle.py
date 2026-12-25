@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from safe_paths import TMP_BASES, safe_output_path  # noqa: E402
 from sense_rules import (  # noqa: E402
     BASE,
     WS,
@@ -113,9 +114,18 @@ def main():
         print(f"NO-SUCH-ROOT {root}")
         return 2
     root = str(root)
-    out_path = BASE / "data" / "sense_work" / root / "bundle.json"
-    if "--out" in sys.argv:
-        out_path = Path(sys.argv[sys.argv.index("--out") + 1])
+    try:
+        if "--out" in sys.argv:
+            out_path = safe_output_path(
+                sys.argv[sys.argv.index("--out") + 1], bases=TMP_BASES
+            )
+        else:
+            out_path = safe_output_path(
+                BASE / "data" / "sense_work" / root / "bundle.json"
+            )
+    except ValueError as exc:
+        print(f"REFUSED output path: {exc}")
+        return 2
 
     summary = con.execute(
         """SELECT hissi, tatawwur, furuq, hissi_refs, tatawwur_refs, furuq_refs,

@@ -8,6 +8,14 @@ Usage: python3 scripts/clean_source.py <src> <slug>
 import re, sys, json
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from safe_paths import (  # noqa: E402
+    REPO_ROOT,
+    safe_input_path,
+    safe_output_path,
+    safe_name,
+)
+
 BASE = Path(__file__).resolve().parent.parent
 
 
@@ -21,8 +29,20 @@ def clean_text(t):
 
 
 if __name__ == "__main__":
-    src, slug = sys.argv[1], sys.argv[2]
-    raw = Path(src).read_text(encoding="utf-8-sig", errors="ignore")
+    if len(sys.argv) < 3:
+        print("Usage: python3 scripts/clean_source.py <src> <slug>")
+        sys.exit(2)
+    try:
+        src = safe_input_path(sys.argv[1], bases=(REPO_ROOT,))
+        slug = safe_name(sys.argv[2])
+        out = safe_output_path(
+            BASE / "data" / "sources_json" / f"{slug}.json",
+            bases=(REPO_ROOT,),
+        )
+    except ValueError as exc:
+        print(f"REFUSED {exc}")
+        sys.exit(2)
+    raw = src.read_text(encoding="utf-8-sig", errors="ignore")
     raw = raw.replace("\ufeff", "")
     raw = re.sub(r"#META#Header#End#", "", raw)
     raw = re.sub(r"(?m)^#META#[^\n]*\n", "", raw)
@@ -45,7 +65,6 @@ if __name__ == "__main__":
         if len(body) < 30:
             continue
         entries.append({"id": f"{slug}-{i:05d}", "title": title, "text": body})
-    out = BASE / "data" / "sources_json" / f"{slug}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(
         json.dumps(

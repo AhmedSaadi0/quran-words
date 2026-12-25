@@ -13,6 +13,7 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
 SRC = BASE / "data" / "sources_raw" / "ibn_ashur_tanwir"
+DB = (BASE / "data" / "quran_words.db").resolve()
 SOURCE_TAG = "tafsir_api:ar-tafseer-tahrir-al-tanwir"
 
 DDL = """
@@ -29,9 +30,12 @@ CREATE TABLE IF NOT EXISTS ibn_ashur_tafsir (
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--db", default=str(BASE / "data" / "quran_words.db"))
+    ap.add_argument("--db", default=str(DB))
     ap.add_argument("--drop", action="store_true")
     ns = ap.parse_args()
+    if Path(ns.db).resolve() != DB:
+        print(f"REFUSED unsupported --db path: {ns.db}", flush=True)
+        return 2
 
     files = sorted(SRC.glob("surah_*.json"))
     assert len(files) == 114, f"expected 114 surah files, found {len(files)}"
@@ -44,7 +48,7 @@ def main():
                 continue
             rows.append((e["surah"], e["ayah"], t, len(t), SOURCE_TAG))
 
-    con = sqlite3.connect(ns.db)
+    con = sqlite3.connect(DB)
     cur = con.cursor()
     if ns.drop:
         cur.execute("DROP TABLE IF EXISTS ibn_ashur_tafsir")

@@ -35,7 +35,7 @@ from sense_rules import normalize_quote, strip_d, normalize_ar  # noqa: E402
 from audit_sense_sync import compare_payload_archive  # noqa: E402
 
 DIAC_RE = re.compile(r"[\u064B-\u0652\u0670\u0640]")
-ARABIC_TOKEN_RE = re.compile(r"[\u0621-\u064A]+")
+ARABIC_TOKEN_RE = re.compile(r"[\u0621-\u064A]++")
 MODERN_TERMS = (
     "الطائرة",
     "الطائرات",

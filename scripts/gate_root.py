@@ -7,13 +7,14 @@
 المخالفات واستدعاء save_for_review.py.
 """
 
+import itertools
 import json
 import re
 import sqlite3
-import subprocess
 import sys
 from pathlib import Path
 
+from safe_paths import TMP_BASES, safe_input_path  # noqa: E402
 from gate_rules import (  # noqa: E402  (المسار يُضاف عند التشغيل من scripts/)
     normalize_ar,
     strip_d,
@@ -164,7 +165,9 @@ SURAHS = [
 ]
 SURAH_NORM = {strip_d(s).replace(" ", ""): s for s in SURAHS}
 SURAH_ID = {r[0]: r[1] for r in con.execute("SELECT name_ar, id FROM surahs")}
-SURAH_AYAH_COUNT = {r[0]: r[1] for r in con.execute("SELECT name_ar, ayah_count FROM surahs")}
+SURAH_AYAH_COUNT = {
+    r[0]: r[1] for r in con.execute("SELECT name_ar, ayah_count FROM surahs")
+}
 SURAH_PAT = "|".join(sorted(SURAHS, key=len, reverse=True))
 SURAH_PAT_STRIP = "|".join(sorted({strip_d(s) for s in SURAHS}, key=len, reverse=True))
 
@@ -194,7 +197,7 @@ def warning_flags(flags):
 
 
 def _flag_context(text, start, end, radius=45):
-    return re.sub(r"\s+", " ", text[max(0, start - radius): end + radius]).strip()
+    return re.sub(r"\s+", " ", text[max(0, start - radius) : end + radius]).strip()
 
 
 def check_hissi_impurity(hissi_text):
@@ -286,7 +289,9 @@ def _opening_clause(hissi_text):
 def is_standard_sentence(text):
     if not isinstance(text, str) or not text.strip():
         return False
-    return normalize_ar(text.strip().strip("* ")).rstrip(".") == normalize_ar(STD_SENTENCE).rstrip(".")
+    return normalize_ar(text.strip().strip("* ")).rstrip(".") == normalize_ar(
+        STD_SENTENCE
+    ).rstrip(".")
 
 
 def check_differential_first_line(hissi_text):
@@ -345,7 +350,10 @@ def check_template_phrases(payload):
 
 def check_title_duplication(hissi_text):
     """§5/§9: منع تكرار «الأصل المادي العام» في السطر الأول."""
-    if normalize_ar(_first_line(hissi_text)).count(normalize_ar("الأصل المادي العام")) >= 2:
+    if (
+        normalize_ar(_first_line(hissi_text)).count(normalize_ar("الأصل المادي العام"))
+        >= 2
+    ):
         return ["TITLE-DUPLICATION"]
     return []
 
@@ -389,7 +397,11 @@ def sec7_review_flags(hissi_text):
     if not isinstance(hissi_text, str) or not hissi_text.strip():
         return []
     opening = _opening_body(hissi_text)
-    return ["SEC7-SUSPECT"] if any(normalize_ar(t) in opening for t in SEC7_SUSPECT_TERMS) else []
+    return (
+        ["SEC7-SUSPECT"]
+        if any(normalize_ar(t) in opening for t in SEC7_SUSPECT_TERMS)
+        else []
+    )
 
 
 def _maqayis_text(archive):
@@ -435,7 +447,10 @@ def warn_primary_branch(archive, hissi_text):
         return []
     mq_text = normalize_ar(_maqayis_text(archive))
     head = mq_text[:400]
-    if any(normalize_ar(x) in head for x in ORIGIN_HINTS) and normalize_ar("أصل") in head:
+    if (
+        any(normalize_ar(x) in head for x in ORIGIN_HINTS)
+        and normalize_ar("أصل") in head
+    ):
         return ["WARN-PRIMARY-BRANCH-SUSPECT"]
     return []
 
@@ -556,7 +571,11 @@ def load_root_archive(root):
         p = BASE / "data" / "roots" / char / (root + ".json")
         if p.exists():
             return json.load(open(p, encoding="utf-8-sig"))
-        cands = list((BASE / "data" / "roots").rglob(root + ".json")) if (BASE / "data" / "roots").exists() else []
+        cands = (
+            list((BASE / "data" / "roots").rglob(root + ".json"))
+            if (BASE / "data" / "roots").exists()
+            else []
+        )
         if cands:
             return json.load(open(cands[0], encoding="utf-8-sig"))
     except Exception:
@@ -570,7 +589,10 @@ def _archive_sources(archive):
     src = archive.get("sources") if isinstance(archive, dict) else None
     if isinstance(src, dict) and src:
         return src
-    if isinstance(archive, dict) and any(k in archive for k in ("root_meanings", "maqayis", "furuq", "ibn_ashur", "leeds")):
+    if isinstance(archive, dict) and any(
+        k in archive
+        for k in ("root_meanings", "maqayis", "furuq", "ibn_ashur", "leeds")
+    ):
         return archive
     return {}
 
@@ -622,7 +644,11 @@ def _archive_has_source(citation, archive_sources):
     # الاسم الرسمي حصرًا: [معجم لين] — تُطابَق book_name "المعجم العربي الإنجليزي" برمجيًا
     if "معجم" in cn and "لين" in cn:
         rm = archive_sources.get("root_meanings") or []
-        return any("انجليزي" in normalize_ar((e.get("book_name") or "") if isinstance(e, dict) else "") for e in rm)
+        return any(
+            "انجليزي"
+            in normalize_ar((e.get("book_name") or "") if isinstance(e, dict) else "")
+            for e in rm
+        )
     if "معجم" in cn and "انجليزي" in cn:
         return False
     return _archive_has_root_meanings_book(archive_sources, cn)
@@ -637,9 +663,13 @@ def check_refs_integrity(payload, root_archive_json):
     d = payload or {}
     for f in SECTIONS:
         _v = d.get(f, "") if isinstance(d.get(f, ""), str) else ""
-        if normalize_ar(_v.strip().strip("* ")).rstrip(".") == normalize_ar(STD_SENTENCE).rstrip("."):
+        if normalize_ar(_v.strip().strip("* ")).rstrip(".") == normalize_ar(
+            STD_SENTENCE
+        ).rstrip("."):
             continue
-        used_raw = re.findall(r"\[(.*?)\]", d.get(f, "") if isinstance(d.get(f, ""), str) else "")
+        used_raw = re.findall(
+            r"\[(.*?)\]", d.get(f, "") if isinstance(d.get(f, ""), str) else ""
+        )
         used = set(normalize_ar(u.strip()) for u in used_raw if u.strip())
         have_raw = d.get(REF_OF[f], [])
         have = set(normalize_ar(r) for r in have_raw if isinstance(r, str))
@@ -651,7 +681,11 @@ def check_refs_integrity(payload, root_archive_json):
     if archive_sources:
         all_cites = []
         for f in SECTIONS:
-            all_cites.extend(re.findall(r"\[(.*?)\]", d.get(f, "") if isinstance(d.get(f, ""), str) else ""))
+            all_cites.extend(
+                re.findall(
+                    r"\[(.*?)\]", d.get(f, "") if isinstance(d.get(f, ""), str) else ""
+                )
+            )
         for cite in all_cites:
             cite = cite.strip()
             if not cite:
@@ -719,8 +753,7 @@ def check_ayahs(payload, root):
 
 
 _ALLOWED_OUTSIDE = set(
-    " \t\n\r،؛؟!«»“”‘’()[]{}:;.,-–—_=+*∗&%$#@/\\|\"'`~^<>…﴿﴾ٰ"
-    "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹"
+    " \t\n\r،؛؟!«»“”‘’()[]{}:;.,-–—_=+*∗&%$#@/\\|\"'`~^<>…﴿﴾ٰ٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹"
 )
 
 
@@ -729,9 +762,9 @@ def find_nonarabic(text):
     for ch in text or "":
         if ch in _ALLOWED_OUTSIDE or ch.isdigit():
             continue
-        if "\u0600" <= ch <= "\u06FF" or "\u0750" <= ch <= "\u077F":
+        if "\u0600" <= ch <= "\u06ff" or "\u0750" <= ch <= "\u077f":
             continue
-        if "\uFB50" <= ch <= "\uFDFF" or "\uFE70" <= ch <= "\uFEFF":
+        if "\ufb50" <= ch <= "\ufdff" or "\ufe70" <= ch <= "\ufeff":
             continue
         found[ch] = found.get(ch, 0) + 1
     return found
@@ -753,7 +786,7 @@ def check_nonarabic(payload):
     for key, text, found in parts[:3]:
         ch = sorted(found)[0]
         i = text.find(ch)
-        ctx = re.sub(r"\s+", " ", text[max(0, i - 40): i + 40]).strip()
+        ctx = re.sub(r"\s+", " ", text[max(0, i - 40) : i + 40]).strip()
         examples.append(f"{key}: «{ctx}»")
     return ["NONARABIC:" + chars + " @ " + " | ".join(examples)]
 
@@ -785,7 +818,7 @@ def gate_payload(d, root, strict=False, model=None, require_audit=False):
             flags.append("WARN-LONG-SECTION:%s" % k)
 
     blob = " ".join(d[k] for k in SECTIONS)
-    refsblob = " ".join(sum([d[REF_OF[k]] for k in SECTIONS], []))
+    refsblob = " ".join(itertools.chain.from_iterable(d[REF_OF[k]] for k in SECTIONS))
     plain = strip_d(blob)
 
     # §5: حظر الحشو النفيي الموسّع.
@@ -798,7 +831,7 @@ def gate_payload(d, root, strict=False, model=None, require_audit=False):
             flags.append("STD-SENTENCE-MIXED:%s" % k)
 
     # §5: العزو القرآني القياسي [سورة: آية] — لا أرقام مجردة.
-    if re.search(r"\d+\s*:\s*\d+", blob + refsblob):
+    if re.search(r"\d++\s*+:\s*+\d++", blob + refsblob):
         flags.append("BARE-CITATION")
     if re.search(r"\b\d{4,}\b", blob):
         flags.append("PAGENUM-IN-PROSE")
@@ -810,7 +843,7 @@ def gate_payload(d, root, strict=False, model=None, require_audit=False):
 
     # عزو التحرير والتنوير بالصيغة الاسمية حصرًا [التحرير والتنوير: سورة: آية]
     for m in re.finditer(r"التحرير والتنوير", plain):
-        ctx = plain[max(0, m.start() - 150): m.end() + 150]
+        ctx = plain[max(0, m.start() - 150) : m.end() + 150]
         if not re.search(r"(%s)\s*:\s*\d+" % SURAH_PAT_STRIP, ctx):
             flags.append("ASHUR-ANCHOR-LESS")
             break
@@ -824,7 +857,11 @@ def gate_payload(d, root, strict=False, model=None, require_audit=False):
     # §5: الفارق الجذري (قانون 7) — السطر الأول الحتمي.
     ok_diff, msg_diff = check_differential_first_line(d["hissi"])
     if not ok_diff:
-        flags.append(msg_diff if msg_diff.startswith(("MISSING-DIFFERENTIAL", "HISSI-ISTIARA")) else "MISSING-DIFFERENTIAL-FIRST-LINE")
+        flags.append(
+            msg_diff
+            if msg_diff.startswith(("MISSING-DIFFERENTIAL", "HISSI-ISTIARA"))
+            else "MISSING-DIFFERENTIAL-FIRST-LINE"
+        )
 
     # §5: حظر مصادر الأقسام الأخرى في hissi، ثم تطهير الحسي.
     flags.extend(check_hissi_banned_sources(d))
@@ -855,7 +892,7 @@ def gate_payload(d, root, strict=False, model=None, require_audit=False):
 
     # §5: تأصيل الفروق: أي ادعاء "الفرق بين X" بصيغة عنوان يجب وجوده في مدونة الفروق.
     for m in re.finditer(r"الفرق بين ([^،.:\[\]«»\"-]{2,40})", plain):
-        pre = plain[max(0, m.start() - 40): m.start()]
+        pre = plain[max(0, m.start() - 40) : m.start()]
         title = "الفرق بين " + m.group(1).strip()
         if (
             re.search(r"عنوان|مدخل|باب|يعقد|عقد|يثبت", pre)
@@ -868,8 +905,12 @@ def gate_payload(d, root, strict=False, model=None, require_audit=False):
 
 
 def gate(path, root, strict=False, model=None, require_audit=False):
-    d = json.load(open(path, encoding="utf-8-sig"))
-    return gate_payload(d, root, strict=strict, model=model, require_audit=require_audit)
+    path = safe_input_path(path, bases=TMP_BASES)
+    with open(path, encoding="utf-8-sig") as fh:
+        d = json.load(fh)
+    return gate_payload(
+        d, root, strict=strict, model=model, require_audit=require_audit
+    )
 
 
 if __name__ == "__main__":
@@ -878,21 +919,30 @@ if __name__ == "__main__":
     no_review = "--no-review" in sys.argv
     as_json = "--json" in sys.argv
     if len(args) < 2:
-        print("Usage: python3 scripts/gate_root.py <json> <root> [--strict] [--no-review] [--json]", flush=True)
+        print(
+            "Usage: python3 scripts/gate_root.py <json> <root> [--strict] [--no-review] [--json]",
+            flush=True,
+        )
         sys.exit(2)
     path, root = args[0], args[1]
     flags = gate(path, root, strict=strict)
     warnings = warning_flags(flags)
     blocking = blocking_flags(flags)
     if as_json:
-        print(json.dumps({
-            "root": root,
-            "path": path,
-            "status": "PASS" if not blocking else "FAIL",
-            "blocking": blocking,
-            "warnings": warnings,
-            "flags": flags,
-        }, ensure_ascii=False), flush=True)
+        print(
+            json.dumps(
+                {
+                    "root": root,
+                    "path": path,
+                    "status": "PASS" if not blocking else "FAIL",
+                    "blocking": blocking,
+                    "warnings": warnings,
+                    "flags": flags,
+                },
+                ensure_ascii=False,
+            ),
+            flush=True,
+        )
     elif warnings:
         print("WARN %s" % warnings, flush=True)
     if not blocking:
@@ -904,12 +954,9 @@ if __name__ == "__main__":
     if no_review:
         sys.exit(1)
     try:
-        subprocess.run(
-            [sys.executable, str(BASE / "scripts" / "save_for_review.py"), path, root, "--flags", json.dumps(flags, ensure_ascii=False)],
-            check=False,
-            timeout=30,
-        )
+        from save_for_review import save_review
+
+        save_review(path, root, flags=flags)
     except Exception as e:
         print(f"WARN: save_for_review failed: {e}", flush=True)
-    sys.exit(1)
     sys.exit(1)

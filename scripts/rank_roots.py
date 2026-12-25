@@ -17,16 +17,84 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
 DB = BASE / "data" / "quran_words.db"
+sys.path.insert(0, str(BASE / "scripts"))
+from safe_paths import TMP_BASES, safe_output_path  # noqa: E402
 
 PILOT = ["فتن", "قسط", "عنت", "خبث", "حرج", "ضلل", "قرأ", "عقر", "صدد", "لغو"]
-THEO = ["أله", "ربب", "أمن", "كفر", "هدى", "ظلم", "حق", "عذب", "رحم", "نفس", "ذكر",
-        "نزل", "علم", "كتب", "شرك", "نفق", "أثم", "سلط", "بغي", "عدل", "توحيد",
-        "عبادة", "إيمان", "تقوى", "صلاح", "عقل", "قلب", "صدر", "هوى", "قنا",
-        "حياة", "موت", "صدق", "كذب", "حكم", "طاغوت", "فسق", "شهد", "أمر"]
-LEGAL = ["صلو", "زك", "صوم", "حج", "نكح", "طلق", "رضع", "ولد", "دية", "حرم",
-         "احل", "سجد", "ركع", "حد"]
-GENERIC = ["قول", "كون", "أتى", "بين", "شيأ", "يوم", "جعل", "عند", "غير",
-           "كلل", "سوى", "دون", "قبل", "بعد", "حيث"]
+THEO = [
+    "أله",
+    "ربب",
+    "أمن",
+    "كفر",
+    "هدى",
+    "ظلم",
+    "حق",
+    "عذب",
+    "رحم",
+    "نفس",
+    "ذكر",
+    "نزل",
+    "علم",
+    "كتب",
+    "شرك",
+    "نفق",
+    "أثم",
+    "سلط",
+    "بغي",
+    "عدل",
+    "توحيد",
+    "عبادة",
+    "إيمان",
+    "تقوى",
+    "صلاح",
+    "عقل",
+    "قلب",
+    "صدر",
+    "هوى",
+    "قنا",
+    "حياة",
+    "موت",
+    "صدق",
+    "كذب",
+    "حكم",
+    "طاغوت",
+    "فسق",
+    "شهد",
+    "أمر",
+]
+LEGAL = [
+    "صلو",
+    "زك",
+    "صوم",
+    "حج",
+    "نكح",
+    "طلق",
+    "رضع",
+    "ولد",
+    "دية",
+    "حرم",
+    "احل",
+    "سجد",
+    "ركع",
+    "حد",
+]
+GENERIC = [
+    "قول",
+    "كون",
+    "أتى",
+    "بين",
+    "شيأ",
+    "يوم",
+    "جعل",
+    "عند",
+    "غير",
+    "كلل",
+    "سوى",
+    "دون",
+    "قبل",
+    "بعد",
+    "حيث",
+]
 
 
 def load_furuq_roots():
@@ -67,14 +135,19 @@ def main():
         rows.append({"root": root, "occurrences": o, "DI": d, "score": round(score, 4)})
     rows.sort(key=lambda x: (-x["score"], -x["occurrences"], x["root"]))
     rows = rows[: ns.top]
-    with open(ns.out, "w", encoding="utf-8", newline="") as f:
+    try:
+        out_path = safe_output_path(ns.out, bases=TMP_BASES)
+    except ValueError as exc:
+        print(f"REFUSED output path: {exc}")
+        return 2
+    with open(out_path, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["rank", "root", "occurrences", "DI", "score"])
         for i, r in enumerate(rows, 1):
             w.writerow([i, r["root"], r["occurrences"], r["DI"], r["score"]])
     for i, r in enumerate(rows, 1):
         print(f"{i:3d} {r['root']:6s} {r['occurrences']:4d} DI{r['DI']} {r['score']}")
-    print(f"WROTE {ns.out} rows={len(rows)}")
+    print(f"WROTE {out_path} rows={len(rows)}")
 
 
 if __name__ == "__main__":

@@ -19,6 +19,7 @@
   4) النموذج يُحدَّد بـ --model أو يبقى كما هو مع --keep-model.
   5) يسجّل كل تطبيق في data/audit/changelog.jsonl وفي أرشيف الجذر.
 """
+
 import argparse
 import hashlib
 import json
@@ -34,6 +35,7 @@ CHANGELOG = BASE / "data" / "audit" / "changelog.jsonl"
 DRYRUN = BASE / "data" / "audit" / "dryrun"
 sys.path.insert(0, str(BASE / "scripts"))
 import gate_root  # noqa: E402
+from safe_paths import TMP_BASES, safe_input_path  # noqa: E402
 
 TXT = gate_root.SECTIONS
 REF = list(gate_root.REF_OF.values())
@@ -161,7 +163,9 @@ def main():
     ap.add_argument("--model", default=DEFAULT_MODEL, help="هوية النموذج المدقِّق")
     args = ap.parse_args()
 
-    patch = json.load(open(args.patch, encoding="utf-8-sig"))
+    patch_path = safe_input_path(args.patch, bases=TMP_BASES)
+    with open(patch_path, encoding="utf-8-sig") as fh:
+        patch = json.load(fh)
     if not isinstance(patch, dict):
         print("REFUSED patch must be a JSON object", flush=True)
         return 2
@@ -190,7 +194,10 @@ def main():
     flags = gate_root.gate_payload(candidate, args.root, strict=True)
     warnings = gate_root.warning_flags(flags)
     blocking = gate_root.blocking_flags(flags)
-    print("ROOT %s id=%s occ=%s" % (args.root, row["root_id"], row["occurrences_count"]), flush=True)
+    print(
+        "ROOT %s id=%s occ=%s" % (args.root, row["root_id"], row["occurrences_count"]),
+        flush=True,
+    )
     print("CHANGED %s" % ",".join(changed), flush=True)
     print("BEFORE %s" % (before_flags or ["PASS"]), flush=True)
     print("AFTER  %s" % (flags or ["PASS"]), flush=True)
@@ -198,13 +205,23 @@ def main():
     if blocking:
         DRYRUN.mkdir(parents=True, exist_ok=True)
         fail_path = DRYRUN / (args.root + ".failed.json")
-        json.dump(candidate, open(fail_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        json.dump(
+            candidate,
+            open(fail_path, "w", encoding="utf-8"),
+            ensure_ascii=False,
+            indent=1,
+        )
         print("REFUSED gate FAIL; candidate saved %s" % fail_path, flush=True)
         return 1
 
     DRYRUN.mkdir(parents=True, exist_ok=True)
     candidate_path = DRYRUN / (args.root + ".json")
-    json.dump(candidate, open(candidate_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(
+        candidate,
+        open(candidate_path, "w", encoding="utf-8"),
+        ensure_ascii=False,
+        indent=1,
+    )
     print("CANDIDATE %s" % candidate_path, flush=True)
     if warnings:
         print("WARN (non-blocking) %s" % warnings, flush=True)
@@ -223,11 +240,15 @@ def main():
         "hissi_refs=?, tatawwur_refs=?, furuq_refs=?, "
         "model=?, generated_at=? WHERE root_id=?",
         (
-            candidate["hissi"], candidate["tatawwur"], candidate["furuq"],
+            candidate["hissi"],
+            candidate["tatawwur"],
+            candidate["furuq"],
             json.dumps(candidate["hissi_refs"], ensure_ascii=False),
             json.dumps(candidate["tatawwur_refs"], ensure_ascii=False),
             json.dumps(candidate["furuq_refs"], ensure_ascii=False),
-            model, gen_at, row["root_id"],
+            model,
+            gen_at,
+            row["root_id"],
         ),
     )
     if cur.rowcount != 1:
@@ -242,7 +263,7 @@ def main():
         "root": args.root,
         "root_id": row["root_id"],
         "occurrences": row["occurrences_count"],
-        "patch": str(Path(args.patch).resolve()),
+        "patch": str(patch_path),
         "changed": changed,
         "note": note,
         "model_before": row["model"],

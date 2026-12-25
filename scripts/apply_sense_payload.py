@@ -8,6 +8,7 @@
 - لا يمسّ root_ai_summary إطلاقاً؛ يتحقق من بصمته قبل/بعد
 - يؤرشف الحمولة المقبولة في data/senses/<الحرف>/<الجذر>.json
 """
+
 import json
 import sys
 from datetime import datetime
@@ -15,6 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gate_sense import _is_warning, gate_payload  # noqa: E402
+from safe_paths import TMP_BASES, safe_input_path  # noqa: E402
 from sense_rules import (  # noqa: E402
     BASE,
     resolve_root,
@@ -49,12 +51,12 @@ def main():
     if len(sys.argv) < 3:
         print("Usage: apply_sense_payload.py <payload.json> <root>")
         return 2
-    payload_path = Path(sys.argv[1])
     root_arg = sys.argv[2]
     try:
+        payload_path = safe_input_path(sys.argv[1], bases=TMP_BASES)
         payload = json.loads(payload_path.read_text(encoding="utf-8-sig"))
     except Exception as exc:
-        print(f"BAD-PAYLOAD {payload_path}: {exc}")
+        print(f"BAD-PAYLOAD {sys.argv[1]}: {exc}")
         return 2
 
     ro = ro_connect()
@@ -114,7 +116,9 @@ def main():
             sense_id = cur.lastrowid
             for item in s["occurrences"]:
                 wid = item["word_ayah_id"] if isinstance(item, dict) else item
-                ay = con.execute("SELECT ayah_id FROM word_ayah WHERE id=?", (wid,)).fetchone()
+                ay = con.execute(
+                    "SELECT ayah_id FROM word_ayah WHERE id=?", (wid,)
+                ).fetchone()
                 if not ay:
                     raise ValueError(f"missing word_ayah_id {wid}")
                 con.execute(
@@ -140,7 +144,9 @@ def main():
             "SELECT COUNT(*) FROM word_morphology WHERE root_id=?", (rid,)
         ).fetchone()[0]
         if assigned + excluded != total:
-            raise ValueError(f"coverage mismatch assigned={assigned} excluded={excluded} total={total}")
+            raise ValueError(
+                f"coverage mismatch assigned={assigned} excluded={excluded} total={total}"
+            )
         fk = con.execute("PRAGMA foreign_key_check").fetchall()
         if fk:
             raise ValueError(f"foreign_key_check failed: {fk[:3]}")
@@ -170,9 +176,13 @@ def main():
     }
     arc.write_text(json.dumps(archived, ensure_ascii=False, indent=1), encoding="utf-8")
     con.close()
-    print(f"APPLIED {root} senses={len(payload['senses'])} assigned={assigned} excluded={excluded} total={total}")
+    print(
+        f"APPLIED {root} senses={len(payload['senses'])} assigned={assigned} excluded={excluded} total={total}"
+    )
     print(f"ARCHIVE {arc}")
-    print(f"ROOT_AI_SUMMARY_FINGERPRINT {fp_before} -> {fp_after} (unchanged={fp_before == fp_after})")
+    print(
+        f"ROOT_AI_SUMMARY_FINGERPRINT {fp_before} -> {fp_after} (unchanged={fp_before == fp_after})"
+    )
     if warnings:
         print("WARN", warnings)
     return 0

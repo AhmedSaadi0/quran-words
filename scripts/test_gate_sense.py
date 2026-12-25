@@ -13,6 +13,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gate_sense import (  # noqa: E402
     _definition_echo,
     _development_checks,
+    _is_ayah_citation,
+    _is_bullet_ayah_gap,
     _is_warning,
     detached_waw_flags,
     development_style_warnings,
@@ -25,6 +27,7 @@ from gate_sense import (  # noqa: E402
 from sense_rules import (  # noqa: E402
     normalize_ar,
     origin_info,
+    parse_ayah_ref,
     resolve_root,
     ro_connect,
     root_occurrences,
@@ -1024,8 +1027,7 @@ class GateOriginTests(unittest.TestCase):
                 "definition": bad_def,
                 "definition_refs": ["الصحاج"],
                 "old_example": (
-                    "قول الشاعر: «حبلٌ واصلٌ بيننا * لا ينفصم» — أي عهد موصول. "
-                    "[الصحاج]"
+                    "قول الشاعر: «حبلٌ واصلٌ بيننا * لا ينفصم» — أي عهد موصول. [الصحاج]"
                 ),
                 "example_refs": ["الصحاج"],
                 "development": dev,
@@ -1163,6 +1165,29 @@ class GateOriginTests(unittest.TestCase):
 
     def test_normalize_ar_used_for_origin_basis(self):
         self.assertEqual(normalize_ar("الأَصْلَانِ"), "الاصلان")
+
+
+class CitationParsingTests(unittest.TestCase):
+    def test_parse_ayah_ref_decimal_digits(self):
+        by_norm = {
+            normalize_ar("البقرة"): {"id": 2, "name": "البقرة", "ayah_count": 286}
+        }
+        parsed = parse_ayah_ref("البقرة: 5", by_norm)
+        self.assertEqual(parsed["ayah"], 5)
+        parsed = parse_ayah_ref("التحرير والتنوير: البقرة: ٥", by_norm)
+        self.assertEqual(parsed["source"], "التحرير والتنوير")
+        self.assertEqual(parsed["ayah"], 5)
+        self.assertIsNone(parse_ayah_ref("البقرة: ²", by_norm))
+
+    def test_ayah_citation_detection(self):
+        self.assertTrue(_is_ayah_citation("البقرة: 83"))
+        self.assertTrue(_is_ayah_citation("التحرير والتنوير: الحج: 15"))
+        self.assertFalse(_is_ayah_citation("البقرة: ²"))
+        self.assertFalse(_is_ayah_citation("a:b:5"))
+
+    def test_bullet_ayah_gap_whitespace(self):
+        self.assertTrue(_is_bullet_ayah_gap(" ** [البقرة: 83] \n\n - ** "))
+        self.assertFalse(_is_bullet_ayah_gap("** [البقرة: 83] - **"))
 
 
 if __name__ == "__main__":

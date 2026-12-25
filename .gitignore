@@ -114,6 +114,7 @@ scripts/*
 !scripts/migrate_root_summary_drop_legacy.py
 !scripts/plan_fix_types.py
 !scripts/rank_roots.py
+!scripts/safe_paths.py
 !scripts/save_for_review.py
 !scripts/scan_artifacts.py
 !scripts/scan_furuq.py

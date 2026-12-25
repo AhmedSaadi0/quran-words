@@ -13,6 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import audit_sense_quality as asq  # noqa: E402
 import audit_sense_sync as ass  # noqa: E402
+import safe_paths as sp  # noqa: E402
 import sense_review_pack as srp  # noqa: E402
 
 ROOT = "سبب"
@@ -765,6 +766,34 @@ class AuditQualityNewChecksTests(unittest.TestCase):
         with contextlib.redirect_stdout(buf2):
             rc2 = asq.main([self.root, "--strict"], base=self.base)
         self.assertEqual(rc2, 1)
+
+
+class SafePathsTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.base = Path(self.tmp.name)
+
+    def test_input_path_within_base(self):
+        fp = self.base / "payload.json"
+        fp.write_text("{}", encoding="utf-8")
+        self.assertEqual(sp.safe_input_path(fp, bases=(self.base,)), fp.resolve())
+
+    def test_rejects_traversal_and_outside_base(self):
+        with self.assertRaises(ValueError):
+            sp.safe_input_path(self.base / ".." / "outside.json", bases=(self.base,))
+        with self.assertRaises(ValueError):
+            sp.safe_input_path(Path("/etc/passwd"), bases=(self.base,))
+
+    def test_output_path_outside_rejected(self):
+        with self.assertRaises(ValueError):
+            sp.safe_output_path(self.base / ".." / "out.json", bases=(self.base,))
+
+    def test_safe_name_rejects_unsafe_values(self):
+        for bad in ("", "   ", ".", "..", "a/b", "a\\b", "a\x00b"):
+            with self.assertRaises(ValueError):
+                sp.safe_name(bad)
+        self.assertEqual(sp.safe_name("سبب"), "سبب")
 
 
 if __name__ == "__main__":

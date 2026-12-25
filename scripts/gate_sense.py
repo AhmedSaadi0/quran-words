@@ -13,6 +13,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from safe_paths import TMP_BASES, safe_input_path  # noqa: E402
 from sense_rules import (  # noqa: E402
     ALLOWED_EXCEPTION_REASONS,
     ALLOWED_ORIGIN_BASIS,
@@ -121,6 +122,7 @@ def origin_grammar_case_warning(development):
                 return True
     return False
 
+
 # §3.2: يحظر اقتباس التعريفات والشروح المعجمية داخل «...»
 BANNED_QUOTE_DEF_MARKERS = [
     "أي ",
@@ -215,7 +217,7 @@ DRY_PATTERN_TEMPLATES = [
 ]
 BARE_AYAH_GAP_MIN = 15
 UTHMANI_SPECIAL_RE = re.compile(r"[\u06D6-\u06DC\u06DE\u06E9]")
-BARE_CITATION_RE = re.compile(r"\d+\s*:\s*\d+")
+BARE_CITATION_RE = re.compile(r"\d++\s*+:\s*+\d++")
 PAGENUM_IN_PROSE_RE = re.compile(r"\b\d{4,}\b")
 IMPURE_REF_RE = re.compile(
     r"https?://|www\.|\.json|\.txt|\.db|shamela|9776", re.IGNORECASE
@@ -285,10 +287,10 @@ def hadith_example_flags(old_example: str):
     """يرفض صيغ عزو الحديث/الأثر/أقوال المفسرين دون حظر لفظ «حديث» وحده في الشعر."""
     if not old_example:
         return []
-    text = re.sub(r"\s*:\s*", ":", normalize_ar(old_example))
+    text = re.sub(r"\s*+:\s*+", ":", normalize_ar(old_example))
     text = re.sub(r"\s+", " ", text)
     for phrase in BANNED_HADITH_ISNAD_PHRASES:
-        target = re.sub(r"\s*:\s*", ":", normalize_ar(phrase))
+        target = re.sub(r"\s*+:\s*+", ":", normalize_ar(phrase))
         if target in text:
             return ["EXAMPLE-HADITH-DISALLOWED"]
     return []
@@ -334,7 +336,9 @@ def _quote_checks(old_example, archive_quotes, hissi_quote, flags, warnings):
     for flag in quote_policy_flags(old_example, warnings):
         if flag not in flags:
             flags.append(flag)
-    for flag in unattributed_ancient_poet_flags(old_example, archive_quotes, hissi_quote):
+    for flag in unattributed_ancient_poet_flags(
+        old_example, archive_quotes, hissi_quote
+    ):
         if flag not in flags:
             flags.append(flag)
     quotes = re.findall(r"«([^»]+)»", old_example)
@@ -399,7 +403,7 @@ def maqayis_origin_quote_flags(development, archive):
         return "ابن فارس" in nseg and any(v in nseg for v in verbs)
 
     src = ((archive or {}).get("sources") or {}) if isinstance(archive, dict) else {}
-    entries = ((src.get("maqayis") or {}).get("entries") or [])
+    entries = (src.get("maqayis") or {}).get("entries") or []
     maqayis_norm = " ".join(
         normalize_quote((e or {}).get("text") or "")
         for e in entries
@@ -670,6 +674,53 @@ def text_style_warnings(definition: str, development: str, old_example: str = ""
     return out
 
 
+def _is_ayah_citation(cite):
+    parts = [part.strip() for part in cite.split(":")]
+    if len(parts) == 3:
+        if parts[0] != "التحرير والتنوير":
+            return False
+        name, num = parts[1], parts[2]
+    elif len(parts) == 2:
+        name, num = parts
+    else:
+        return False
+    if not name or any(ch in name for ch in "[]"):
+        return False
+    return num.isdecimal()
+
+
+def _strip_tafsir_prefix(cite):
+    nc = normalize_ar(cite)
+    prefix = "التحرير والتنوير"
+    if nc.startswith(prefix):
+        rest = nc[len(prefix) :].lstrip()
+        if rest.startswith(":"):
+            return rest[1:].strip()
+    return nc
+
+
+def _is_bullet_ayah_gap(gap_raw):
+    text = gap_raw.strip()
+    if text.startswith("**"):
+        text = text[2:].lstrip()
+    if not text.startswith("["):
+        return False
+    close = text.find("]")
+    if close < 0:
+        return False
+    text = text[close + 1 :]
+    idx = 0
+    while idx < len(text) and text[idx].isspace():
+        idx += 1
+    if idx == 0 or "\n" not in text[:idx] or not text.startswith("-", idx):
+        return False
+    after_dash = text[idx + 1 :]
+    stripped = after_dash.lstrip()
+    if len(stripped) == len(after_dash) or not stripped.startswith("**"):
+        return False
+    return not stripped[2:].strip()
+
+
 def development_style_warnings(development: str):
     """تحذيرات غير مانعة: قوالب جافة أو أكثر من 3 آيات في فقرة واحدة."""
     out = []
@@ -680,8 +731,8 @@ def development_style_warnings(development: str):
         cites = []
         for m in re.finditer(r"\[([^\]]+)\]", para):
             cite = m.group(1).strip()
-            if re.match(r"^(?:التحرير والتنوير\s*:\s*)?[^:\[\]]+\s*:\s*\d+$", cite):
-                nc = re.sub(r"^التحرير والتنوير\s*:\s*", "", normalize_ar(cite))
+            if _is_ayah_citation(cite):
+                nc = _strip_tafsir_prefix(cite)
                 if nc not in cites:
                     cites.append(nc)
         if len(cites) > 3:
@@ -692,7 +743,7 @@ def development_style_warnings(development: str):
     for prev, nxt in zip(ayah_quotes, ayah_quotes[1:]):
         gap_raw = (development or "")[prev.end() : nxt.start()]
         # بنود الآيات الصافية المشروعة ليست رصفاً نصياً قديماً
-        if re.match(r"^\s*\*\*\s*\[[^\]]*\]\s*\n\s*-\s+\*\*\s*$", gap_raw):
+        if _is_bullet_ayah_gap(gap_raw):
             continue
         gap = re.sub(r"\[[^\]]*\]", " ", gap_raw)
         gap = normalize_ar(gap)
@@ -742,7 +793,10 @@ def _development_checks(definition, development, flags, warnings):
             flags.append(flag)
     if _definition_echo(definition, development) and "DEFINITION-ECHO" not in warnings:
         warnings.append("DEFINITION-ECHO")
-    if origin_grammar_case_warning(development) and "ORIGIN-GRAMMAR-CASE" not in warnings:
+    if (
+        origin_grammar_case_warning(development)
+        and "ORIGIN-GRAMMAR-CASE" not in warnings
+    ):
         warnings.append("ORIGIN-GRAMMAR-CASE")
     if self_echo_in_dev_warning(development) and "SELF-ECHO-IN-DEV" not in warnings:
         warnings.append("SELF-ECHO-IN-DEV")
@@ -1241,7 +1295,8 @@ def main():
         print("Usage: gate_sense.py <payload.json> <root>")
         return 2
     try:
-        payload = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8-sig"))
+        payload_path = safe_input_path(sys.argv[1], bases=TMP_BASES)
+        payload = json.loads(payload_path.read_text(encoding="utf-8-sig"))
     except Exception as exc:
         print(f"BAD-PAYLOAD {sys.argv[1]}: {exc}")
         return 2
